@@ -10,8 +10,8 @@ const fontSans = FontSans({
   variable: "--font-sans",
 });
 export const metadata: Metadata = {
-  title: "Magic UI",
-  description: "The startup template from Magic UI",
+  title: "MRKT AI",
+  description: "Market Research Knowledge Tool",
 };
 
 export default function RootLayout({

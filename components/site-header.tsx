@@ -97,17 +97,17 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="fixed left-0 top-0 z-50 w-full translate-y-[-1rem] animate-fade-in border-b opacity-0 backdrop-blur-[12px] [--animation-delay:600ms]">
-        <div className="container flex h-[4.5rem] items-center">
-          <Link className="text-md flex items-center" href="/">
-            MRKT AI
-          </Link>
+      <header className="fixed left-0 top-0 z-50 w-full flex h-[4.5rem] px-12 translate-y-[-1rem] animate-fade-in border-b opacity-0 backdrop-blur-[12px] [--animation-delay:600ms]">
+        {/* <div className="container flex h-[4.5rem] items-center"> */}
+        <Link className="text-md flex items-center" href="/">
+          MRKT AI
+        </Link>
 
-          <div className="ml-auto flex h-full items-center">
-            <Link className="text-md flex items-center" href="/">
-              Coming soon
-            </Link>
-            {/* <Link className="mr-6 text-sm" href="/signin">
+        <div className="ml-auto flex h-full items-center">
+          <Link className="text-md flex items-center" href="/">
+            Coming soon
+          </Link>
+          {/* <Link className="mr-6 text-sm" href="/signin">
               Log in
             </Link>
             <Link
@@ -119,15 +119,15 @@ export function SiteHeader() {
             >
               Sign up
             </Link> */}
-          </div>
-          <button
-            className="ml-6 md:hidden"
-            onClick={() => setHamburgerMenuIsOpen((open) => !open)}
-          >
-            <span className="sr-only">Toggle menu</span>
-            {hamburgerMenuIsOpen ? <XIcon /> : <AlignJustify />}
-          </button>
         </div>
+        <button
+          className="ml-6 md:hidden"
+          onClick={() => setHamburgerMenuIsOpen((open) => !open)}
+        >
+          <span className="sr-only">Toggle menu</span>
+          {hamburgerMenuIsOpen ? <XIcon /> : <AlignJustify />}
+        </button>
+        {/* </div> */}
       </header>
       <AnimatePresence>
         <motion.nav
