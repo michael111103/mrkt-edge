@@ -84,16 +84,16 @@ export function SiteHeader() {
     if (html) html.classList.toggle("overflow-hidden", hamburgerMenuIsOpen);
   }, [hamburgerMenuIsOpen]);
 
-  useEffect(() => {
-    const closeHamburgerNavigation = () => setHamburgerMenuIsOpen(false);
-    window.addEventListener("orientationchange", closeHamburgerNavigation);
-    window.addEventListener("resize", closeHamburgerNavigation);
+  // useEffect(() => {
+  //   const closeHamburgerNavigation = () => setHamburgerMenuIsOpen(false);
+  //   window.addEventListener("orientationchange", closeHamburgerNavigation);
+  //   window.addEventListener("resize", closeHamburgerNavigation);
 
-    return () => {
-      window.removeEventListener("orientationchange", closeHamburgerNavigation);
-      window.removeEventListener("resize", closeHamburgerNavigation);
-    };
-  }, [setHamburgerMenuIsOpen]);
+  //   return () => {
+  //     window.removeEventListener("orientationchange", closeHamburgerNavigation);
+  //     window.removeEventListener("resize", closeHamburgerNavigation);
+  //   };
+  // }, [setHamburgerMenuIsOpen]);
 
   return (
     <>
@@ -120,16 +120,16 @@ export function SiteHeader() {
               Sign up
             </Link> */}
         </div>
-        <button
+        {/* <button
           className="ml-6 md:hidden"
           onClick={() => setHamburgerMenuIsOpen((open) => !open)}
         >
           <span className="sr-only">Toggle menu</span>
           {hamburgerMenuIsOpen ? <XIcon /> : <AlignJustify />}
-        </button>
+        </button> */}
         {/* </div> */}
       </header>
-      <AnimatePresence>
+      {/* <AnimatePresence>
         <motion.nav
           initial="initial"
           exit="exit"
@@ -179,7 +179,7 @@ export function SiteHeader() {
             ))}
           </motion.ul>
         </motion.nav>
-      </AnimatePresence>
+      </AnimatePresence> */}
     </>
   );
 }
