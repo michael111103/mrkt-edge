@@ -36,7 +36,7 @@ export default function HeroSection() {
       <h1 className="bg-gradient-to-br from-white from-30% text-8xl to-white/40 bg-clip-text py-6 lg:text-9xl md:text-8xl sm:text-8xl font-medium leading-none tracking-tighter text-transparent text-balance sm:text-6xl md:text-7xl lg:text-8xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
         MRKT
       </h1>
-      <p className="mb-12 text-2xl tracking-tight text-gray-400 md:text-2xl text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms]">
+      <p className="mb-8 text-2xl tracking-tight text-gray-400 md:text-2xl text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms]">
         Empowering trading decisions with AI and real-time data aggregation.
         {/* <br className="hidden md:block" /> Tailwind CSS, React, and Framer
         Motion. */}
