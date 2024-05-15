@@ -10,7 +10,7 @@ const fontSans = FontSans({
   variable: "--font-sans",
 });
 export const metadata: Metadata = {
-  title: "MRKT AI",
+  title: "MRKT",
   description: "Market Research Knowledge Tool",
 };
 

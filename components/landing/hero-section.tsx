@@ -21,27 +21,28 @@ export default function HeroSection() {
         "relative mx-auto mt-32 max-w-[80rem] px-6 text-center md:px-8"
       )}
     >
-      <div className="backdrop-filter-[12px] mt-6 inline-flex h-36 items-center justify-between rounded-full px-3 text-xs text-white transition-all ease-in group gap-1 translate-y-[-1rem] animate-fade-in opacity-0">
-        {/* <TextShimmer className="inline-flex items-center justify-center">
+      {/* <div className="backdrop-filter-[12px] mt-6 inline-flex h-36 items-center justify-between rounded-full px-3 text-white transition-all ease-in group gap-1 translate-y-[-1rem] animate-fade-in opacity-0">
+        <TextShimmer className="inline-flex items-center justify-center">
           <span>✨ Introducing Magic UI Template</span>{" "}
           <ArrowRightIcon className="ml-1 size-3 transition-transform duration-300 ease-in-out group-hover:translate-x-0.5" />
-        </TextShimmer> */}
+        </TextShimmer>
         <img
           src="/logo.png"
           alt="Hero Image"
           className="relative w-36 h-36 rounded-[inherit] object-contain"
         />
-      </div>
-      <h1 className="bg-gradient-to-br from-white from-30% to-white/40 bg-clip-text py-6 text-5xl font-medium leading-none tracking-tighter text-transparent text-balance sm:text-6xl md:text-7xl lg:text-8xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
-        MRKT AI
+        
+      </div> */}
+      <h1 className="bg-gradient-to-br from-white from-30% text-8xl to-white/40 bg-clip-text py-6 lg:text-9xl md:text-8xl sm:text-8xl font-medium leading-none tracking-tighter text-transparent text-balance sm:text-6xl md:text-7xl lg:text-8xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
+        MRKT
       </h1>
-      <p className="mb-12 text-lg tracking-tight text-gray-400 md:text-xl text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms]">
+      <p className="mb-12 text-2xl tracking-tight text-gray-400 md:text-2xl text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms]">
         Empowering trading decisions with AI and real-time data aggregation.
         {/* <br className="hidden md:block" /> Tailwind CSS, React, and Framer
         Motion. */}
       </p>
       <a href="https://tally.so/r/nrlRgl" target="_blank">
-        <Button className="translate-y-[-1rem] animate-fade-in gap-1 rounded-lg text-black opacity-0 ease-in-out [--animation-delay:600ms]">
+        <Button className="translate-y-[-1rem] text-md p-5 animate-fade-in gap-1 rounded-lg text-black opacity-0 ease-in-out [--animation-delay:600ms]">
           <span>Join Waitlist</span>
           <ArrowRightIcon className="ml-1 size-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
         </Button>

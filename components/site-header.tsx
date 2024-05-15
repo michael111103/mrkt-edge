@@ -99,12 +99,18 @@ export function SiteHeader() {
     <>
       <header className="fixed left-0 top-0 z-50 w-full flex h-[4.5rem] px-12 translate-y-[-1rem] animate-fade-in border-b opacity-0 backdrop-blur-[12px] [--animation-delay:600ms]">
         {/* <div className="container flex h-[4.5rem] items-center"> */}
-        <Link className="text-md flex items-center" href="/">
-          MRKT AI
+        <Link
+          className="text-lg bg-clip-text flex items-center bg-gradient-to-br from-white from-30%  to-white/40"
+          href="/"
+        >
+          MRKT
         </Link>
 
         <div className="ml-auto flex h-full items-center">
-          <Link className="text-md flex items-center" href="/">
+          <Link
+            className="text-lg bg-clip-text flex items-center bg-gradient-to-br from-white from-30%  to-white/40"
+            href="/"
+          >
             Coming soon
           </Link>
           {/* <Link className="mr-6 text-sm" href="/signin">
