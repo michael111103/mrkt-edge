@@ -7,7 +7,7 @@ import { SphereMask } from "@/components/magicui/sphere-mask";
 
 export default async function Page() {
   return (
-    <>
+    <div className="h-screen overflow-y-auto overflow-x-hidden">
       <HeroSection />
       {/* <ClientSection /> */}
       {/* <SphereMask /> */}
@@ -21,6 +21,6 @@ export default async function Page() {
         staticity={30}
         color={"#ffffff"}
       />
-    </>
+    </div>
   );
 }
