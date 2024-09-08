@@ -1,0 +1,23 @@
+import { PricingCard } from "@/components/PricingCard";
+import { pricingPlans } from "./pricing-constants";
+
+export default function PricingSection() {
+  return (
+    <section className="py-20 px-6 md:px-8">
+      <h2 className="text-center text-4xl font-bold mb-12 text-white">
+        Pricing Plans
+      </h2>
+      <div className="flex flex-wrap justify-center gap-8">
+        {pricingPlans.map((plan, index) => (
+          <PricingCard
+            key={index}
+            title={plan.title}
+            price={plan.price}
+            features={plan.features}
+            isPopular={plan.isPopular}
+          />
+        ))}
+      </div>
+    </section>
+  );
+}

@@ -1,18 +1,20 @@
 "use client";
 
-import HeroSection from "@/components/landing/hero-section";
+import FeaturesSections from "@/components/landing/features/features-sections";
 import IntroSection from "@/components/landing/intro-section";
+import PricingSection from "@/components/landing/pricing/pricing-section";
 import { useEffect, useRef } from "react";
 
 export default function Page() {
   const introRef = useRef<HTMLDivElement>(null);
-  const heroRef = useRef<HTMLDivElement>(null);
+  const featuresRef = useRef<HTMLDivElement>(null);
+  const pricingRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
-          if (entry.target === heroRef.current) {
+          if (entry.target === featuresRef.current) {
             if (entry.isIntersecting) {
               entry.target.classList.add("opacity-100");
               introRef.current?.classList.add("opacity-0");
@@ -20,14 +22,25 @@ export default function Page() {
               entry.target.classList.remove("opacity-100");
               introRef.current?.classList.remove("opacity-0");
             }
+          } else if (entry.target === pricingRef.current) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("opacity-100");
+              featuresRef.current?.classList.add("opacity-0");
+            } else {
+              entry.target.classList.remove("opacity-100");
+              featuresRef.current?.classList.remove("opacity-0");
+            }
           }
         });
       },
       { threshold: 0.1 }
     );
 
-    if (heroRef.current) {
-      observer.observe(heroRef.current);
+    if (featuresRef.current) {
+      observer.observe(featuresRef.current);
+    }
+    if (pricingRef.current) {
+      observer.observe(pricingRef.current);
     }
 
     return () => observer.disconnect();
@@ -38,13 +51,18 @@ export default function Page() {
       <div ref={introRef} className="transition-opacity duration-500">
         <IntroSection />
       </div>
-      <div ref={heroRef} className="opacity-0 transition-opacity duration-500">
-        <HeroSection />
+      <div
+        ref={featuresRef}
+        className="opacity-0 transition-opacity duration-500"
+      >
+        <FeaturesSections />
       </div>
-      {/* <ClientSection /> */}
-      {/* <SphereMask /> */}
-      {/* <PricingSection />
-      <CallToActionSection /> */}
+      <div
+        ref={pricingRef}
+        className="opacity-0 transition-opacity duration-500"
+      >
+        <PricingSection />
+      </div>
     </div>
   );
 }
