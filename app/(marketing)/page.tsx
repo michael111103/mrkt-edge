@@ -1,8 +1,10 @@
 "use client";
 
-import FeaturesSections from "@/components/landing/features/features-sections";
+import FeaturesSections from "@/components/feature-sections/FeaturesSections";
+import { BrandsCarousel } from "@/components/landing/brands/brands-carousel";
 import IntroSection from "@/components/landing/intro-section";
-import PricingSection from "@/components/landing/pricing/pricing-section";
+import PricingSection from "@/components/landing/pricing/PricingSection";
+import { UserBestFitSection } from "@/components/landing/user-best-fit/UserBestFitSection";
 import { useEffect, useRef } from "react";
 
 export default function Page() {
@@ -51,6 +53,10 @@ export default function Page() {
       <div ref={introRef} className="transition-opacity duration-500">
         <IntroSection />
       </div>
+      <div className="h-1/4 mb-96 bg-black">
+        <BrandsCarousel />
+      </div>
+      <UserBestFitSection />
       <div
         ref={featuresRef}
         className="opacity-0 transition-opacity duration-500"

@@ -1,5 +1,5 @@
 import { PricingCard } from "@/components/PricingCard";
-import { pricingPlans } from "./pricing-constants";
+import { pricingPlans } from "./PricingConstants";
 
 export default function PricingSection() {
   return (

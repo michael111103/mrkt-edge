@@ -19,15 +19,15 @@ export function EconomicCalendar() {
   }, []);
 
   return (
-    <div className="bg-gray-900 rounded-lg p-4 w-full mx-auto">
+    <div className="bg-zinc-900 rounded-lg p-4 w-full mx-auto">
       <div className="flex justify-end mb-4">
-        <div className="flex space-x-2 bg-gray-800 rounded-lg p-1">
+        <div className="flex space-x-2 bg-black rounded-lg p-1">
           {["High", "Medium", "Low"].map((impact) => (
             <motion.button
               key={impact}
               className={`px-3 py-1 rounded-md text-sm font-medium ${
                 currentImpact === impact
-                  ? "bg-blue-600 text-white"
+                  ? "bg-gray-800 text-white"
                   : "text-gray-300"
               }`}
               animate={{
@@ -46,7 +46,6 @@ export function EconomicCalendar() {
             <th className="py-2 pr-4">Time</th>
             <th className="py-2 pr-4">Cur.</th>
             <th className="py-2 pr-4 text-center">Impact</th>{" "}
-            {/* Added text-center class */}
             <th className="py-2 pr-4">Event</th>
             <th className="py-2 pr-4">Actual</th>
             <th className="py-2 pr-4">Forecast</th>

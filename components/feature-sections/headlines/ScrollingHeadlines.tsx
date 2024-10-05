@@ -1,20 +1,6 @@
 import { useInView } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
-
-const headlines = [
-  { title: "US Inflation Rate Drops to 2.1%", sentiment: "Positive" },
-  { title: "Fed Signals Potential Rate Cut", sentiment: "Neutral" },
-  {
-    title: "Oil Prices Surge Amid Middle East Tensions",
-    sentiment: "Negative",
-  },
-  { title: "Tech Stocks Rally on Strong Earnings", sentiment: "Positive" },
-  { title: "Global Trade Tensions Ease", sentiment: "Positive" },
-  { title: "Unemployment Rate Holds Steady at 3.8%", sentiment: "Neutral" },
-  { title: "Crypto Market Sees Sharp Correction", sentiment: "Negative" },
-  { title: "Housing Market Shows Signs of Cooling", sentiment: "Neutral" },
-  // Add more headlines as needed
-];
+import { headlines } from "./ScrollingHeadlinesConstants";
 
 export const ScrollingHeadlines: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -41,7 +27,7 @@ export const ScrollingHeadlines: React.FC = () => {
   return (
     <div
       ref={containerRef}
-      className="h-[200px] overflow-hidden bg-gray-800 rounded-lg p-4"
+      className="h-[400px] overflow-hidden bg-zinc-900 rounded-lg p-4"
     >
       <div
         className="transition-transform duration-300 ease-linear"

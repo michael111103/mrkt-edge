@@ -20,14 +20,4 @@ export const pricingPlans = [
     ],
     isPopular: true,
   },
-  {
-    title: "Enterprise",
-    price: "Custom",
-    features: [
-      "All Pro features",
-      "Custom data integration",
-      "API access",
-      "Dedicated support",
-    ],
-  },
 ];

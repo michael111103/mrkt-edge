@@ -2,6 +2,7 @@
 
 import { faInstagram, faXTwitter } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { PlayCircleIcon } from "@heroicons/react/24/solid";
 import { useInView } from "framer-motion";
 import { ArrowRightIcon } from "lucide-react";
 import { useRef } from "react";
@@ -22,7 +23,7 @@ const IntroSection = () => {
           MRKT
         </h1>
         <p className="mb-8 text-2xl tracking-tight text-gray-400 md:text-2xl text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms]">
-          Empowering trading decisions with AI and real-time data aggregation.
+          All the Financial Data You Need in One Place.
         </p>
         <a href="https://tally.so/r/nrlRgl" target="_blank">
           <Button className="translate-y-[-1rem] text-md p-5 animate-fade-in gap-1 rounded-lg text-black opacity-0 ease-in-out [--animation-delay:600ms]">
@@ -63,16 +64,21 @@ const IntroSection = () => {
               colorTo="var(--color-two)"
             />
 
-            <img
-              src="/dashboard.png"
-              alt="Hero Image"
-              className="hidden relative w-full h-full rounded-[inherit] border object-contain dark:block"
-            />
-            <img
-              src="/hero-light.png"
-              alt="Hero Image"
-              className="block relative w-full h-full  rounded-[inherit] border object-contain dark:hidden"
-            />
+            <div className="relative">
+              <img
+                src="/dashboard.png"
+                alt="Hero Image"
+                className="hidden relative w-full h-full rounded-[inherit] border object-contain dark:block"
+              />
+              <img
+                src="/hero-light.png"
+                alt="Hero Image"
+                className="block relative w-full h-full rounded-[inherit] border object-contain dark:hidden"
+              />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <PlayCircleIcon className="w-16 h-16 text-white opacity-80 hover:opacity-100 transition-opacity cursor-pointer" />
+              </div>
+            </div>
           </div>
         </div>
       </section>
