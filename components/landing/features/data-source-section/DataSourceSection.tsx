@@ -23,7 +23,7 @@ export function DataSourceSection() {
           The leading services cost 25k+ USD a month
         </p>
         <p className="max-w-[40rem]">
-          <span className="font-bold text-lg text-green-700">
+          <span className="font-bold text-lg text-purple-400 opacity-70">
             we offer the same caliber of data for a fraction of the price
           </span>
         </p>

@@ -27,7 +27,7 @@ const IntroSection = () => {
         </p>
         <a href="https://tally.so/r/nrlRgl" target="_blank">
           <Button className="translate-y-[-1rem] text-md p-5 animate-fade-in gap-1 rounded-lg text-black opacity-0 ease-in-out [--animation-delay:600ms]">
-            <span>Join Waitlist</span>
+            <span>Unlock MRKT</span>
             <ArrowRightIcon className="ml-1 size-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
           </Button>
         </a>

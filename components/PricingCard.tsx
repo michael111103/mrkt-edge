@@ -21,7 +21,7 @@ function PricingCardBase({
     <motion.div
       ref={ref}
       className={`flex flex-col w-full max-w-sm bg-white bg-opacity-5 backdrop-filter backdrop-blur-sm rounded-xl p-8 shadow-lg ${
-        isPopular ? "border-2 border-blue-500" : ""
+        isPopular ? "border-2 border-purple-500" : ""
       }`}
       initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -36,11 +36,11 @@ function PricingCardBase({
           </li>
         ))}
       </ul>
-      <button className="mt-auto bg-blue-500 text-white py-2 px-4 rounded-lg hover:bg-blue-600 transition-colors">
+      <button className="mt-auto bg-purple-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-gray-800 transition-colors">
         Get Started
       </button>
       {isPopular && (
-        <span className="absolute top-0 right-0 bg-blue-500 text-white py-1 px-3 rounded-bl-lg rounded-tr-xl text-sm">
+        <span className="absolute top-0 right-0 bg-purple-500 text-white py-1 px-3 rounded-bl-lg rounded-tr-xl text-sm">
           Popular
         </span>
       )}
