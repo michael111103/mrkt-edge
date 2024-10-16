@@ -1,12 +1,11 @@
 "use client";
 
-import { faInstagram, faXTwitter } from "@fortawesome/free-brands-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { PlayCircleIcon } from "@heroicons/react/24/solid";
 import { useInView } from "framer-motion";
-import { ArrowRightIcon } from "lucide-react";
+import { Lock } from "lucide-react";
 import { useRef } from "react";
 import { BorderBeam } from "../magicui/border-beam";
+import { NumberTicker } from "../magicui/number-ticker";
 import { Button } from "../ui/button";
 
 const IntroSection = () => {
@@ -19,7 +18,7 @@ const IntroSection = () => {
         id="hero"
         className="relative mx-auto mt-32 max-w-[80rem] px-6 text-center md:px-8"
       >
-        <h1 className="bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text py-6 text-7xl font-medium leading-none tracking-tight text-transparent text-balance sm:text-6xl md:text-7xl lg:text-8xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
+        <h1 className="bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text py-20 text-7xl font-medium leading-none tracking-tight text-transparent text-balance sm:text-6xl md:text-7xl lg:text-8xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
           MRKT
         </h1>
         <p className="mb-8 text-2xl tracking-tight text-gray-400 md:text-2xl text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms]">
@@ -28,24 +27,41 @@ const IntroSection = () => {
         <a href="https://tally.so/r/nrlRgl" target="_blank">
           <Button className="translate-y-[-1rem] text-md p-5 animate-fade-in gap-1 rounded-lg text-black opacity-0 ease-in-out [--animation-delay:600ms]">
             <span>Unlock MRKT</span>
-            <ArrowRightIcon className="ml-1 size-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
+            <Lock className="ml-1 size-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
           </Button>
         </a>
-        <div className="space-x-8 transition-all mt-8 ease-in group gap-1 translate-y-[-1rem] animate-fade-in opacity-0">
-          <a href="https://twitter.com/mrkt_ai" target="_blank">
-            <FontAwesomeIcon
-              icon={faXTwitter}
-              size="3x"
-              className="hover:scale-125"
-            />
-          </a>
-          <a href="https://instagram.com/mrkt_ai" target="_blank">
-            <FontAwesomeIcon
-              icon={faInstagram}
-              size="3x"
-              className="hover:scale-125"
-            />
-          </a>
+        <div className="py-10 font-bold translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:800ms]">
+          Trusted By
+        </div>
+        <div className="flex flex-row justify-center space-x-16 translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:1000ms]">
+          <div className="flex flex-col items-center">
+            <div className="w-24 h-24 rounded-full overflow-hidden mb-4">
+              <img
+                src="/capitalHungry.jpg"
+                alt="Capital Hungry"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="flex flex-row items-center text-white">
+              <NumberTicker value={20000} />
+              <span className="ml-1">+</span>
+            </div>
+            <div>Members</div>
+          </div>
+          <div className="flex flex-col items-center">
+            <div className="w-24 h-24 rounded-full overflow-hidden mb-4">
+              <img
+                src="/capitalHungry.jpg"
+                alt="Capital Hungry"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="flex flex-row items-center text-white">
+              <NumberTicker value={750000} />
+              <span className="ml-1">+</span>
+            </div>
+            <div>Members</div>
+          </div>
         </div>
         <div
           ref={ref}

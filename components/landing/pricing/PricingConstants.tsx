@@ -1,7 +1,7 @@
 export const pricingPlans = [
   {
-    title: "Basic",
-    price: "$95.00/mo",
+    title: "Monthly",
+    price: "$79.99/mo",
     features: [
       "Real-time market headlines",
       "Basic economic calendar",
@@ -9,8 +9,8 @@ export const pricingPlans = [
     ],
   },
   {
-    title: "Pro",
-    price: "$125.00/mo",
+    title: "Annualy",
+    price: "$795.00/mo",
     features: [
       "All Basic features",
       "Full economic calendar",

@@ -21,9 +21,9 @@ export function UserAvatarComponent({
             />
           </div>
           <h2 className="text-2xl font-bold text-white mb-1">{name}</h2>
-          <p className="text-sm font-medium text-white/80 mb-7">{title}</p>
+          <p className="text-sm font-bold text-indigo-500 mb-7">{title}</p>
           <div className="w-full h-0.5 bg-white mb-6"></div>
-          <p className="text-center text-s text-white/90 flex-grow">
+          <p className="text-center text-s text-white/90 flex-grow italic">
             {description}
           </p>
         </div>

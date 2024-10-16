@@ -5,7 +5,7 @@ import UserProfiles from "./user-profile-constants";
 
 export function UserProfileSection() {
   return (
-    <section className="relative py-80 bg-black-900 overflow-hidden">
+    <section className="relative py-20 bg-black-900 overflow-hidden">
       <div className="absolute inset-0 opacity-50">
         <DotPattern
           width={32}
@@ -20,7 +20,7 @@ export function UserProfileSection() {
         <h1 className="text-5xl font-bold text-center text-white mb-4">
           The Dashboard for Everyone
         </h1>
-        <h2 className="text-xl text-center text-slate-400 mb-40">
+        <h2 className="text-xl text-center text-slate-400 mb-20">
           We want to cater to your needs, we're in this together
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
