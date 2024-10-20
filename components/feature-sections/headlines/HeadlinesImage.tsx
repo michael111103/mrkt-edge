@@ -2,7 +2,7 @@ import { useInView } from "framer-motion";
 import React, { useEffect, useRef, useState } from "react";
 import { headlines } from "./ScrollingHeadlinesConstants";
 
-export const ScrollingHeadlines: React.FC = () => {
+export const HeadlinesImage: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const isInView = useInView(containerRef, { once: false, margin: "-100px" });
   const [scrollPosition, setScrollPosition] = useState(0);

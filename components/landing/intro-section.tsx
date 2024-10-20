@@ -2,15 +2,28 @@
 
 import { PlayCircleIcon } from "@heroicons/react/24/solid";
 import { useInView } from "framer-motion";
-import { Lock } from "lucide-react";
-import { useRef } from "react";
+import { Lock, Unlock } from "lucide-react";
+import { useRef, useState } from "react";
 import { BorderBeam } from "../magicui/border-beam";
-import { NumberTicker } from "../magicui/number-ticker";
 import { Button } from "../ui/button";
 
 const IntroSection = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
+  const [isUnlocking, setIsUnlocking] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(false);
+
+  const handleUnlock = () => {
+    setIsUnlocking(true);
+    setTimeout(() => {
+      setIsUnlocked(true);
+      setIsUnlocking(false);
+    }, 500);
+
+    setTimeout(() => {
+      window.open("https://tally.so/r/nrlRgl", "_blank");
+    }, 1000);
+  };
 
   return (
     <>
@@ -22,47 +35,21 @@ const IntroSection = () => {
           MRKT
         </h1>
         <p className="mb-8 text-2xl tracking-tight text-gray-400 md:text-2xl text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms]">
-          All the Financial Data You Need in One Place.
+          Unlock The Ultimate Financial Intelligence Hub with Real-Time Market
+          Insights and AI-Powered Data.
         </p>
-        <a href="https://tally.so/r/nrlRgl" target="_blank">
-          <Button className="translate-y-[-1rem] text-md p-5 animate-fade-in gap-1 rounded-lg text-black opacity-0 ease-in-out [--animation-delay:600ms]">
-            <span>Unlock MRKT</span>
+        <Button
+          onClick={handleUnlock}
+          disabled={isUnlocking || isUnlocked}
+          className="translate-y-[-1rem] text-md p-5 animate-fade-in gap-1 rounded-lg text-black opacity-0 ease-in-out [--animation-delay:600ms]"
+        >
+          <span>{"Unlock MRKT"}</span>
+          {isUnlocked ? (
+            <Unlock className="ml-1 size-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
+          ) : (
             <Lock className="ml-1 size-4 transition-transform duration-300 ease-in-out group-hover:translate-x-1" />
-          </Button>
-        </a>
-        <div className="py-10 font-bold translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:800ms]">
-          Trusted By
-        </div>
-        <div className="flex flex-row justify-center space-x-16 translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:1000ms]">
-          <div className="flex flex-col items-center">
-            <div className="w-24 h-24 rounded-full overflow-hidden mb-4">
-              <img
-                src="/capitalHungry.jpg"
-                alt="Capital Hungry"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="flex flex-row items-center text-white">
-              <NumberTicker value={20000} />
-              <span className="ml-1">+</span>
-            </div>
-            <div>Members</div>
-          </div>
-          <div className="flex flex-col items-center">
-            <div className="w-24 h-24 rounded-full overflow-hidden mb-4">
-              <img
-                src="/capitalHungry.jpg"
-                alt="Capital Hungry"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div className="flex flex-row items-center text-white">
-              <NumberTicker value={750000} />
-              <span className="ml-1">+</span>
-            </div>
-            <div>Members</div>
-          </div>
-        </div>
+          )}
+        </Button>
         <div
           ref={ref}
           className="relative mt-[4rem] animate-fade-up opacity-0 [--animation-delay:400ms] [perspective:2000px] after:absolute after:inset-0 after:z-50 after:[background:linear-gradient(to_top,hsl(var(--background))_30%,transparent)]"

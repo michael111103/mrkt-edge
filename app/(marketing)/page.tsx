@@ -5,7 +5,6 @@ import Footer from "@/components/Footer";
 import IntroSection from "@/components/landing/intro-section";
 import PricingSection from "@/components/landing/pricing/PricingSection";
 import ToolsAndIntegrationSection from "@/components/landing/tools/tools-and-integration-section";
-import { UserProfileSection } from "@/components/landing/user-profiles/UserProfileSection";
 import { useEffect, useRef } from "react";
 
 export default function Page() {
@@ -54,7 +53,7 @@ export default function Page() {
       <div ref={introRef} className="transition-opacity duration-500">
         <IntroSection />
       </div>
-      <UserProfileSection />
+      {/* <UserProfileSection /> */}
       <div
         ref={featuresRef}
         className="opacity-0 transition-opacity duration-500"

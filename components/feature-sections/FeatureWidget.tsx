@@ -1,10 +1,5 @@
 import { motion, useInView } from "framer-motion";
 import { memo, useRef } from "react";
-import { CentralBankEvents } from "./central-bank-events/CentralBankEvents";
-import { DataCharts } from "./data-charts/DataCharts";
-import { EconomicCalendar } from "./economic-calendar/EconomicCalendar";
-import { ScrollingHeadlines } from "./headlines/ScrollingHeadlines";
-import { LatestNews } from "./latest-news/LatestNews";
 
 interface FeatureWidgetProps {
   title: string;
@@ -29,36 +24,52 @@ function FeatureWidgetBase({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8, ease: "easeInOut" }}
     >
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-8 w-full max-w-[90%] xl:max-w-[80%]">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-2 w-full max-w-[90%] xl:max-w-[80%]">
         <motion.div
           className={`w-full lg:w-1/2 ${
             alignRight ? "lg:order-2" : "lg:order-1"
-          }`}
+          } flex justify-center`}
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
         >
-          <h2 className="text-5xl font-semibold mb-4 text-white">{title}</h2>
-          <p className="text-lg text-gray-400">{subtitle}</p>
+          <div className="w-full lg:w-[60%]">
+            <h2 className="text-5xl font-semibold mb-4 text-white">{title}</h2>
+            <p className="text-lg text-gray-400">{subtitle}</p>
+          </div>
         </motion.div>
         <motion.div
           className={`w-full lg:w-1/2 ${
             alignRight ? "lg:order-1" : "lg:order-2"
-          }`}
+          } flex justify-center items-center`}
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
         >
           {title === "Market Headlines" ? (
-            <ScrollingHeadlines />
+            <img
+              src="/screenshot_one.png"
+              alt="Market Headlines"
+              className="hidden dark:block w-[40vw] h-[40vh] object-contain"
+            />
           ) : title === "Economic Calendar" ? (
-            <EconomicCalendar />
+            <img
+              src="/screenshot_two.png"
+              alt="Economic Calendar"
+              className="hidden dark:block w-[40vw] h-[40vh] object-contain"
+            />
           ) : title === "Central Bank Events" ? (
-            <CentralBankEvents />
+            <img
+              src="/screenshot_three.png"
+              alt="Central Bank Events"
+              className="hidden dark:block w-[40vw] h-[40vh] object-contain"
+            />
           ) : title === "Data Charts" ? (
-            <DataCharts />
-          ) : title === "Latest News" ? (
-            <LatestNews />
+            <img
+              src="/screenshot_four.png"
+              alt="Data Charts"
+              className="hidden dark:block w-[40vw] h-[40vh] object-contain"
+            />
           ) : null}
         </motion.div>
       </div>

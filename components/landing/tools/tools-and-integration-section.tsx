@@ -19,7 +19,7 @@ const ToolsAndIntegrationSection = () => {
   return (
     <motion.div
       ref={sectionRef}
-      className="py-24 sm:py-32 bg-black"
+      className="py-24 sm:py-32"
       initial={{ opacity: 0 }}
       animate={isInView ? { opacity: 1 } : {}}
       transition={{ duration: 0.8, ease: "easeInOut" }}
@@ -31,7 +31,7 @@ const ToolsAndIntegrationSection = () => {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
         >
-          Powered by the Best in the Industry
+          Powered By The Best In The Industry
         </motion.h2>
         <motion.p
           className="mt-6 text-center text-lg leading-8 text-gray-400 mx-auto max-w-3xl"

@@ -1,23 +1,21 @@
 export const pricingPlans = [
   {
-    title: "Monthly",
-    price: "$79.99/mo",
-    features: [
-      "Real-time market headlines",
-      "Basic economic calendar",
-      "Limited news access",
-    ],
+    tag: "Monthly",
+    price: "$75.00",
+    description: "A flexible plan for getting started.",
   },
   {
-    title: "Annualy",
-    price: "$795.00/mo",
-    features: [
-      "All Basic features",
-      "Full economic calendar",
-      "Central bank events",
-      "Advanced news analysis",
-      "Basic data charts",
-    ],
-    isPopular: true,
+    tag: "Anually",
+    price: "$795.00",
+    description: "Save nearly 20% compared to the monthly plan.",
   },
+];
+
+export const featuresList = [
+  "All Basic features",
+  "Full Economic Calendar",
+  "Live Central Bank Events",
+  "Live Financial News",
+  "Sentiment Analysis",
+  "Live Financial Data Charts",
 ];
