@@ -33,7 +33,7 @@ const IntroSection = () => {
       >
         <h1 className="bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text py-20 text-6xl font-medium leading-none tracking-tight text-transparent text-balance sm:text-4xl md:text-5xl lg:text-6xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
           Unlock The Ultimate Financial Intelligence Hub with Real-Time Market
-          Insights and AI-Powered Data
+          Data and AI-Powered Insights
         </h1>
         {/* <p className="mb-8 text-2xl tracking-tight text-gray-400 md:text-2xl text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms]">
           Unlock The Ultimate Financial Intelligence Hub with Real-Time Market
