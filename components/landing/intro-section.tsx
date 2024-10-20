@@ -31,13 +31,14 @@ const IntroSection = () => {
         id="hero"
         className="relative mx-auto mt-32 max-w-[80rem] px-6 text-center md:px-8"
       >
-        <h1 className="bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text py-20 text-7xl font-medium leading-none tracking-tight text-transparent text-balance sm:text-6xl md:text-7xl lg:text-8xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
-          MRKT
+        <h1 className="bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text py-20 text-6xl font-medium leading-none tracking-tight text-transparent text-balance sm:text-4xl md:text-5xl lg:text-6xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
+          Unlock The Ultimate Financial Intelligence Hub with Real-Time Market
+          Insights and AI-Powered Data
         </h1>
-        <p className="mb-8 text-2xl tracking-tight text-gray-400 md:text-2xl text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms]">
+        {/* <p className="mb-8 text-2xl tracking-tight text-gray-400 md:text-2xl text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:400ms]">
           Unlock The Ultimate Financial Intelligence Hub with Real-Time Market
           Insights and AI-Powered Data.
-        </p>
+        </p> */}
         <Button
           onClick={handleUnlock}
           disabled={isUnlocking || isUnlocked}
