@@ -48,25 +48,25 @@ function FeatureWidgetBase({
         >
           {title === "Market Headlines" ? (
             <img
-              src="/screenshot_one.png"
+              src="/headlines.png"
               alt="Market Headlines"
               className="hidden dark:block w-[40vw] h-[40vh] object-contain"
             />
           ) : title === "Economic Calendar" ? (
             <img
-              src="/screenshot_two.png"
+              src="/economic_calendar.png"
               alt="Economic Calendar"
               className="hidden dark:block w-[40vw] h-[40vh] object-contain"
             />
           ) : title === "Central Bank Events" ? (
             <img
-              src="/screenshot_three.png"
+              src="/central_bank_events.png"
               alt="Central Bank Events"
               className="hidden dark:block w-[40vw] h-[40vh] object-contain"
             />
           ) : title === "Data Charts" ? (
             <img
-              src="/screenshot_four.png"
+              src="/global_central_banks.png"
               alt="Data Charts"
               className="hidden dark:block w-[40vw] h-[40vh] object-contain"
             />

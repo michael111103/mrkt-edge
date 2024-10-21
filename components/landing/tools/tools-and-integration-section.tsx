@@ -24,7 +24,7 @@ const ToolsAndIntegrationSection = () => {
       animate={isInView ? { opacity: 1 } : {}}
       transition={{ duration: 0.8, ease: "easeInOut" }}
     >
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <motion.h2
           className="text-center text-3xl font-bold tracking-tight text-white sm:text-4xl"
           initial={{ opacity: 0, y: 50 }}
@@ -60,6 +60,7 @@ const ToolsAndIntegrationSection = () => {
               toRef={mrktRef}
               duration={3}
               delay={0}
+              curvature={25}
             />
             <AnimatedBeam
               containerRef={containerRef}
@@ -74,6 +75,7 @@ const ToolsAndIntegrationSection = () => {
               toRef={mrktRef}
               duration={3}
               delay={2}
+              curvature={-25}
             />
             {/* MRKT to User */}
             <AnimatedBeam
@@ -135,22 +137,22 @@ const ToolsAndIntegrationSection = () => {
             </motion.div>
             <motion.div
               ref={mrktRef}
-              className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-black border border-grey rounded-full flex items-center justify-center text-white font-bold z-10"
+              className="absolute left-1/2 top-1/3.5 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-black border border-grey rounded-full flex items-center justify-center text-white font-bold z-10"
               initial={{ opacity: 0, scale: 0.5 }}
               animate={isInView ? { opacity: 1, scale: 1 } : {}}
               transition={{ duration: 0.8, ease: "easeOut", delay: 1 }}
             >
-              MRKT
+              <span className="font-poppins font-medium">MRKT</span>
             </motion.div>
             <motion.div
               ref={userRef}
-              className="absolute right-0 top-1/2 transform -translate-y-1/2 w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center"
+              className="absolute right-0 top-1/2.5 transform -translate-y-1/2 w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center"
               initial={{ opacity: 0, x: 50 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, ease: "easeOut", delay: 1.2 }}
             >
               <svg
-                className="w-10 h-10 text-white"
+                className="w-8 h-8 text-white"
                 fill="currentColor"
                 viewBox="0 0 20 20"
                 xmlns="http://www.w3.org/2000/svg"
