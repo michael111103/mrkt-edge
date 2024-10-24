@@ -5,7 +5,7 @@ import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
 
-const ToolsAndIntegrationSection = () => {
+const PartnersSection = () => {
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
@@ -23,6 +23,7 @@ const ToolsAndIntegrationSection = () => {
       initial={{ opacity: 0 }}
       animate={isInView ? { opacity: 1 } : {}}
       transition={{ duration: 0.8, ease: "easeInOut" }}
+      id="partners-section"
     >
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <motion.h2
@@ -146,7 +147,7 @@ const ToolsAndIntegrationSection = () => {
             </motion.div>
             <motion.div
               ref={userRef}
-              className="absolute right-0 top-1/2.5 transform -translate-y-1/2 w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center"
+              className="absolute right-0 top-1/2.5 transform -translate-y-1/2 w-20 h-20 bg-slate-900 rounded-full flex items-center justify-center"
               initial={{ opacity: 0, x: 50 }}
               animate={isInView ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.8, ease: "easeOut", delay: 1.2 }}
@@ -171,4 +172,4 @@ const ToolsAndIntegrationSection = () => {
   );
 };
 
-export default ToolsAndIntegrationSection;
+export default PartnersSection;

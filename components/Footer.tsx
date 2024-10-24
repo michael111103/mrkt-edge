@@ -101,7 +101,7 @@ const Footer: React.FC = () => {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
-          <p>&copy; 2023 MRKT. All rights reserved.</p>
+          <p>&copy; 2024 MRKT. All rights reserved.</p>
         </div>
       </div>
     </footer>
