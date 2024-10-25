@@ -17,13 +17,16 @@ function FeaturesCardBase({ features }: FeaturesCardProps) {
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
-      <h2 className="text-3xl font-bold mb-8 mt-14 text-white text-center items-center">
-        Our Feature Suite
+      <h2 className="text-2xl font-bold mb-12 mt-14 text-white text-center items-center">
+        One Step Away From
       </h2>
-      <ul className="grid md:grid-cols-2 gap-x-8 gap-y-3 justify-items-center px-12 pb-12">
+      <ul className="grid md:grid-cols-2 gap-x-40 gap-y-3 justify-items-center px-12 pb-12">
         {features.map((feature, index) => (
-          <li key={index} className="flex text-gray-300 w-full max-w-xs pl-10">
-            <span className="text-purple-500 mr-2 flex-shrink-0">✓</span>
+          <li
+            key={index}
+            className="text-xl flex text-gray-300 w-full max-w-xs pl-10"
+          >
+            <span className="text-purple-500 mr-4 flex-shrink-0">✓</span>
             <span className="flex-grow">{feature}</span>
           </li>
         ))}

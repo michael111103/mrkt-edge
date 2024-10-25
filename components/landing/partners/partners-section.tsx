@@ -35,7 +35,7 @@ const PartnersSection = () => {
           Powered By The Best In The Industry
         </motion.h2>
         <motion.p
-          className="mt-6 text-center text-lg leading-8 text-gray-400 mx-auto max-w-3xl"
+          className="mt-6 text-center text-lg leading-8 text-gray-400 mx-auto max-w-3xl mb-40"
           initial={{ opacity: 0, y: 50 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}

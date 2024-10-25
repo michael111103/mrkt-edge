@@ -24,7 +24,7 @@ function FeatureWidgetBase({
       exit={{ opacity: 0 }}
       transition={{ duration: 0.8, ease: "easeInOut" }}
     >
-      <div className="flex flex-col lg:flex-row items-center justify-between gap-2 w-full max-w-[90%] xl:max-w-[80%]">
+      <div className="flex flex-col lg:flex-row items-center justify-between w-full max-w-[90%] xl:max-w-[80%]">
         <motion.div
           className={`w-full lg:w-1/2 ${
             alignRight ? "lg:order-2" : "lg:order-1"
@@ -50,25 +50,25 @@ function FeatureWidgetBase({
             <img
               src="/headlines.png"
               alt="Market Headlines"
-              className="hidden dark:block w-[40vw] h-[40vh] object-contain"
+              className="hidden dark:block w-[80vw] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
             />
           ) : title === "Economic Calendar" ? (
             <img
               src="/economic_calendar.png"
               alt="Economic Calendar"
-              className="hidden dark:block w-[40vw] h-[40vh] object-contain"
+              className="hidden dark:block w-[80vw] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
             />
           ) : title === "Central Bank Events" ? (
             <img
               src="/central_bank_events.png"
               alt="Central Bank Events"
-              className="hidden dark:block w-[40vw] h-[40vh] object-contain"
+              className="hidden dark:block w-[80vh] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
             />
           ) : title === "Data Charts" ? (
             <img
               src="/global_central_banks.png"
               alt="Data Charts"
-              className="hidden dark:block w-[40vw] h-[40vh] object-contain"
+              className="hidden dark:block w-[80vh] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
             />
           ) : null}
         </motion.div>

@@ -17,5 +17,5 @@ export const featuresList = [
   "Live Central Bank Events",
   "Live Financial News",
   "Sentiment Analysis",
-  "Live Financial Data Charts",
+  "Live Data Charts",
 ];
