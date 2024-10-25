@@ -32,7 +32,6 @@ export default function RootLayout({
           {children}
           <Toaster />
         </ThemeProvider>
-        <div className="text-white text-center py-4">Features</div>
       </body>
     </html>
   );
