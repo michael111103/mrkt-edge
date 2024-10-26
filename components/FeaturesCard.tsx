@@ -26,7 +26,7 @@ function FeaturesCardBase({ features }: FeaturesCardProps) {
             key={index}
             className="text-xl flex text-gray-300 w-full max-w-xs pl-10"
           >
-            <span className="text-purple-500 mr-4 flex-shrink-0">✓</span>
+            <span className="text-green-500 mr-4 flex-shrink-0">✓</span>
             <span className="flex-grow">{feature}</span>
           </li>
         ))}

@@ -70,6 +70,18 @@ function FeatureWidgetBase({
               alt="Data Charts"
               className="hidden dark:block w-[80vh] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
             />
+          ) : title === "AI Insights" ? (
+            <img
+              src="/analysis.png"
+              alt="AI Insights"
+              className="hidden dark:block w-[80vh] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
+            />
+          ) : title === "Volatility Data" ? (
+            <img
+              src="/volatility.png"
+              alt="volume and volatility data"
+              className="hidden dark:block w-[80vh] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
+            />
           ) : null}
         </motion.div>
       </div>

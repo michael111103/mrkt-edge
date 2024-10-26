@@ -2,41 +2,60 @@ import { motion, useInView } from "framer-motion";
 import { memo, useRef } from "react";
 
 interface PricingCardProps {
+  title: string;
   price: string;
-  tag: String;
   description: string;
+  isPopular?: boolean;
+  isYearly?: boolean;
 }
 
-function PricingCardBase({ price, tag, description }: PricingCardProps) {
+function PricingCardBase({
+  title,
+  price,
+  description,
+  isPopular = false,
+  isYearly = false,
+}: PricingCardProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
     <motion.div
       ref={ref}
-      className={`flex flex-col w-full max-w-sm backdrop-filter backdrop-blur-sm rounded-xl p-8 shadow-lg`}
+      className={`flex flex-col w-full max-w-sm h-[500px] rounded-3xl p-8 relative ${
+        isPopular
+          ? "bg-black/80 text-white backdrop-blur-lg"
+          : "bg-white/10 text-white backdrop-blur-md"
+      } border border-white/20 shadow-xl`}
       initial={{ opacity: 0, y: 50 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
-      <p className="text-4xl font-bold text-white">
-        <span className="text-2xl align-top">$</span>
-        {price.replace("$", "")}
+      {isYearly && (
+        <div className="absolute top-0 right-0 bg-green-500 text-white text-xs font-regular px-2 py-1 rounded-tr-3xl rounded-bl-lg">
+          15% OFF
+        </div>
+      )}
+      <h3 className="text-2xl font-bold mb-4">{title}</h3>
+      <div className="w-full h-px bg-white/20 mb-6"></div>
+      <p className="text-4xl font-bold mb-2">
+        {price}
+        <span className="text-lg font-normal">
+          / {isYearly ? "year" : "month"}
+        </span>
       </p>
-      {/* <ul className="text-gray-200 mb-8">
-        {features.map((feature, index) => (
-          <li key={index} className="mb-2">
-            ✓ {feature}
-          </li>
-        ))}
-      </ul> */}
-      <text className="pt-3 pb-10 text-gray-400">{description}</text>
-      <button className="mt-auto bg-purple-500 text-white font-semibold py-2 rounded-lg hover:bg-gray-800 transition-colors">
-        Get Started
+      <p className="mb-8 text-white/70">{description}</p>
+      <div className="flex-grow"></div>
+      <div className="w-full h-px bg-white/20 mb-6"></div>
+      <button
+        className={`w-full py-3 px-6 rounded-full font-semibold transition-colors ${
+          isPopular
+            ? "bg-green-400 text-black hover:bg-green-300"
+            : "bg-white/20 text-white hover:bg-white/30"
+        }`}
+      >
+        Start now
       </button>
-      <span className="absolute top-0 right-0 bg-purple-500 text-white text-bold py-1 px-3 rounded-bl-lg rounded-tr-xl text-sm">
-        {tag}
-      </span>
     </motion.div>
   );
 }

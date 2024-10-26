@@ -1,25 +1,31 @@
 import { FeaturesCard } from "@/components/FeaturesCard";
 import { PricingCard } from "@/components/PricingCard";
-import { featuresList, pricingPlans } from "./PricingConstants";
+import { featuresList } from "./PricingConstants";
 
 export default function PricingSection() {
   return (
-    <section className="px-6 md:px-8" id="pricing-section">
-      <h2 className="text-center text-4xl font-bold mb-40 text-white">
-        Unlock The Next Step In Your Trading Journey
-      </h2>
-      <div className="flex justify-center gap-24 mb-20">
-        {pricingPlans.map((plan, index) => (
+    <section className="py-20 bg-gradient-to-b from-zinc-900 to-black">
+      <div className="container mx-auto px-4">
+        <h2 className="text-5xl font-bold text-center mb-16 text-white">
+          Pricing Plans
+        </h2>
+        <div className="flex flex-col md:flex-row justify-center items-stretch gap-8 mb-16">
           <PricingCard
-            key={index}
-            tag={plan.tag}
-            price={plan.price}
-            description={plan.description}
+            title="Monthly Plan"
+            price="$75.00"
+            description="A flexible plan on a monthly basis, see if it's the right fit for you"
           />
-        ))}
-      </div>
-      <div className="flex justify-center">
-        <FeaturesCard features={featuresList} />
+          <PricingCard
+            title="Yearly Plan"
+            price="$750.00"
+            description="A more affordable plan on a yearly basis, see if it's the right fit for you"
+            isPopular={true}
+            isYearly={true}
+          />
+        </div>
+        <div className="flex justify-center">
+          <FeaturesCard features={featuresList} />
+        </div>
       </div>
     </section>
   );

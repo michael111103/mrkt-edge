@@ -15,7 +15,7 @@ const Footer: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div>
-            <h3 className="text-xl font-bold mb-4">MRKT</h3>
+            <h3 className="text-xl font-regular mb-4 font-poppins">MRKT</h3>
             <p className="text-gray-400">
               Empowering traders with cutting-edge market insights.
             </p>
@@ -77,7 +77,7 @@ const Footer: React.FC = () => {
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
-          <p>&copy; 2024 MRKT. All rights reserved.</p>
+          <p>&copy; 2024 MRKT Technologies Inc. All rights reserved.</p>
         </div>
       </div>
     </footer>

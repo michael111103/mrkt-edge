@@ -12,7 +12,7 @@ export const pricingPlans = [
 ];
 
 export const featuresList = [
-  "All Basic features",
+  "Volume & Volatility Data",
   "Full Economic Calendar",
   "Live Central Bank Events",
   "Live Financial News",
