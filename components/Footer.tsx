@@ -13,7 +13,7 @@ const Footer: React.FC = () => {
   return (
     <footer className="bg-black text-white py-12">
       <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
           <div>
             <h3 className="text-xl font-regular mb-4 font-poppins">MRKT</h3>
             <p className="text-gray-400">

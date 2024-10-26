@@ -18,4 +18,6 @@ export const featuresList = [
   "Live Financial News",
   "Sentiment Analysis",
   "Live Data Charts",
+  "Detailed AI Insights & Summaries",
+  "Real-Time Market Headlines",
 ];

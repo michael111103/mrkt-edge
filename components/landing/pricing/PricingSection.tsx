@@ -4,12 +4,12 @@ import { featuresList } from "./PricingConstants";
 
 export default function PricingSection() {
   return (
-    <section className="py-20 bg-gradient-to-b from-zinc-900 to-black">
+    <section className="py-20 bg-gradient-to-b from-black via-zinc-900 to-black">
       <div className="container mx-auto px-4">
-        <h2 className="text-5xl font-bold text-center mb-16 text-white">
+        <h2 className="text-5xl font-bold text-center mb-24 text-white">
           Pricing Plans
         </h2>
-        <div className="flex flex-col md:flex-row justify-center items-stretch gap-8 mb-16">
+        <div className="flex flex-col md:flex-row justify-center items-stretch gap-16 mb-16">
           <PricingCard
             title="Monthly Plan"
             price="$75.00"

@@ -32,7 +32,7 @@ function PricingCardBase({
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
       {isYearly && (
-        <div className="absolute top-0 right-0 bg-green-500 text-white text-xs font-regular px-2 py-1 rounded-tr-3xl rounded-bl-lg">
+        <div className="absolute top-0 right-0 bg-green-500 text-white text-xs font-regular px-4 py-2 rounded-tr-3xl rounded-bl-lg">
           15% OFF
         </div>
       )}
