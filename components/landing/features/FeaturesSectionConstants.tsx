@@ -6,6 +6,12 @@ export const features = [
     alignRight: true,
   },
   {
+    title: "AI Insights",
+    subtitle:
+      "There's a massive amount of information out there. Our AI is here to help you make sense of it all. Trained on the industries leading models, enjoy the cutting edge of MRKT tools.",
+    alignRight: true,
+  },
+  {
     title: "Economic Calendar",
     subtitle:
       "Get an overview of upcoming events along with impact tags to easily distinguish what's most important. Stay ahead of the game with real time updates on actual, forecast, and previous data.",
@@ -22,12 +28,6 @@ export const features = [
     subtitle:
       "Find all the most significant data all in one place, whether you're looking for inflation data or CPI. Our dashboard has everything you need.",
     alignRight: false,
-  },
-  {
-    title: "AI Insights",
-    subtitle:
-      "There's a massive amount of information out there. Our AI is here to help you make sense of it all. Trained on the industries leading models, enjoy the cutting edge of MRKT tools.",
-    alignRight: true,
   },
   {
     title: "Volatility Data",

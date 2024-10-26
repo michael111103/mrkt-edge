@@ -95,7 +95,7 @@ const PartnersSection = () => {
             >
               <div
                 ref={capitalHungryRef}
-                className="w-16 h-16 bg-black rounded-full flex items-center justify-center overflow-hidden"
+                className="w-20 h-20 bg-black border-2 border-grey rounded-full flex items-center justify-center overflow-hidden"
               >
                 <div className="relative w-full h-full">
                   <Image
@@ -108,13 +108,13 @@ const PartnersSection = () => {
                 </div>
               </div>
               <div
-                ref={fxStreetRef}
-                className="w-16 h-16 bg-black rounded-full flex items-center justify-center overflow-hidden"
+                ref={reutersRef}
+                className="w-20 h-20 bg-black border-2 border-grey rounded-full flex items-center justify-center p-2 overflow-hidden"
               >
                 <div className="relative w-full h-full">
                   <Image
-                    src="/fx.jpg"
-                    alt="FX Street"
+                    src="/reuters.jpg"
+                    alt="Reuters"
                     layout="fill"
                     objectFit="cover"
                     className="rounded-full"
@@ -122,13 +122,13 @@ const PartnersSection = () => {
                 </div>
               </div>
               <div
-                ref={reutersRef}
-                className="w-16 h-16 bg-black rounded-full flex items-center justify-center overflow-hidden"
+                ref={fxStreetRef}
+                className="w-20 h-20 bg-black border-2 border-grey rounded-full flex items-center justify-center overflow-hidden"
               >
                 <div className="relative w-full h-full">
                   <Image
-                    src="/reuters.jpg"
-                    alt="Reuters"
+                    src="/fx.jpg"
+                    alt="FX Street"
                     layout="fill"
                     objectFit="cover"
                     className="rounded-full"

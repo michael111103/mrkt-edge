@@ -50,17 +50,23 @@ function FeatureWidgetBase({
             <img
               src="/headlines.png"
               alt="Market Headlines"
-              className="hidden dark:block w-[80vw] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
+              className="hidden dark:block w-[80vw] h-[80vh] [perspective:2000px] lg:w-[60vw] lg:h-[60vh] object-contain"
+            />
+          ) : title === "AI Insights" ? (
+            <img
+              src="/insights.png"
+              alt="AI Insights"
+              className="hidden dark:block w-[80vh] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
             />
           ) : title === "Economic Calendar" ? (
             <img
-              src="/economic_calendar.png"
+              src="/calendar.png"
               alt="Economic Calendar"
               className="hidden dark:block w-[80vw] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
             />
           ) : title === "Central Bank Events" ? (
             <img
-              src="/central_bank_events.png"
+              src="/centralbanks.png"
               alt="Central Bank Events"
               className="hidden dark:block w-[80vh] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
             />
@@ -68,12 +74,6 @@ function FeatureWidgetBase({
             <img
               src="/global_central_banks.png"
               alt="Data Charts"
-              className="hidden dark:block w-[80vh] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
-            />
-          ) : title === "AI Insights" ? (
-            <img
-              src="/analysis.png"
-              alt="AI Insights"
               className="hidden dark:block w-[80vh] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
             />
           ) : title === "Volatility Data" ? (

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 
 @tailwind base;
 @tailwind components;
@@ -6,7 +6,7 @@
 
 @layer base {
   html {
-    font-family: 'Poppins', system-ui, sans-serif;
+    font-family: "Poppins", system-ui, sans-serif;
   }
 }
 
@@ -44,7 +44,7 @@
 
     /* Custom properties */
     --navigation-height: 3.5rem;
-    --color-one: #08c0a7;
+    --color-one: #8872b5;
     --color-two: #fe8bbb;
     --color-three: #9e7aff;
 
