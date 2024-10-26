@@ -58,7 +58,7 @@ function NavBar({ className, navItems }: NavBarProps) {
     return (
       <Menu as="div" className="relative inline-block text-left w-full">
         <div className="flex justify-center">
-          <MenuButton className="inline-flex justify-center rounded-md bg-transparent px-4 py-2 ml-4 text-m font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75">
+          <MenuButton className="inline-flex justify-center rounded-md bg-transparent px-4 py-2 ml-8 text-m font-medium text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-opacity-75">
             Menu
             <ChevronDownIcon
               className="ml-2 -mr-1 h-5 w-5 text-white"
