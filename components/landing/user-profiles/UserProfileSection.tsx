@@ -21,7 +21,7 @@ export function UserProfileSection() {
           The Dashboard for Everyone
         </h1>
         <h2 className="text-xl text-center text-slate-400 mb-20">
-          We want to cater to your needs, we're in this together
+          {`We want to cater to your needs, we're in this together`}
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {UserProfiles.map((profile, index) => (
