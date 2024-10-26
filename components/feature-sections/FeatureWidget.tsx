@@ -72,13 +72,13 @@ function FeatureWidgetBase({
             />
           ) : title === "Data Charts" ? (
             <img
-              src="/global_central_banks.png"
+              src="/rates.png"
               alt="Data Charts"
               className="hidden dark:block w-[80vh] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
             />
           ) : title === "Volatility Data" ? (
             <img
-              src="/volatility.png"
+              src="/volatility2.png"
               alt="volume and volatility data"
               className="hidden dark:block w-[80vh] h-[80vh] lg:w-[60vw] lg:h-[60vh] object-contain"
             />
