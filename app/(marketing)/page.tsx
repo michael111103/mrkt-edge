@@ -66,9 +66,9 @@ export default function Page() {
         ref={pricingRef}
         className="opacity-0 transition-opacity duration-500"
       >
-        {/* <div className="mb-80 mt-80">
+        <div className="mb-80 mt-80">
           <PricingSection />
-        </div> */}
+        </div>
         <Footer />
       </div>
     </div>

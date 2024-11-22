@@ -48,6 +48,15 @@ function PricingCardBase({
       <div className="flex-grow"></div>
       <div className="w-full h-px bg-white/20 mb-6"></div>
       <button
+        onClick={() => {
+          if (isYearly) {
+            window.location.href =
+              "http://localhost:5173/dashboard?plan=annual";
+          } else {
+            window.location.href =
+              "http://localhost:5173/dashboard?plan=monthly";
+          }
+        }}
         className={`w-full py-3 px-6 rounded-full font-semibold transition-colors ${
           isPopular
             ? "bg-green-400 text-black hover:bg-green-300"

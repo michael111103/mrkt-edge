@@ -19,12 +19,9 @@ export function SiteHeader() {
       >
         MRKT
       </Link>
-      {/* <div className="flex-grow flex justify-center">
-        <NavBar navItems={["Features", "Partners", "Pricing", "Contact"]} />
-      </div> */}
       <Link
         className="text-lg bg-clip-text flex items-center bg-gradient-to-br from-white from-30% to-white/40"
-        href="https://tally.so/r/nrlRgl"
+        href="http://localhost:5173/"
       >
         Unlock MRKT
       </Link>
