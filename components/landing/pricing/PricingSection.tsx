@@ -10,6 +10,8 @@ import { Switch } from "@/components/ui/switch";
 import { ArrowRight, Check } from "lucide-react";
 import { useState } from "react";
 import Section from "../section";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 const pricingOptions = [
   {
@@ -55,6 +57,30 @@ const pricingOptions = [
 
 export default function PricingSection() {
   const [isYearly, setIsYearly] = useState(false);
+  const sectionRef = useRef(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.2,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+      },
+    },
+  };
 
   return (
     <Section
@@ -62,8 +88,17 @@ export default function PricingSection() {
       subtitle="Simple, Transparent Pricing"
       className="bg-black"
     >
-      <div className="container mx-auto max-w-5xl">
-        <div className="mt-5 flex items-center justify-center space-x-2">
+      <motion.div
+        ref={sectionRef}
+        initial="hidden"
+        animate={isInView ? "visible" : "hidden"}
+        variants={containerVariants}
+        className="container mx-auto max-w-5xl"
+      >
+        <motion.div
+          variants={itemVariants}
+          className="mt-5 flex items-center justify-center space-x-2"
+        >
           <span
             className={`font-bold ${!isYearly ? "" : "text-muted-foreground"}`}
           >
@@ -75,51 +110,53 @@ export default function PricingSection() {
           >
             Yearly
           </span>
-        </div>
+        </motion.div>
         <div className="mx-auto grid gap-6 px-10 py-8 lg:grid-cols-2">
           {pricingOptions.map((option, index) => (
-            <Card key={index} className="flex flex-col shadow-none">
-              <CardHeader>
-                <CardTitle>{option.name}</CardTitle>
-                <p className="text-muted-foreground">{option.description}</p>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <div className="text-3xl font-bold">
-                  {isYearly ? option.yearlyPrice : option.price}
-                  <span className="text-sm font-medium text-muted-foreground">
-                    {isYearly ? "/year" : "/month"}
-                  </span>
-                </div>
-                <ul className="mt-4 space-y-2">
-                  {option.features.map((feature, featureIndex) => (
-                    <li key={featureIndex} className="flex items-center">
-                      <Check className="mr-2 h-4 w-4 text-primary" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </CardContent>
-              <CardFooter>
-                <Button
-                  className="w-full"
-                  onClick={() => {
-                    const isCapitalHungry =
-                      option.name.props.children[1] !== undefined;
-                    const route = isCapitalHungry
-                      ? "/capital-hungry"
-                      : "/dashboard";
-                    const planType = isYearly ? "annual" : "monthly";
-                    window.location.href = `https://app.mrktedge.ai/${route}?plan=${planType}`;
-                  }}
-                >
-                  Choose Plan
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </CardFooter>
-            </Card>
+            <motion.div key={index} variants={itemVariants}>
+              <Card className="flex flex-col shadow-none">
+                <CardHeader>
+                  <CardTitle>{option.name}</CardTitle>
+                  <p className="text-muted-foreground">{option.description}</p>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <div className="text-3xl font-bold">
+                    {isYearly ? option.yearlyPrice : option.price}
+                    <span className="text-sm font-medium text-muted-foreground">
+                      {isYearly ? "/year" : "/month"}
+                    </span>
+                  </div>
+                  <ul className="mt-4 space-y-2">
+                    {option.features.map((feature, featureIndex) => (
+                      <li key={featureIndex} className="flex items-center">
+                        <Check className="mr-2 h-4 w-4 text-primary" />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+                <CardFooter>
+                  <Button
+                    className="w-full"
+                    onClick={() => {
+                      const isCapitalHungry =
+                        option.name.props.children[1] !== undefined;
+                      const route = isCapitalHungry
+                        ? "/capital-hungry"
+                        : "/dashboard";
+                      const planType = isYearly ? "annual" : "monthly";
+                      window.location.href = `https://app.mrktedge.ai/${route}?plan=${planType}`;
+                    }}
+                  >
+                    Choose Plan
+                    <ArrowRight className="ml-2 h-4 w-4" />
+                  </Button>
+                </CardFooter>
+              </Card>
+            </motion.div>
           ))}
         </div>
-      </div>
+      </motion.div>
     </Section>
   );
 }

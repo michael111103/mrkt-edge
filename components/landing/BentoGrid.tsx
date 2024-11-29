@@ -1,4 +1,5 @@
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { CalendarMock } from "../mocks/CalendarMock";
 import { EventAnalysisMock } from "../mocks/EventAnalysisMock";
@@ -25,20 +26,49 @@ const FeatureTitle = ({
 );
 
 const BentoGrid = () => {
+  const gridRef = useRef(null);
+  const isInView = useInView(gridRef, { once: true, margin: "-100px" });
+
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.2,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+      },
+    },
+  };
+
   return (
     <Section
       title="Solution"
       subtitle="Institutional-Grade Trading Intelligence."
     >
-      <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 p-4">
+      <motion.div
+        ref={gridRef}
+        initial="hidden"
+        animate={isInView ? "visible" : "hidden"}
+        variants={containerVariants}
+        className="mx-auto max-w-7xl"
+      >
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 p-4">
           {/* Left Column Stack - Takes up 2 columns */}
-          <div className="md:col-span-2 grid grid-rows-[1fr_1fr] gap-4 h-[800px]">
+          <div className="md:col-span-2 grid grid-rows-[1fr_1fr] gap-6 h-[800px]">
             {/* Headlines Section */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
+              variants={itemVariants}
               className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)]"
             >
               <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/50 to-transparent group-hover:opacity-0 transition-all duration-500" />
@@ -57,9 +87,7 @@ const BentoGrid = () => {
 
             {/* Economic Calendar Section */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
+              variants={itemVariants}
               className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)]"
             >
               <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/50 to-transparent group-hover:opacity-0 transition-all duration-500" />
@@ -77,9 +105,7 @@ const BentoGrid = () => {
 
           {/* Event Analysis Section - Takes up 1 column */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.4 }}
+            variants={itemVariants}
             className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[800px]"
           >
             <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/50 to-transparent group-hover:opacity-0 transition-all duration-500" />
@@ -96,9 +122,7 @@ const BentoGrid = () => {
 
           {/* Bottom Row - Split between Global Rates and Session Volume */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
+            variants={itemVariants}
             className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] md:col-span-2"
           >
             <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/50 to-transparent group-hover:opacity-0 transition-all duration-500" />
@@ -114,9 +138,7 @@ const BentoGrid = () => {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.5 }}
+            variants={itemVariants}
             className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)]"
           >
             <div className="absolute inset-0 bg-gradient-to-b from-black/90 via-black/50 to-transparent group-hover:opacity-0 transition-all duration-500" />
@@ -131,7 +153,7 @@ const BentoGrid = () => {
             <SessionVolumeMock />
           </motion.div>
         </div>
-      </div>
+      </motion.div>
     </Section>
   );
 };

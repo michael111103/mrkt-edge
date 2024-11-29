@@ -1,6 +1,6 @@
-import { motion } from "framer-motion"
-import Flag from "react-flagkit"
-import { Fragment } from "react"
+import { motion } from "framer-motion";
+import Flag from "react-flagkit";
+import { Fragment } from "react";
 
 export const CalendarMock = () => {
   const mockEvents = [
@@ -74,10 +74,10 @@ export const CalendarMock = () => {
         },
       ],
     },
-  ]
+  ];
 
   return (
-    <div className="p-4 h-full mt-24">
+    <div className="p-4 h-full mt-28">
       <div className="flex gap-2 mb-4">
         <div className="bg-[#222] text-white px-3 py-1.5 text-sm rounded-md border border-[#333] flex items-center gap-2">
           Countries (1)
@@ -156,5 +156,5 @@ export const CalendarMock = () => {
         </table>
       </div>
     </div>
-  )
-}
+  );
+};

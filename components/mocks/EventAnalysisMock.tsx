@@ -1,6 +1,3 @@
-import { motion } from "framer-motion";
-import { X } from "lucide-react";
-
 export const EventAnalysisMock = () => {
   return (
     <div className="p-6 h-full mt-20">

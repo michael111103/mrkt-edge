@@ -1,6 +1,5 @@
 "use client";
 
-import FeaturesSections from "@/components/feature-sections/FeaturesSections";
 import Footer from "@/components/Footer";
 import BentoGrid from "@/components/landing/BentoGrid";
 import IntroSection from "@/components/landing/intro-section";
@@ -64,14 +63,6 @@ export default function Page() {
         <BentoGrid />
       </div>
       <Testimonials />
-
-      {/* <div
-        ref={featuresRef}
-        className="opacity-0 transition-opacity duration-500"
-      >
-        <FeaturesSections />
-        <PartnersSection />
-      </div> */}
       <PartnersSection />
       <div
         ref={pricingRef}

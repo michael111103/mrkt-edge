@@ -1,6 +1,6 @@
-import { Brain, Copy } from "lucide-react"
-import { motion } from "framer-motion"
-import { AnimatedList } from "@/components/ui/animated-list"
+import { Brain, Copy } from "lucide-react";
+import { motion } from "framer-motion";
+import { AnimatedList } from "@/components/ui/animated-list";
 
 export const HeadlinesMock = () => {
   const mockHeadlines = [
@@ -44,11 +44,11 @@ export const HeadlinesMock = () => {
       time: "5 minutes ago",
       text: "POWELL: FED NEEDS TO LOOK AT NET EFFECT OF ANY NEW POLICIES",
     },
-  ].reverse()
+  ].reverse();
 
   return (
     <div className="p-6 h-full mt-16">
-      <div className="flex items-center justify-between mb-4">
+      <div className="flex items-center justify-between mb-2">
         <div className="flex flex-row items-center bg-red-500/20 px-3 rounded-full gap-2">
           <motion.div
             animate={{ opacity: [0.5, 1] }}
@@ -72,9 +72,9 @@ export const HeadlinesMock = () => {
         <div className="absolute left-[15px] top-0 bottom-0 w-px bg-gray-200"></div>
         <AnimatedList>
           {mockHeadlines.map((headline) => (
-            <div key={headline.id} className="relative pl-6 mb-4">
+            <div key={headline.id} className="relative pl-6 mb-2">
               <div className="absolute left-[10px] w-[11px] h-[11px] rounded-full bg-white"></div>
-              <div className="ml-6 p-3 rounded-lg hover:bg-gray-800">
+              <div className="ml-6 p-2 rounded-lg hover:bg-gray-800">
                 <div className="text-sm text-gray-400 mb-1">
                   {headline.time}
                 </div>
@@ -93,5 +93,5 @@ export const HeadlinesMock = () => {
         </AnimatedList>
       </div>
     </div>
-  )
-}
+  );
+};
