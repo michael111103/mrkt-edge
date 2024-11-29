@@ -9,47 +9,47 @@ import {
 import { Switch } from "@/components/ui/switch";
 import { ArrowRight, Check } from "lucide-react";
 import { useState } from "react";
+import Section from "../section";
 
 const pricingOptions = [
   {
     name: (
       <div className="flex items-center gap-2 min-h-[44px]">
-        <span className="text-primary text-lg font-bold">PRO</span>
+        <span className="text-white text-lg font-bold">PRO</span>
       </div>
     ),
-    price: "$79.00",
-    yearlyPrice: "$799.00",
+    price: "$49.99",
+    yearlyPrice: "$499.99",
     description:
       "Access real-time market data and AI-powered insights to make smarter financial decisions.",
     features: [
       "Real-Time Market Headlines",
       "AI-Powered Financial Insights",
       "Volume & Volatility Alerts",
-      "AI-Powered Economic Caledar",
+      "AI-Powered Economic Calendar",
       "Real-Time Market Data Access",
     ],
   },
   {
     name: (
       <div className="flex items-center gap-3 min-h-[44px]">
-        <span className="text-primary text-lg font-bold">PRO</span>
-        <span className="text-primary font-semibold bg-green-500/50 px-2 py-2 rounded-lg">
+        <span className="text-white text-lg font-bold">PRO</span>
+        <span className="text-white font-semibold bg-green-500/70 px-2 py-2 rounded-lg">
           Capital Hungry Members Discount
         </span>
       </div>
     ),
-    price: "$39.99",
-    yearlyPrice: "$399.99",
+    price: "$24.99",
+    yearlyPrice: "$249.99",
     description:
       "Get the same powerful financial intelligence tools at a special rate for Capital Hungry members.",
     features: [
       "Real-Time Market Headlines",
       "AI-Powered Financial Insights",
       "Volume & Volatility Alerts",
-      "AI-Powered Economic Caledar",
+      "AI-Powered Economic Calendar",
       "Real-Time Market Data Access",
     ],
-    extraBenefits: "Everything in free plan, plus",
   },
 ];
 
@@ -57,18 +57,12 @@ export default function PricingSection() {
   const [isYearly, setIsYearly] = useState(false);
 
   return (
-    <section id="pricing">
-      <div className="container mx-auto max-w-5xl py-10">
-        <div className="mx-auto space-y-4 py-6 text-center">
-          <h4 className="mx-auto mb-2 max-w-3xl text-balance text-[42px] font-medium tracking-tighter">
-            Simple pricing for everyone.
-          </h4>
-        </div>
-        <p className="mt-6 text-center text-xl leading-8 text-muted-foreground">
-          Choose an <strong>affordable plan</strong> that&apos;s packed with the
-          best features for engaging your audience, creating customer loyalty,
-          and driving sales.
-        </p>
+    <Section
+      title="Choose Your Plan"
+      subtitle="Simple, Transparent Pricing"
+      className="bg-black"
+    >
+      <div className="container mx-auto max-w-5xl">
         <div className="mt-5 flex items-center justify-center space-x-2">
           <span
             className={`font-bold ${!isYearly ? "" : "text-muted-foreground"}`}
@@ -96,11 +90,6 @@ export default function PricingSection() {
                     {isYearly ? "/year" : "/month"}
                   </span>
                 </div>
-                {option.extraBenefits && (
-                  <p className="mt-4 text-sm text-muted-foreground">
-                    {option.extraBenefits}
-                  </p>
-                )}
                 <ul className="mt-4 space-y-2">
                   {option.features.map((feature, featureIndex) => (
                     <li key={featureIndex} className="flex items-center">
@@ -120,7 +109,7 @@ export default function PricingSection() {
                       ? "/capital-hungry"
                       : "/dashboard";
                     const planType = isYearly ? "annual" : "monthly";
-                    window.location.href = `http://localhost:5173${route}?plan=${planType}`;
+                    window.location.href = `https://app.mrktedge.ai/${route}?plan=${planType}`;
                   }}
                 >
                   Choose Plan
@@ -131,6 +120,6 @@ export default function PricingSection() {
           ))}
         </div>
       </div>
-    </section>
+    </Section>
   );
 }

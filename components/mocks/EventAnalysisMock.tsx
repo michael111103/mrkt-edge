@@ -1,9 +1,9 @@
-import { motion } from "framer-motion"
-import { X } from "lucide-react"
+import { motion } from "framer-motion";
+import { X } from "lucide-react";
 
 export const EventAnalysisMock = () => {
   return (
-    <div className="p-6 h-full mt-12">
+    <div className="p-6 h-full mt-20">
       <div className="flex justify-between items-start mb-4 mt-16"></div>
 
       <div className="flex items-center gap-2 mb-4">
@@ -87,5 +87,5 @@ export const EventAnalysisMock = () => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
