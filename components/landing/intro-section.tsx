@@ -56,7 +56,7 @@ const IntroSection = () => {
               />
               <div className="relative">
                 <img
-                  src="/dashboard3.png"
+                  src="/dashboard_pre_launch2.png"
                   alt="Hero Image"
                   className="hidden relative w-full h-full rounded-lg border object-contain dark:block"
                 />

@@ -8,7 +8,7 @@ import PartnersSection from "@/components/landing/partners/partners-section";
 import PricingSection from "@/components/landing/pricing/PricingSection";
 import ProblemSection from "@/components/landing/problem-section";
 import SolutionSection from "@/components/landing/solution";
-import { SocialProofTestimonials } from "@/components/testimonials/testimonials";
+import Testimonials from "@/components/testimonials/testimonials";
 import { useEffect, useRef } from "react";
 
 export default function Page() {
@@ -63,21 +63,21 @@ export default function Page() {
       <div className="mt-20">
         <BentoGrid />
       </div>
-      <SocialProofTestimonials />
+      <Testimonials />
 
-      <div
+      {/* <div
         ref={featuresRef}
         className="opacity-0 transition-opacity duration-500"
       >
         <FeaturesSections />
         <PartnersSection />
-      </div>
-
+      </div> */}
+      <PartnersSection />
       <div
         ref={pricingRef}
         className="opacity-0 transition-opacity duration-500"
       >
-        <div className="mb-80 mt-80">
+        <div className="mb-80 ">
           <PricingSection />
         </div>
         <Footer />

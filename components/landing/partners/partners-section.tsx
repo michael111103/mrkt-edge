@@ -4,6 +4,7 @@ import { AnimatedBeam } from "@/components/magicui/animated-beam";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
+import Section from "../section";
 
 const PartnersSection = () => {
   const sectionRef = useRef(null);
@@ -13,37 +14,23 @@ const PartnersSection = () => {
   const userRef = useRef<HTMLDivElement>(null);
   const mrktRef = useRef<HTMLDivElement>(null);
   const capitalHungryRef = useRef<HTMLDivElement>(null);
-  const fxStreetRef = useRef<HTMLDivElement>(null);
   const reutersRef = useRef<HTMLDivElement>(null);
 
   return (
-    <motion.div
-      ref={sectionRef}
-      className="py-24 sm:py-32"
-      initial={{ opacity: 0 }}
-      animate={isInView ? { opacity: 1 } : {}}
-      transition={{ duration: 0.8, ease: "easeInOut" }}
-      id="partners-section"
+    <Section
+      title="Our Partners"
+      subtitle="Powered By The Best In The Industry"
+      description="Our proprietary AI models combined with premium data providers deliver institutional-grade market intelligence with sub-millisecond latency. Get actionable insights faster than the competition."
+      className="bg-black"
     >
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <motion.h2
-          className="text-center text-3xl font-bold tracking-tight text-white sm:text-4xl"
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-        >
-          Powered By The Best In The Industry
-        </motion.h2>
-        <motion.p
-          className="mt-6 text-center text-lg leading-8 text-gray-400 mx-auto max-w-3xl mb-40"
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-        >
-          From the latest AI models to the most robust data providers, we use
-          the latest data from the best sources to power our dashboard and
-          insights
-        </motion.p>
+      <motion.div
+        ref={sectionRef}
+        initial={{ opacity: 0 }}
+        animate={isInView ? { opacity: 1 } : {}}
+        transition={{ duration: 0.8, ease: "easeInOut" }}
+        id="partners-section"
+        className="mt-20"
+      >
         <motion.div
           className="mt-20 flex justify-center"
           initial={{ opacity: 0, y: 50 }}
@@ -62,13 +49,6 @@ const PartnersSection = () => {
               duration={3}
               delay={0}
               curvature={25}
-            />
-            <AnimatedBeam
-              containerRef={containerRef}
-              fromRef={fxStreetRef}
-              toRef={mrktRef}
-              duration={3}
-              delay={1}
             />
             <AnimatedBeam
               containerRef={containerRef}
@@ -121,20 +101,6 @@ const PartnersSection = () => {
                   />
                 </div>
               </div>
-              <div
-                ref={fxStreetRef}
-                className="w-20 h-20 bg-black border-2 border-grey rounded-full flex items-center justify-center overflow-hidden"
-              >
-                <div className="relative w-full h-full">
-                  <Image
-                    src="/fx.jpg"
-                    alt="FX Street"
-                    layout="fill"
-                    objectFit="cover"
-                    className="rounded-full"
-                  />
-                </div>
-              </div>
             </motion.div>
             <motion.div
               ref={mrktRef}
@@ -167,8 +133,8 @@ const PartnersSection = () => {
             </motion.div>
           </div>
         </motion.div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </Section>
   );
 };
 
