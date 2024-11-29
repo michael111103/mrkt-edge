@@ -2,6 +2,7 @@
 
 import FeaturesSections from "@/components/feature-sections/FeaturesSections";
 import Footer from "@/components/Footer";
+import BentoGrid from "@/components/landing/BentoGrid";
 import IntroSection from "@/components/landing/intro-section";
 import PartnersSection from "@/components/landing/partners/partners-section";
 import PricingSection from "@/components/landing/pricing/PricingSection";
@@ -60,7 +61,7 @@ export default function Page() {
         <ProblemSection />
       </div>
       <div className="mt-20">
-        <SolutionSection />
+        <BentoGrid />
       </div>
       <SocialProofTestimonials />
 

@@ -5,6 +5,8 @@ export interface SafariProps extends SVGProps<SVGSVGElement> {
   src?: string;
   width?: number;
   height?: number;
+  safariWidth?: number;
+  safariHeight?: number;
 }
 
 export default function Safari({
@@ -12,13 +14,15 @@ export default function Safari({
   url,
   width = 1203,
   height = 753,
+  safariWidth = 1603,
+  safariHeight = 753,
   ...props
 }: SafariProps) {
   return (
     <svg
-      width={width}
-      height={height}
-      viewBox={`0 0 ${width} ${height}`}
+      width={safariWidth}
+      height={safariHeight}
+      viewBox={`0 0 ${safariWidth} ${safariHeight}`}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       {...props}
