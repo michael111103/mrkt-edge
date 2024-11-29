@@ -7,7 +7,7 @@ export default function FeaturesSections() {
   return (
     <div id="features-section">
       {/* Need to move this to FeatureWidget.tsx */}
-      <div className="text-5xl font-bold text-center text-white mb-5 mt-40">
+      <div className="text-5xl font-medium text-center text-white mb-5 mt-40">
         {`Discover Our Features Suite`}
       </div>
       <div className="text-m font-regular text-center text-gray-400">
