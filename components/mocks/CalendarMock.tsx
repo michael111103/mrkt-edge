@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import Flag from "react-flagkit";
 import { Fragment } from "react";
+import { ExternalLink, Sparkles } from "lucide-react";
 
 export const CalendarMock = () => {
   const mockEvents = [
@@ -138,8 +139,21 @@ export const CalendarMock = () => {
                         {event.impact}
                       </span>
                     </td>
-                    <td className="px-3 py-2 text-white underline cursor-pointer">
-                      {event.event}
+                    <td className="px-3 py-2">
+                      <div
+                        className="group/event flex items-center gap-1.5 cursor-pointer"
+                        onClick={() => {
+                          console.log("Opening analysis for:", event.event);
+                        }}
+                      >
+                        <Sparkles
+                          size={14}
+                          className="text-blue-400/0 group-hover/event:text-blue-400/100 transition-colors"
+                        />
+                        <span className="text-white group-hover/event:text-blue-400 transition-colors">
+                          {event.event}
+                        </span>
+                      </div>
                     </td>
                     <td className="px-3 py-2 text-white">{event.actual}</td>
                     <td className="px-3 py-2 text-gray-400">

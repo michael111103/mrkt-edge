@@ -86,8 +86,8 @@ const BentoGrid = () => {
               className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)]"
             >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
-              <FeatureTitle description="Smart economic calendar that predicts potential market impact using advanced AI analysis.">
-                Custom Economic Calendar
+              <FeatureTitle description="Every economic event analyzed by AI in real-time. Get instant insights on market impact and trading opportunities.">
+                AI-Powered Economic Calendar
               </FeatureTitle>
               <div className="mt-32">
                 <CalendarMock />
