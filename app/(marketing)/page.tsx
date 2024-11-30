@@ -56,19 +56,19 @@ export default function Page() {
       <div ref={introRef} className="transition-opacity duration-500">
         <IntroSection />
       </div>
-      <div className="mt-20">
+      <div className="mt-24">
         <ProblemSection />
       </div>
-      <div className="mt-20">
+      <div className="mt-28">
         <BentoGrid />
       </div>
       <Testimonials />
       <PartnersSection />
       <div
         ref={pricingRef}
-        className="opacity-0 transition-opacity duration-500"
+        className="opacity-0 transition-opacity duration-500 mt-32"
       >
-        <div className="mb-80 ">
+        <div className="mb-80">
           <PricingSection />
         </div>
         <Footer />

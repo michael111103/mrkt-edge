@@ -61,7 +61,7 @@ const BentoGrid = () => {
         initial="hidden"
         animate={isInView ? "visible" : "hidden"}
         variants={containerVariants}
-        className="mx-auto max-w-7xl px-4"
+        className="mx-auto max-w-7xl px-4 mt-6"
       >
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Left Column Stack - Takes up 2 columns */}

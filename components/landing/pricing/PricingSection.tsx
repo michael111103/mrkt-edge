@@ -12,11 +12,12 @@ import { useState } from "react";
 import Section from "../section";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
+import { cn } from "@/lib/utils";
 
 const pricingOptions = [
   {
     name: (
-      <div className="flex items-center gap-2 min-h-[44px]">
+      <div className="flex items-center gap-2 h-11">
         <span className="text-white text-lg font-bold">PRO</span>
       </div>
     ),
@@ -34,7 +35,7 @@ const pricingOptions = [
   },
   {
     name: (
-      <div className="flex items-center gap-3 min-h-[44px]">
+      <div className="flex items-center gap-3 h-11">
         <span className="text-white text-lg font-bold">PRO</span>
         <span className="text-white font-semibold bg-green-500/70 px-2 py-2 rounded-lg">
           Capital Hungry Members Discount
@@ -54,6 +55,63 @@ const pricingOptions = [
     ],
   },
 ];
+
+const ShinyButton = ({
+  className,
+  children,
+}: {
+  className?: string;
+  children: React.ReactNode;
+}) => {
+  return (
+    <div
+      className={cn(
+        "relative inline-flex overflow-hidden rounded-full p-[1px]",
+        className
+      )}
+    >
+      <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#06b6d4_0%,#818cf8_50%,#06b6d4_100%)]" />
+      <div className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950/90 px-3 py-1 text-xs font-medium text-white backdrop-blur-3xl">
+        {children}
+      </div>
+    </div>
+  );
+};
+
+const GradientButton = ({
+  children,
+  onClick,
+  className,
+}: {
+  children: React.ReactNode;
+  onClick: () => void;
+  className?: string;
+}) => {
+  return (
+    <button
+      onClick={onClick}
+      className={cn(
+        "group relative w-full rounded-lg",
+        "overflow-hidden px-4 py-2.5",
+        "bg-gradient-to-r from-cyan-500 via-violet-500 to-cyan-500",
+        "bg-[length:200%_auto]",
+        "text-sm font-semibold text-white",
+        "transition-all duration-300",
+        "hover:bg-right-bottom",
+        "hover:shadow-[0_0_20px_2px_rgba(6,182,212,0.3)]",
+        "active:scale-[0.98]",
+        className
+      )}
+    >
+      <div className="relative flex items-center justify-center gap-2">
+        <span className="transition-transform duration-300 group-hover:translate-x-[-2px]">
+          {children}
+        </span>
+        <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+      </div>
+    </button>
+  );
+};
 
 export default function PricingSection() {
   const [isYearly, setIsYearly] = useState(false);
@@ -84,8 +142,9 @@ export default function PricingSection() {
 
   return (
     <Section
+      id="pricing"
       title="Choose Your Plan"
-      subtitle="Simple, Transparent Pricing"
+      subtitle="Institutional-Grade Data, Retail-Friendly Pricing"
       className="bg-black"
     >
       <motion.div
@@ -97,47 +156,62 @@ export default function PricingSection() {
       >
         <motion.div
           variants={itemVariants}
-          className="mt-5 flex items-center justify-center space-x-2"
+          className="mt-5 flex items-center justify-center"
         >
-          <span
-            className={`font-bold ${!isYearly ? "" : "text-muted-foreground"}`}
-          >
-            Monthly
-          </span>
-          <Switch checked={isYearly} onCheckedChange={setIsYearly} />
-          <span
-            className={`font-bold ${isYearly ? "" : "text-muted-foreground"}`}
-          >
-            Yearly
-          </span>
+          <div className="inline-flex items-center justify-center rounded-full border border-zinc-800 bg-black">
+            <span
+              className={`px-4 py-2 font-bold ${
+                !isYearly ? "" : "text-muted-foreground"
+              }`}
+            >
+              Monthly
+            </span>
+            <Switch checked={isYearly} onCheckedChange={setIsYearly} />
+            <span
+              className={`px-4 py-2 font-bold ${
+                isYearly ? "" : "text-muted-foreground"
+              }`}
+            >
+              Yearly
+            </span>
+            <ShinyButton className="mr-2">
+              <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                2 months free
+              </span>
+            </ShinyButton>
+          </div>
         </motion.div>
         <div className="mx-auto grid gap-6 px-10 py-8 lg:grid-cols-2">
           {pricingOptions.map((option, index) => (
-            <motion.div key={index} variants={itemVariants}>
-              <Card className="flex flex-col shadow-none">
+            <motion.div key={index} variants={itemVariants} className="h-full">
+              <Card className="flex h-full flex-col shadow-none border-zinc-800/50 hover:border-zinc-700/50 transition-all duration-300 bg-[#0A0A0A] backdrop-blur-sm hover:shadow-lg hover:shadow-cyan-950/10">
                 <CardHeader>
-                  <CardTitle>{option.name}</CardTitle>
-                  <p className="text-muted-foreground">{option.description}</p>
+                  <CardTitle className="min-h-[44px]">{option.name}</CardTitle>
+                  <p className="text-zinc-400 min-h-[48px] group-hover:text-zinc-300 transition-colors duration-300">
+                    {option.description}
+                  </p>
                 </CardHeader>
                 <CardContent className="flex-grow">
-                  <div className="text-3xl font-bold">
+                  <div className="text-3xl font-bold text-white/90 transition-colors duration-300 group-hover:text-white">
                     {isYearly ? option.yearlyPrice : option.price}
-                    <span className="text-sm font-medium text-muted-foreground">
+                    <span className="text-sm font-medium text-zinc-500">
                       {isYearly ? "/year" : "/month"}
                     </span>
                   </div>
                   <ul className="mt-4 space-y-2">
                     {option.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-center">
-                        <Check className="mr-2 h-4 w-4 text-primary" />
+                      <li
+                        key={featureIndex}
+                        className="flex items-center text-zinc-400 group-hover:text-zinc-300 transition-colors duration-300"
+                      >
+                        <Check className="mr-2 h-4 w-4 text-cyan-500" />
                         <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </CardContent>
-                <CardFooter>
-                  <Button
-                    className="w-full"
+                <CardFooter className="mt-auto">
+                  <GradientButton
                     onClick={() => {
                       const isCapitalHungry =
                         option.name.props.children[1] !== undefined;
@@ -149,8 +223,7 @@ export default function PricingSection() {
                     }}
                   >
                     Choose Plan
-                    <ArrowRight className="ml-2 h-4 w-4" />
-                  </Button>
+                  </GradientButton>
                 </CardFooter>
               </Card>
             </motion.div>

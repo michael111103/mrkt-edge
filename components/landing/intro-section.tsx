@@ -15,6 +15,13 @@ const IntroSection = () => {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
 
+  const handleScrollToPricing = () => {
+    const pricingSection = document.getElementById("pricing");
+    if (pricingSection) {
+      pricingSection.scrollIntoView({ behavior: "smooth" });
+    }
+  };
+
   return (
     <>
       <div className="relative">
@@ -35,8 +42,11 @@ const IntroSection = () => {
             Empowering retail traders to make smarter decisions with AI-powered
             macroeconomic and fundamental analysis.
           </h3>
-          <RainbowButton className="text-lg font-semibold">
-            Get MRKT now
+          <RainbowButton
+            onClick={handleScrollToPricing}
+            className="text-lg font-semibold"
+          >
+            Get AI Market Analysis →
           </RainbowButton>
           <div
             ref={ref}
