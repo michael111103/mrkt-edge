@@ -60,6 +60,14 @@ const Footer: React.FC = () => {
                   Privacy Policy
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/disclaimer"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  Disclaimer
+                </Link>
+              </li>
             </ul>
           </div>
           <div>
@@ -79,9 +87,28 @@ const Footer: React.FC = () => {
         <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
           <p>&copy; 2024 MRKT Technologies Inc. All rights reserved.</p>
         </div>
+        <Disclaimer />
       </div>
     </footer>
   );
 };
+
+const Disclaimer = () => (
+  <div className="max-w-4xl mx-auto px-4 py-6 text-xs text-zinc-500">
+    <p className="leading-relaxed text-sm">
+      Disclaimer: MRKT AI is a market intelligence and data analytics platform.
+      We are not a brokerage, investment advisor, or financial institution. The
+      platform provides AI-powered analysis of market events and economic data
+      for informational purposes only. We do not provide financial advice,
+      investment recommendations, or trading signals. The insights and analysis
+      provided through our platform should not be considered as certified
+      financial education or professional trading advice. Users should conduct
+      their own research and consult with qualified financial professionals
+      before making any investment decisions. All platform features and analysis
+      are provided "as is" without any guarantees of accuracy or specific
+      trading outcomes. All sales are final, and we do not offer refunds.
+    </p>
+  </div>
+);
 
 export default Footer;

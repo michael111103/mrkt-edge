@@ -13,7 +13,7 @@ export const Highlight = ({
   return (
     <span
       className={cn(
-        "bg-cyan-600/20 p-1 py-0.5 font-bold text-cyan-600 dark:bg-cyan-600/20 dark:text-cyan-600",
+        "bg-violet-500/10 p-1 py-0.5 font-medium text-violet-400 dark:bg-violet-500/10 dark:text-violet-400",
         className
       )}
     >
