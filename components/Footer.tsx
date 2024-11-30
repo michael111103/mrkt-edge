@@ -12,7 +12,7 @@ const Footer: React.FC = () => {
 
   return (
     <footer className="bg-black text-white py-12">
-      <div className="container mx-auto px-4">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center md:text-left">
           <div>
             <h3 className="text-xl font-regular mb-4 font-poppins">MRKT</h3>
@@ -87,15 +87,17 @@ const Footer: React.FC = () => {
         <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
           <p>&copy; 2024 MRKT Technologies Inc. All rights reserved.</p>
         </div>
-        <Disclaimer />
+        <div className="flex justify-center">
+          <Disclaimer />
+        </div>
       </div>
     </footer>
   );
 };
 
 const Disclaimer = () => (
-  <div className="max-w-4xl mx-auto px-4 py-6 text-xs text-zinc-500">
-    <p className="leading-relaxed text-sm">
+  <div className="max-w-4xl px-4 py-6 text-zinc-500">
+    <p className="leading-relaxed text-md text-center">
       Disclaimer: MRKT AI is a market intelligence and data analytics platform.
       We are not a brokerage, investment advisor, or financial institution. The
       platform provides AI-powered analysis of market events and economic data
