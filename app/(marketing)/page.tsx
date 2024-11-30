@@ -2,6 +2,7 @@
 
 import Footer from "@/components/Footer";
 import BentoGrid from "@/components/landing/BentoGrid";
+import FAQSection from "@/components/landing/faq-section";
 import IntroSection from "@/components/landing/intro-section";
 import PartnersSection from "@/components/landing/partners/partners-section";
 import PricingSection from "@/components/landing/pricing/PricingSection";
@@ -68,10 +69,11 @@ export default function Page() {
         ref={pricingRef}
         className="opacity-0 transition-opacity duration-500 mt-32"
       >
-        <div className="mb-80">
-          <PricingSection />
+        <PricingSection />
+        <FAQSection />
+        <div className="mt-24">
+          <Footer />
         </div>
-        <Footer />
       </div>
     </div>
   );
