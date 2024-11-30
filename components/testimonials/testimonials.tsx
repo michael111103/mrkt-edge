@@ -82,7 +82,7 @@ const testimonials = [
     location: "CA",
     description: (
       <p>
-        MRKT AI is by far the most useful tool for trading I've come across.
+        MRKT is by far the most useful tool for trading I've come across.
         <Highlight>
           The access to real-time news headlines without needing an expensive
           Bloomberg or Reuters terminal is incredible!
@@ -134,8 +134,7 @@ const testimonials = [
     location: "US",
     description: (
       <p>
-        MRKT AI is a phenomenal tool that has truly elevated my trading
-        strategies.
+        MRKT is a phenomenal tool that has truly elevated my trading strategies.
         <Highlight>
           It provides real-time market data, sentiment analysis of headlines,
           and an economic calendar that keeps me ahead of important events.

@@ -194,6 +194,9 @@ export default function PricingSection() {
                 <CardContent className="flex-grow">
                   <div className="text-3xl font-bold text-white/90 transition-colors duration-300 group-hover:text-white">
                     {isYearly ? option.yearlyPrice : option.price}
+                    <span className="text-sm font-medium text-zinc-500 ml-1">
+                      USD
+                    </span>
                     <span className="text-sm font-medium text-zinc-500">
                       {isYearly ? "/year" : "/month"}
                     </span>

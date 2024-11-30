@@ -22,7 +22,11 @@ const navigation = [
   },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({
+  onNavigate,
+}: {
+  onNavigate?: (href: string) => void;
+}) {
   return (
     <>
       <AnnouncementBanner />
@@ -43,9 +47,13 @@ export function SiteHeader() {
                 className="text-md font-medium text-white/70 hover:text-white transition-colors"
                 onClick={(e) => {
                   e.preventDefault();
-                  const element = document.querySelector(item.href);
-                  if (element) {
-                    element.scrollIntoView({ behavior: "smooth" });
+                  if (onNavigate) {
+                    onNavigate(item.href);
+                  } else {
+                    const element = document.querySelector(item.href);
+                    if (element) {
+                      element.scrollIntoView({ behavior: "smooth" });
+                    }
                   }
                 }}
               >

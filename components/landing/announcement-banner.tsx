@@ -6,7 +6,7 @@ export function AnnouncementBanner() {
           <p className="font-medium text-white">
             <span className="inline-flex items-center">
               <span className="animate-pulse mr-2">🚀</span>
-              MRKT AI Beta is now live!
+              MRKT Beta is now live!
               <button
                 onClick={() => window.open("https://app.mrktedge.ai", "_blank")}
                 className="ml-4 bg-white/20 hover:bg-white/30 transition-colors rounded-full px-4 py-1 text-sm font-semibold backdrop-blur-sm"

@@ -8,14 +8,14 @@ import {
 
 const faqs = [
   {
-    question: "What is MRKT AI?",
+    question: "What is MRKT?",
     answer:
-      "MRKT AI is an AI-powered financial market intelligence platform that aggregates and analyzes market data, news, and economic events in real-time to help traders make informed decisions.",
+      "MRKT is an AI-powered financial market intelligence platform that aggregates and analyzes market data, news, and economic events in real-time to help traders make informed decisions.",
   },
   {
-    question: "What edge does MRKT AI give traders?",
+    question: "What edge does MRKT give traders?",
     answer:
-      "MRKT AI delivers five key advantages:\n\n" +
+      "MRKT delivers five key advantages:\n\n" +
       "• Real-time sentiment analysis that detects market-moving events early\n\n" +
       "• Institutional-grade data consolidation that turns fragmented information into clear insights\n\n" +
       "• AI-powered detection of market anomalies and trends\n\n" +
@@ -23,7 +23,7 @@ const faqs = [
       "• Cross-market analysis that identifies opportunities across multiple asset classes",
   },
   {
-    question: "Who is MRKT AI designed for?",
+    question: "Who is MRKT designed for?",
     answer:
       "MRKT is designed for traders, investors, and financial professionals who need real-time market insights, from beginners to experienced traders. It's a great tool for anyone who wants to stay ahead of the curve and make smarter decisions.",
   },
