@@ -82,7 +82,7 @@ const testimonials = [
     location: "CA",
     description: (
       <p>
-        MRKT is by far the most useful tool for trading I've come across.
+        MRKT is by far the most useful tool for trading I&apos;ve come across.
         <Highlight>
           The access to real-time news headlines without needing an expensive
           Bloomberg or Reuters terminal is incredible!
