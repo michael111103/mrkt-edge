@@ -44,7 +44,7 @@ const IntroSection = () => {
             macroeconomic and fundamental analysis.
           </h3>
           <button
-            onClick={handleScrollToPricing}
+            onClick={() => window.open("https://app.mrktedge.ai", "_blank")}
             className="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 transition-transform hover:scale-105"
           >
             <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E4B3FF_0%,#8B5CF6_50%,#E4B3FF_100%)]" />

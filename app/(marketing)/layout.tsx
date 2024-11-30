@@ -13,7 +13,6 @@ export default async function MarketingLayout({
   return (
     <>
       {/* <SiteBanner /> */}
-      <SiteHeader />
       <main className="mx-auto flex-1 overflow-hidden">{children}</main>
       {/* <SiteFooter /> */}
     </>
