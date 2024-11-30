@@ -53,7 +53,8 @@ const BentoGrid = () => {
 
   return (
     <Section
-      title="Solution"
+      id="features"
+      title="Features"
       subtitle="Institutional-Grade Trading Intelligence."
     >
       <motion.div

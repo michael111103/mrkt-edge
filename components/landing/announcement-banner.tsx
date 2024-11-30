@@ -1,6 +1,6 @@
 export function AnnouncementBanner() {
   return (
-    <div className="bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600">
+    <div className="fixed top-0 w-full z-[60] bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600">
       <div className="mx-auto max-w-7xl py-3 px-3 sm:px-6 lg:px-8">
         <div className="text-center sm:px-16">
           <p className="font-medium text-white">
