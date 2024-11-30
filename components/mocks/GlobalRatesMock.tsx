@@ -1,4 +1,4 @@
-import { motion } from "framer-motion"
+import { motion } from "framer-motion";
 import {
   LineChart,
   Line,
@@ -6,7 +6,7 @@ import {
   YAxis,
   ResponsiveContainer,
   Tooltip,
-} from "recharts"
+} from "recharts";
 
 export const GlobalRatesMock = () => {
   const data = [
@@ -18,7 +18,7 @@ export const GlobalRatesMock = () => {
     { date: "Dec 2023", BOE: 5.25, BOC: 5, BOJ: 0, ECB: 4.5, FED: 5.5 },
     { date: "May 2024", BOE: 5, BOC: 4.5, BOJ: 0.25, ECB: 4.5, FED: 5.25 },
     { date: "Nov 2024", BOE: 4.5, BOC: 4, BOJ: 0.25, ECB: 4, FED: 4.75 },
-  ]
+  ];
 
   const centralBanks = [
     { id: "BOE", name: "BoE", flag: "🇬🇧" },
@@ -26,7 +26,7 @@ export const GlobalRatesMock = () => {
     { id: "BOJ", name: "BoJ", flag: "🇯🇵" },
     { id: "ECB", name: "ECB", flag: "🇪🇺" },
     { id: "FED", name: "FED", flag: "🇺🇸" },
-  ]
+  ];
 
   const colors = {
     BOE: "#3b82f6", // Blue
@@ -34,10 +34,10 @@ export const GlobalRatesMock = () => {
     BOJ: "#0ea5e9", // Sky blue
     ECB: "#10b981", // Emerald
     FED: "#2563eb", // Royal blue
-  }
+  };
 
   return (
-    <div className="p-6 h-full mt-24">
+    <div className="p-6 h-full">
       <div className="flex gap-2 mb-6">
         {centralBanks.map((bank) => (
           <motion.button
@@ -52,7 +52,7 @@ export const GlobalRatesMock = () => {
         ))}
       </div>
 
-      <div className="h-[300px]">
+      <div className="h-[200px]">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart
             data={data}
@@ -95,5 +95,5 @@ export const GlobalRatesMock = () => {
         </ResponsiveContainer>
       </div>
     </div>
-  )
-}
+  );
+};

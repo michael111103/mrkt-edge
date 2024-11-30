@@ -1,16 +1,20 @@
-import { motion } from "framer-motion"
+import { motion } from "framer-motion";
 
 export const SessionVolumeMock = () => {
   return (
-    <div className="p-6 h-full flex flex-col">
-      <div className="flex items-center justify-end mb-6">
+    <div className="p-5 h-full flex flex-col">
+      {/* <div className="flex items-center justify-end mb-6">
         <div className="bg-[#222] text-white px-3 py-1.5 text-sm rounded-md border border-[#333]">
           Nov 28, 2024
         </div>
-      </div>
+      </div> */}
 
       <div className="relative flex-1 flex items-center">
-        <svg className="w-full h-full">
+        <svg
+          className="w-full h-full"
+          viewBox="0 0 500 320"
+          preserveAspectRatio="xMidYMid meet"
+        >
           <motion.path
             initial={{ pathLength: 0 }}
             animate={{ pathLength: 1 }}
@@ -45,5 +49,5 @@ export const SessionVolumeMock = () => {
         </motion.div>
       </div>
     </div>
-  )
-}
+  );
+};
