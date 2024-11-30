@@ -107,8 +107,9 @@ const Disclaimer = () => (
       financial education or professional trading advice. Users should conduct
       their own research and consult with qualified financial professionals
       before making any investment decisions. All platform features and analysis
-      are provided "as is" without any guarantees of accuracy or specific
-      trading outcomes. All sales are final, and we do not offer refunds.
+      are provided &ldquo;as is&rdquo; without any guarantees of accuracy or
+      specific trading outcomes. All sales are final, and we do not offer
+      refunds.
     </p>
   </div>
 );

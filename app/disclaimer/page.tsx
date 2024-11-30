@@ -34,8 +34,9 @@ export default function DisclaimerPage() {
                 decisions.
               </li>
               <li>
-                All platform features and analysis are provided "as is" without
-                any guarantees of accuracy or specific trading outcomes.
+                All platform features and analysis are provided &ldquo;as
+                is&rdquo; without any guarantees of accuracy or specific trading
+                outcomes.
               </li>
             </ul>
 

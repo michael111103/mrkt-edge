@@ -110,7 +110,7 @@ const testimonials = [
     location: "UK",
     description: (
       <p>
-        I've been testing this platform for the past month, and to say I am
+        I&apos;ve been testing this platform for the past month, and to say I am
         impressed would be an understatement.
         <Highlight>
           The quality of content is concise, clear, and incredibly informative.

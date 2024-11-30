@@ -97,7 +97,7 @@ export const EventAnalysisMock = () => {
           <p className="text-gray-400 text-sm">
             The upcoming Consumer Price Index (CPI) release is critical given
             its strong correlation with inflation expectations and the Federal
-            Reserve's monetary policy decisions. Currently, the market
+            Reserve&apos;s monetary policy decisions. Currently, the market
             anticipates inflation pressures to remain moderate, but any
             significant deviation from previous values will likely adjust these
             expectations and influence Federal Reserve rate stance. Given the
