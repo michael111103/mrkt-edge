@@ -76,9 +76,19 @@ const Footer: React.FC = () => {
               <li>
                 <a
                   href="https://x.com/MRKT_AI"
+                  target="_blank"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   Twitter
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://instagram.com/mrkt_ai"
+                  target="_blank"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  Instagram
                 </a>
               </li>
             </ul>
