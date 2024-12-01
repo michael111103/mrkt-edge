@@ -35,13 +35,13 @@ const pricingOptions = [
   },
   {
     name: (
-      <div className="flex items-center gap-3 h-11">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
         <span className="text-white text-lg font-bold">PRO</span>
         <div className="relative group">
-          <span className="text-white font-semibold bg-green-500/70 px-2 py-2 rounded-lg">
+          <span className="text-white text-sm sm:text-base font-semibold bg-green-500/70 px-2 py-1.5 rounded-md whitespace-nowrap">
             Capital Hungry Members Discount
           </span>
-          <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-72 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+          <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-[280px] sm:w-72 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
             <div className="relative">
               <div className="bg-black border border-zinc-800 rounded-lg p-3 text-sm text-zinc-300 shadow-xl backdrop-blur-sm">
                 We have partnered with{" "}
