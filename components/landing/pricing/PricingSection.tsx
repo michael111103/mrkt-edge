@@ -212,13 +212,22 @@ export default function PricingSection() {
                 </CardHeader>
                 <CardContent className="flex-grow">
                   <div className="text-3xl font-bold text-white/90 transition-colors duration-300 group-hover:text-white">
-                    {isYearly ? option.yearlyPrice : option.price}
+                    {isYearly && !option.name.props.children[1]
+                      ? option.yearlyPrice.replace(" USD", "")
+                      : option.price.replace(" USD", "")}
                     <span className="text-sm font-medium text-zinc-500 ml-1">
                       USD
                     </span>
                     <span className="text-sm font-medium text-zinc-500">
-                      {isYearly ? "/year" : "/month"}
+                      {isYearly && !option.name.props.children[1]
+                        ? "/year"
+                        : "/month"}
                     </span>
+                    {isYearly && option.name.props.children[1] && (
+                      <div className="text-sm font-medium text-violet-400 mt-1">
+                        Monthly billing only
+                      </div>
+                    )}
                   </div>
                   <ul className="mt-4 space-y-2">
                     {option.features.map((feature, featureIndex) => (
@@ -226,7 +235,7 @@ export default function PricingSection() {
                         key={featureIndex}
                         className="flex items-center text-zinc-400 group-hover:text-zinc-300 transition-colors duration-300"
                       >
-                        <Check className="mr-2 h-4 w-4 text-cyan-500" />
+                        <Check className="mr-2 h-4 w-4 text-cyan-500 flex-shrink-0" />
                         <span>{feature}</span>
                       </li>
                     ))}
@@ -240,7 +249,11 @@ export default function PricingSection() {
                       const route = isCapitalHungry
                         ? "/capital-hungry"
                         : "/dashboard";
-                      const planType = isYearly ? "annual" : "monthly";
+                      const planType = isCapitalHungry
+                        ? "monthly"
+                        : isYearly
+                        ? "annual"
+                        : "monthly";
                       window.location.href = `https://app.mrktedge.ai/${route}?plan=${planType}`;
                     }}
                   >
