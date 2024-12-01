@@ -14,7 +14,7 @@ export default function SupportSection() {
             help!
           </p>
           <div className="flex items-center gap-2">
-            <span className="text-zinc-400">Email us at:</span>
+            <span className="text-zinc-400">Email:</span>
             <a
               href="mailto:support@mrktedge.ai"
               className="text-lg font-medium text-white hover:text-violet-400 transition-colors"
