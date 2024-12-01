@@ -1,33 +1,76 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
-import NavBar from "./NavBar";
+import { AnnouncementBanner } from "./landing/announcement-banner";
 
-export function SiteHeader() {
-  const [isScrolled, setIsScrolled] = useState(false);
+const navigation = [
+  {
+    name: "Features",
+    href: "#features",
+  },
+  {
+    name: "Testimonials",
+    href: "#testimonials",
+  },
+  {
+    name: "Pricing",
+    href: "#pricing",
+  },
+  {
+    name: "FAQ",
+    href: "#faq",
+  },
+];
 
+export function SiteHeader({
+  onNavigate,
+}: {
+  onNavigate?: (href: string) => void;
+}) {
   return (
-    <header
-      className={`fixed z-50 w-full flex items-center justify-between h-20 px-12 animate-fade-in border-b backdrop-blur-[12px] [--animation-delay:600ms] ${
-        isScrolled ? "bg-black bg-opacity-50" : ""
-      }`}
-    >
-      <Link
-        className="text-lg bg-clip-text flex items-center bg-gradient-to-br from-white from-30% to-white/40"
-        href="/"
-      >
-        MRKT
-      </Link>
-      {/* <div className="flex-grow flex justify-center">
-        <NavBar navItems={["Features", "Partners", "Pricing", "Contact"]} />
-      </div> */}
-      <Link
-        className="text-lg bg-clip-text flex items-center bg-gradient-to-br from-white from-30% to-white/40"
-        href="https://tally.so/r/nrlRgl"
-      >
-        Unlock MRKT
-      </Link>
-    </header>
+    <>
+      <AnnouncementBanner />
+      <header className="fixed top-[48px] z-50 w-full border-b backdrop-blur-2xl [--animation-delay:600ms] bg-black">
+        <div className="max-w-[1400px] mx-auto px-6 flex items-center justify-between h-16">
+          <Link
+            className="text-2xl bg-clip-text flex items-center bg-gradient-to-br from-white from-30% to-white/40"
+            href="/"
+          >
+            MRKT
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-6">
+            {navigation.map((item) => (
+              <a
+                key={item.name}
+                href={item.href}
+                className="text-md font-medium text-white/70 hover:text-white transition-colors"
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (onNavigate) {
+                    onNavigate(item.href);
+                  } else {
+                    const element = document.querySelector(item.href);
+                    if (element) {
+                      element.scrollIntoView({ behavior: "smooth" });
+                    }
+                  }
+                }}
+              >
+                {item.name}
+              </a>
+            ))}
+          </nav>
+
+          <Link
+            className="text-sm font-medium px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-md hover:from-violet-500 hover:to-indigo-500 transition-all"
+            href="https://app.mrktedge.ai"
+            target="_blank"
+          >
+            Unlock MRKT
+          </Link>
+        </div>
+      </header>
+    </>
   );
 }

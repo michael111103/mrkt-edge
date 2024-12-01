@@ -1,51 +1,44 @@
 import { cn } from "@/lib/utils";
+import React from "react";
 
 interface MarqueeProps {
-  className?: string;
-  reverse?: boolean;
-  pauseOnHover?: boolean;
-  children?: React.ReactNode;
+  children: React.ReactNode;
+  direction?: "left" | "right" | "up" | "down";
   vertical?: boolean;
-  repeat?: number;
+  className?: string;
   [key: string]: any;
 }
 
-export default function Marquee({
-  className,
-  reverse,
-  pauseOnHover = false,
+const Marquee = ({
   children,
+  direction = "up",
   vertical = false,
-  repeat = 4,
+  className,
   ...props
-}: MarqueeProps) {
+}: MarqueeProps) => {
   return (
     <div
-      {...props}
       className={cn(
-        "group flex overflow-hidden p-2 [--duration:40s] [--gap:1rem] [gap:var(--gap)]",
-        {
-          "flex-row": !vertical,
-          "flex-col": vertical,
-        },
+        "group flex overflow-hidden",
+        vertical ? "flex-col" : "flex-row",
         className
       )}
+      {...props}
     >
-      {Array(repeat)
-        .fill(0)
-        .map((_, i) => (
-          <div
-            key={i}
-            className={cn("flex shrink-0 justify-around [gap:var(--gap)]", {
-              "animate-marquee flex-row": !vertical,
-              "animate-marquee-vertical flex-col": vertical,
-              "group-hover:[animation-play-state:paused]": pauseOnHover,
-              "[animation-direction:reverse]": reverse,
-            })}
-          >
-            {children}
-          </div>
-        ))}
+      <div
+        className={cn(
+          "flex min-w-full flex-none justify-around gap-4",
+          vertical ? "flex-col" : "flex-row",
+          "animate-[marquee_var(--duration,40s)_linear_infinite]",
+          direction === "right" && "direction-reverse",
+          direction === "down" && "direction-reverse"
+        )}
+      >
+        {children}
+        {children}
+      </div>
     </div>
   );
-}
+};
+
+export default Marquee;

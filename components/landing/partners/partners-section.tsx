@@ -4,6 +4,7 @@ import { AnimatedBeam } from "@/components/magicui/animated-beam";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
+import Section from "../section";
 
 const PartnersSection = () => {
   const sectionRef = useRef(null);
@@ -13,42 +14,49 @@ const PartnersSection = () => {
   const userRef = useRef<HTMLDivElement>(null);
   const mrktRef = useRef<HTMLDivElement>(null);
   const capitalHungryRef = useRef<HTMLDivElement>(null);
-  const fxStreetRef = useRef<HTMLDivElement>(null);
   const reutersRef = useRef<HTMLDivElement>(null);
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        duration: 0.8,
+        staggerChildren: 0.2,
+        delayChildren: 0.3,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.5,
+      },
+    },
+  };
+
   return (
-    <motion.div
-      ref={sectionRef}
-      className="py-24 sm:py-32"
-      initial={{ opacity: 0 }}
-      animate={isInView ? { opacity: 1 } : {}}
-      transition={{ duration: 0.8, ease: "easeInOut" }}
-      id="partners-section"
+    <Section
+      title="Our Partners"
+      subtitle="Powered By The Best In The Industry"
+      description="Our proprietary AI models combined with premium data providers deliver institutional-grade market intelligence with sub-millisecond latency. Get actionable insights faster than the competition."
+      className="bg-black"
     >
-      <div className="mx-auto max-w-7xl px-5 lg:px-8">
-        <motion.h2
-          className="text-center text-3xl font-bold tracking-tight text-white sm:text-4xl"
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-        >
-          Powered By The Best In The Industry
-        </motion.h2>
-        <motion.p
-          className="mt-6 text-center text-lg leading-8 text-gray-400 mx-auto max-w-3xl mb-40"
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
-        >
-          From the latest AI models to the most robust data providers, we use
-          the latest data from the best sources to power our dashboard and
-          insights
-        </motion.p>
+      <motion.div
+        ref={sectionRef}
+        initial="hidden"
+        animate={isInView ? "visible" : "hidden"}
+        variants={containerVariants}
+        id="partners-section"
+        className="mt-20"
+      >
         <motion.div
           className="mt-20 flex justify-center"
-          initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8, ease: "easeOut", delay: 0.6 }}
+          variants={itemVariants}
         >
           <div
             ref={containerRef}
@@ -62,13 +70,6 @@ const PartnersSection = () => {
               duration={3}
               delay={0}
               curvature={25}
-            />
-            <AnimatedBeam
-              containerRef={containerRef}
-              fromRef={fxStreetRef}
-              toRef={mrktRef}
-              duration={3}
-              delay={1}
             />
             <AnimatedBeam
               containerRef={containerRef}
@@ -89,9 +90,7 @@ const PartnersSection = () => {
 
             <motion.div
               className="absolute left-0 top-0 bottom-0 flex flex-col justify-between py-8"
-              initial={{ opacity: 0, x: -50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 0.8 }}
+              variants={itemVariants}
             >
               <div
                 ref={capitalHungryRef}
@@ -121,36 +120,18 @@ const PartnersSection = () => {
                   />
                 </div>
               </div>
-              <div
-                ref={fxStreetRef}
-                className="w-20 h-20 bg-black border-2 border-grey rounded-full flex items-center justify-center overflow-hidden"
-              >
-                <div className="relative w-full h-full">
-                  <Image
-                    src="/fx.jpg"
-                    alt="FX Street"
-                    layout="fill"
-                    objectFit="cover"
-                    className="rounded-full"
-                  />
-                </div>
-              </div>
             </motion.div>
             <motion.div
               ref={mrktRef}
               className="absolute left-1/2 top-1/3.5 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-black border border-grey rounded-full flex items-center justify-center text-white font-bold z-10"
-              initial={{ opacity: 0, scale: 0.5 }}
-              animate={isInView ? { opacity: 1, scale: 1 } : {}}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 1 }}
+              variants={itemVariants}
             >
               <span className="font-poppins font-medium">MRKT</span>
             </motion.div>
             <motion.div
               ref={userRef}
               className="absolute right-0 top-1/2.5 transform -translate-y-1/2 w-20 h-20 bg-slate-900 rounded-full flex items-center justify-center"
-              initial={{ opacity: 0, x: 50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.8, ease: "easeOut", delay: 1.2 }}
+              variants={itemVariants}
             >
               <svg
                 className="w-8 h-8 text-white"
@@ -167,8 +148,8 @@ const PartnersSection = () => {
             </motion.div>
           </div>
         </motion.div>
-      </div>
-    </motion.div>
+      </motion.div>
+    </Section>
   );
 };
 
