@@ -37,9 +37,28 @@ const pricingOptions = [
     name: (
       <div className="flex items-center gap-3 h-11">
         <span className="text-white text-lg font-bold">PRO</span>
-        <span className="text-white font-semibold bg-green-500/70 px-2 py-2 rounded-lg">
-          Capital Hungry Members Discount
-        </span>
+        <div className="relative group">
+          <span className="text-white font-semibold bg-green-500/70 px-2 py-2 rounded-lg">
+            Capital Hungry Members Discount
+          </span>
+          <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-72 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+            <div className="relative">
+              <div className="bg-black border border-zinc-800 rounded-lg p-3 text-sm text-zinc-300 shadow-xl backdrop-blur-sm">
+                We have partnered with{" "}
+                <a
+                  href="https://www.capitalhungry.com"
+                  target="_blank"
+                  className="text-violet-400 hover:text-violet-300 transition-colors"
+                >
+                  Capital Hungry
+                </a>
+                , an industry leader in market research education, to provide
+                their members an exclusive discount
+                <div className="absolute w-3 h-3 bg-black border-r border-b border-zinc-800 transform rotate-45 left-1/2 -translate-x-1/2 -bottom-1.5"></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     ),
     price: "$24.99",
