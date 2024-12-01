@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { AnnouncementBanner } from "./landing/announcement-banner";
+import { Instagram, Twitter } from "lucide-react";
 
 const navigation = [
   {
@@ -62,13 +63,29 @@ export function SiteHeader({
             ))}
           </nav>
 
-          <Link
-            className="text-sm font-medium px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-md hover:from-violet-500 hover:to-indigo-500 transition-all"
-            href="https://app.mrktedge.ai"
-            target="_blank"
-          >
-            Unlock MRKT
-          </Link>
+          <div className="flex items-center gap-4">
+            <a
+              href="https://x.com/MRKT_AI"
+              target="_blank"
+              className="text-white/70 hover:text-white transition-colors"
+            >
+              <Twitter className="h-5 w-5" />
+            </a>
+            <a
+              href="https://instagram.com/mrkt_ai"
+              target="_blank"
+              className="text-white/70 hover:text-white transition-colors"
+            >
+              <Instagram className="h-5 w-5" />
+            </a>
+            <Link
+              className="text-sm font-medium px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-md hover:from-violet-500 hover:to-indigo-500 transition-all"
+              href="https://app.mrktedge.ai"
+              target="_blank"
+            >
+              Unlock MRKT
+            </Link>
+          </div>
         </div>
       </header>
     </>
