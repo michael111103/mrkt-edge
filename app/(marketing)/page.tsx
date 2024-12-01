@@ -9,6 +9,7 @@ import PartnersSection from "@/components/landing/partners/partners-section";
 import PricingSection from "@/components/landing/pricing/PricingSection";
 import ProblemSection from "@/components/landing/problem-section";
 import SolutionSection from "@/components/landing/solution";
+import SupportSection from "@/components/landing/support-section";
 import { SiteHeader } from "@/components/site-header";
 import Testimonials from "@/components/testimonials/testimonials";
 
@@ -48,6 +49,9 @@ export default function Page() {
         </div>
         <FAQSection />
         <CallToAction />
+        <div className="mt-24">
+          <SupportSection />
+        </div>
         <div className="mt-24">
           <Footer />
         </div>

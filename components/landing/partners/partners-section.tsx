@@ -4,7 +4,6 @@ import { AnimatedBeam } from "@/components/magicui/animated-beam";
 import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { useRef } from "react";
-import Section from "../section";
 
 const PartnersSection = () => {
   const sectionRef = useRef(null);
@@ -16,122 +15,134 @@ const PartnersSection = () => {
   const capitalHungryRef = useRef<HTMLDivElement>(null);
   const reutersRef = useRef<HTMLDivElement>(null);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        duration: 0.8,
-        staggerChildren: 0.2,
-        delayChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.5,
-      },
-    },
-  };
-
   return (
-    <Section
-      title="Our Partners"
-      subtitle="Powered By The Best In The Industry"
-      description="Our proprietary AI models combined with premium data providers deliver institutional-grade market intelligence with sub-millisecond latency. Get actionable insights faster than the competition."
-      className="bg-black"
+    <motion.div
+      ref={sectionRef}
+      className="py-8 sm:py-16"
+      initial={{ opacity: 0 }}
+      animate={isInView ? { opacity: 1 } : {}}
+      transition={{ duration: 0.8, ease: "easeInOut" }}
+      id="partners-section"
     >
-      <motion.div
-        ref={sectionRef}
-        initial="hidden"
-        animate={isInView ? "visible" : "hidden"}
-        variants={containerVariants}
-        id="partners-section"
-        className="mt-20"
-      >
+      <div className="mx-auto max-w-7xl px-5 lg:px-8">
+        <motion.h2
+          className="text-center text-3xl font-bold tracking-tight text-white sm:text-4xl"
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+        >
+          Powered By The Best In The Industry
+        </motion.h2>
+        <motion.p
+          className="mt-6 text-center text-lg leading-8 text-gray-400 mx-auto max-w-3xl mb-20"
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.4 }}
+        >
+          From the latest AI models, to the most robust data providers, we want
+          to provide you with the most modern data from the best sources.
+        </motion.p>
         <motion.div
-          className="mt-20 flex justify-center"
-          variants={itemVariants}
+          className="mt-8 flex justify-center"
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.6 }}
         >
           <div
             ref={containerRef}
-            className="relative flex justify-between items-center h-[400px] w-[75%]"
+            className="relative flex justify-between items-center w-[75%]"
           >
-            {/* Data Sources to MRKT */}
-            <AnimatedBeam
-              containerRef={containerRef}
-              fromRef={capitalHungryRef}
-              toRef={mrktRef}
-              duration={3}
-              delay={0}
-              curvature={25}
-            />
-            <AnimatedBeam
-              containerRef={containerRef}
-              fromRef={reutersRef}
-              toRef={mrktRef}
-              duration={3}
-              delay={2}
-              curvature={-25}
-            />
-            {/* MRKT to User */}
-            <AnimatedBeam
-              containerRef={containerRef}
-              fromRef={mrktRef}
-              toRef={userRef}
-              duration={3}
-              delay={3}
-            />
+            {/* Desktop View with Beams */}
+            <div className="hidden md:block">
+              <AnimatedBeam
+                containerRef={containerRef}
+                fromRef={capitalHungryRef}
+                toRef={mrktRef}
+                duration={3}
+                delay={0}
+                curvature={20}
+              />
+              <AnimatedBeam
+                containerRef={containerRef}
+                fromRef={reutersRef}
+                toRef={mrktRef}
+                duration={3}
+                delay={2}
+                curvature={-20}
+              />
+              <AnimatedBeam
+                containerRef={containerRef}
+                fromRef={mrktRef}
+                toRef={userRef}
+                duration={3}
+                delay={3}
+              />
+            </div>
 
+            {/* Source Icons */}
             <motion.div
-              className="absolute left-0 top-0 bottom-0 flex flex-col justify-between py-8"
-              variants={itemVariants}
+              className="flex flex-row md:flex-col justify-center gap-24 md:gap-0 md:justify-between md:absolute md:left-0 md:top-0 md:bottom-0 md:py-8 w-full md:w-auto px-16 md:px-0"
+              initial={{ opacity: 0 }}
+              animate={isInView ? { opacity: 1 } : {}}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 0.8 }}
             >
-              <div
-                ref={capitalHungryRef}
-                className="w-20 h-20 bg-black border-2 border-grey rounded-full flex items-center justify-center overflow-hidden"
-              >
-                <div className="relative w-full h-full">
-                  <Image
-                    src="/capitalHungry.jpg"
-                    alt="Capital Hungry"
-                    layout="fill"
-                    objectFit="cover"
-                    className="rounded-full"
-                  />
+              <div className="flex flex-col items-center">
+                <div
+                  ref={capitalHungryRef}
+                  className="w-24 h-24 md:w-20 md:h-20 bg-black border-2 border-grey rounded-full flex items-center justify-center overflow-hidden"
+                >
+                  <div className="relative w-full h-full">
+                    <Image
+                      src="/capitalHungry.jpg"
+                      alt="Capital Hungry"
+                      layout="fill"
+                      objectFit="contain"
+                      className="rounded-full scale-100"
+                    />
+                  </div>
                 </div>
+                <span className="mt-3 text-white text-sm md:hidden font-semibold text-center">
+                  Capital Hungry
+                </span>
               </div>
-              <div
-                ref={reutersRef}
-                className="w-20 h-20 bg-black border-2 border-grey rounded-full flex items-center justify-center p-2 overflow-hidden"
-              >
-                <div className="relative w-full h-full">
-                  <Image
-                    src="/reuters.jpg"
-                    alt="Reuters"
-                    layout="fill"
-                    objectFit="cover"
-                    className="rounded-full"
-                  />
+
+              <div className="flex flex-col items-center">
+                <div
+                  ref={reutersRef}
+                  className="w-24 h-24 md:w-20 md:h-20 bg-black border-2 border-grey rounded-full flex items-center justify-center overflow-hidden"
+                >
+                  <div className="relative w-full h-full">
+                    <Image
+                      src="/reuters.jpg"
+                      alt="Reuters"
+                      layout="fill"
+                      objectFit="cover"
+                      className="rounded-full"
+                    />
+                  </div>
                 </div>
+                <span className="mt-3 text-white text-sm md:hidden font-semibold text-center">
+                  Thomson Reuters
+                </span>
               </div>
             </motion.div>
+
+            {/* Desktop Only Components*/}
             <motion.div
               ref={mrktRef}
-              className="absolute left-1/2 top-1/3.5 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-black border border-grey rounded-full flex items-center justify-center text-white font-bold z-10"
-              variants={itemVariants}
+              className="hidden md:flex absolute left-1/2 top-1/3.5 transform -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-black border border-grey rounded-full items-center justify-center text-white font-bold z-10"
+              initial={{ opacity: 0, scale: 0.5 }}
+              animate={isInView ? { opacity: 1, scale: 1 } : {}}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 1 }}
             >
               <span className="font-poppins font-medium">MRKT</span>
             </motion.div>
             <motion.div
               ref={userRef}
-              className="absolute right-0 top-1/2.5 transform -translate-y-1/2 w-20 h-20 bg-slate-900 rounded-full flex items-center justify-center"
-              variants={itemVariants}
+              className="hidden md:flex absolute right-0 top-1/2.5 transform -translate-y-1/2 w-20 h-20 bg-purple-500 rounded-full items-center justify-center"
+              initial={{ opacity: 0, x: 50 }}
+              animate={isInView ? { opacity: 1, x: 0 } : {}}
+              transition={{ duration: 0.8, ease: "easeOut", delay: 1.2 }}
             >
               <svg
                 className="w-8 h-8 text-white"
@@ -148,8 +159,8 @@ const PartnersSection = () => {
             </motion.div>
           </div>
         </motion.div>
-      </motion.div>
-    </Section>
+      </div>
+    </motion.div>
   );
 };
 

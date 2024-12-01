@@ -91,7 +91,7 @@ const Footer: React.FC = () => {
 
 const Disclaimer = () => (
   <div className="max-w-4xl px-4 py-6 text-zinc-500">
-    <p className="leading-relaxed text-md text-center">
+    <p className="leading-relaxed text-md text-justify">
       Disclaimer: MRKT is a market intelligence and data analytics platform. We
       are not a brokerage, investment advisor, or financial institution. The
       platform provides AI-powered analysis of market events and economic data
