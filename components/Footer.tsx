@@ -78,9 +78,9 @@ const Footer: React.FC = () => {
             </ul>
           </div>
         </div>
-        <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
+        {/* <div className="mt-8 pt-8 border-t border-gray-800 text-center text-gray-400">
           <p>&copy; 2024 MRKT Technologies Inc. All rights reserved.</p>
-        </div>
+        </div> */}
         <div className="flex justify-center">
           <Disclaimer />
         </div>
