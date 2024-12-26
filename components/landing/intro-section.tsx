@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { BorderBeam } from "../magicui/border-beam";
 import Particles from "../magicui/particles";
 import { Sparkles, Info } from "lucide-react";
+import DataPredictionMock from "../mocks/DataPredictionMock";
 
 const IntroSection = () => {
   const ref = useRef(null);
@@ -71,48 +72,7 @@ const IntroSection = () => {
                   alt="Hero Image"
                   className="hidden relative w-full h-full rounded-lg border object-contain dark:block"
                 />
-
-                <div className="absolute top-40 right-[-20rem] w-[24rem] z-10 backdrop-blur-xl">
-                  <div className="bg-gradient-to-br from-purple-500/60 via-indigo-500/60 to-blue-500/60 rounded-lg border-2 border-[#111] p-4 mt-4 shadow-xl">
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-2">
-                        <Sparkles className="w-6 h-6 text-purple-200" />
-                        <h3 className="text-xl font-semibold text-white">
-                          AI Prediction
-                        </h3>
-                      </div>
-                    </div>
-
-                    <div className="flex text-left justify-between bg-black/60 p-4 rounded-lg border border-purple-400/30">
-                      <div>
-                        <span className="text-md font-medium text-gray-100 antialiased">
-                          Estimated Actual
-                        </span>
-                        <div className="text-2xl font-semibold text-purple-200 mt-1 antialiased">
-                          3.8%
-                        </div>
-                      </div>
-                      <div className="flex gap-4">
-                        <div>
-                          <span className="text-sm font-medium text-gray-100 antialiased">
-                            Min
-                          </span>
-                          <div className="text-md font-semibold text-gray-100 mt-1 antialiased">
-                            3.5%
-                          </div>
-                        </div>
-                        <div>
-                          <span className="text-sm font-medium text-gray-100 antialiased">
-                            Max
-                          </span>
-                          <div className="text-md font-semibold text-gray-100 mt-1 antialiased">
-                            4.1%
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <DataPredictionMock />
               </div>
             </div>
           </div>
