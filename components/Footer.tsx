@@ -17,7 +17,8 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-xl font-regular mb-4 font-poppins">MRKT</h3>
             <p className="text-gray-400">
-              Master Global Markets with AI Insights and Real-Time Data
+              Unlock Smarter, Faster Traders with AI-Powered Market Research
+              Platform
             </p>
           </div>
           <div>

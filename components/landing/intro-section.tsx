@@ -30,14 +30,14 @@ const IntroSection = () => {
           className="relative mx-auto mt-32 max-w-[85rem] px-6 text-center md:px-8"
         >
           <h1 className="bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-6 text-4xl font-medium leading-none tracking-tight text-transparent text-balance xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
-            Master Global Markets with{" "}
+            Unlock Smarter, Faster Trades with{" "}
             <span className="bg-gradient-to-r from-violet-700 via-blue-600 to-violet-700 dark:from-violet-500 dark:via-blue-400 dark:to-violet-500 bg-clip-text text-transparent">
-              AI Insights
+              AI-Powered Market Research Platform
             </span>{" "}
-            and{" "}
+            {/* and{" "}
             <span className="bg-gradient-to-r from-purple-700 via-indigo-600 to-purple-700 dark:from-purple-500 dark:via-indigo-400 dark:to-purple-500 bg-clip-text text-transparent">
               Real-Time Data
-            </span>
+            </span> */}
           </h1>
           <h3 className="text-xl text-balance text-muted-foreground mb-6 max-w-[50rem] mx-auto">
             Empowering retail traders to make smarter decisions with AI-powered
