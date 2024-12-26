@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
-const title = "MRKT - Trade with AI-Market Insights and Real-time Global Data";
+const title =
+  "MRKT - Unlock Smarter, Faster Traders with AI-Powered Market Research Platform";
 const description =
   "Empowering retail traders to make smarter decisions with AI-powered macroeconomic and fundamental analysis.";
 
