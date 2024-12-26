@@ -12,6 +12,7 @@ import SolutionSection from "@/components/landing/solution";
 import SupportSection from "@/components/landing/support-section";
 import { SiteHeader } from "@/components/site-header";
 import Testimonials from "@/components/testimonials/testimonials";
+import MagicBentoGrid from "@/components/landing/MagicBentoGrid";
 
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
@@ -41,6 +42,9 @@ export default function Page() {
         </div>
         <div className="mt-28">
           <BentoGrid />
+        </div>
+        <div className="mt-28">
+          <MagicBentoGrid />
         </div>
         <Testimonials />
         <PartnersSection />

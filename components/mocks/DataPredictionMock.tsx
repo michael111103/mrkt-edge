@@ -3,13 +3,13 @@ import { Sparkles } from "lucide-react";
 
 const DataPredictionMock = () => {
   return (
-    <div className="absolute md:top-96 top-56 -right-10 h-[200px] w-[200px] md:w-[300px] sm:w-[200px] xs:w-[100px] z-[100] backdrop-blur-xl px-4 md:px-0">
-      <div className="bg-gradient-to-br from-purple-500/60 via-indigo-500/60 to-blue-500/60 rounded-lg border-2 border-[#111] p-4 mt-4 shadow-xl">
+    <div className="absolute inset-0 flex items-center justify-center p-4 mb-24">
+      <div className="bg-gradient-to-br from-purple-500/60 via-indigo-500/60 to-blue-500/60 rounded-lg border-2 border-[#111] p-4 shadow-xl w-[280px]">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center gap-2">
             <Sparkles className="w-5 h-5 md:w-6 md:h-6 text-purple-200" />
             <h3 className="text-lg md:text-xl font-semibold text-white">
-              AI Prediction
+              US CPI Prediction
             </h3>
           </div>
         </div>
@@ -20,7 +20,7 @@ const DataPredictionMock = () => {
               Estimated Actual
             </span>
             <div className="text-lg font-semibold text-violet-300 mt-1 antialiased">
-              3.8%
+              2.7%
             </div>
           </div>
           <div className="flex gap-3 md:gap-4">
@@ -29,7 +29,7 @@ const DataPredictionMock = () => {
                 Min
               </span>
               <div className="text-sm font-semibold text-gray-100 mt-1 antialiased">
-                3.5%
+                2.6%
               </div>
             </div>
             <div>
@@ -37,7 +37,7 @@ const DataPredictionMock = () => {
                 Max
               </span>
               <div className="text-sm font-semibold text-gray-100 mt-1 antialiased">
-                4.1%
+                2.8%
               </div>
             </div>
           </div>

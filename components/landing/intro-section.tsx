@@ -6,6 +6,7 @@ import { BorderBeam } from "../magicui/border-beam";
 import Particles from "../magicui/particles";
 import { Sparkles, Info } from "lucide-react";
 import DataPredictionMock from "../mocks/DataPredictionMock";
+import EconomicSummaryMock from "../mocks/EconomicSummaryMock";
 
 const IntroSection = () => {
   const ref = useRef(null);
@@ -50,6 +51,7 @@ const IntroSection = () => {
               Get AI Market Analysis ✨
             </span>
           </button>
+
           <div
             ref={ref}
             className="relative mt-[4rem] animate-fade-up opacity-0 [--animation-delay:400ms] [perspective:2000px] after:absolute after:inset-0 after:z-50 after:[background:linear-gradient(to_top,rgba(0,0,0,0.75),transparent_70%)]"
@@ -72,6 +74,7 @@ const IntroSection = () => {
                   alt="Hero Image"
                   className="hidden relative w-full h-full rounded-lg border object-contain dark:block"
                 />
+                <EconomicSummaryMock />
                 <DataPredictionMock />
               </div>
             </div>
