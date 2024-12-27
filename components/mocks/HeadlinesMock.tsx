@@ -28,16 +28,6 @@ export const HeadlinesMock = () => {
       time: "Just now",
       text: "POWELL: WE ARE AIMING FOR 2% INFLATION, NOT APPROPRIATE TO UNDERSHOOT ON THAT",
     },
-    {
-      id: "5",
-      time: "1 minute ago",
-      text: "POWELL: CAN BE CAREFUL ABOUT CUTTING RATES",
-    },
-    {
-      id: "6",
-      time: "1 minute ago",
-      text: "POWELL: MINDFUL OF RISKS WE GO TOO FAR, TOO FAST",
-    },
   ].reverse();
 
   return (
@@ -46,15 +36,13 @@ export const HeadlinesMock = () => {
         <div className="absolute left-[15px] top-0 bottom-0 w-px bg-gray-200"></div>
         <AnimatedList>
           {mockHeadlines.map((headline) => (
-            <div key={headline.id} className="relative pl-6 mb-1">
+            <div key={headline.id} className="relative pl-6">
               <div className="absolute left-[10px] w-[11px] h-[11px] rounded-full bg-white"></div>
               <div className="ml-6">
                 <div className="p-2 rounded-lg hover:bg-gray-800">
-                  <div className="text-sm text-gray-400 mb-1">
-                    {headline.time}
-                  </div>
+                  <div className="text-sm text-gray-400">{headline.time}</div>
                   <div className="flex items-start justify-between gap-4">
-                    <p className="text-gray-400 text-sm flex-1 hover:text-white">
+                    <p className="text-white text-sm flex-1 hover:text-white">
                       {headline.text}
                     </p>
                     <div className="flex items-center gap-2">

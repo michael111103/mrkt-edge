@@ -8,6 +8,7 @@ import { HeadlinesMock } from "../mocks/HeadlinesMock";
 import { SessionVolumeMock } from "../mocks/SessionVolumeMock";
 import HeadlineAnalysisMock from "../mocks/HeadlineAnalysisMock";
 import Section from "./section";
+import DataPredictionMock from "../mocks/DataPredictionMock";
 
 const FeatureTitle = ({
   children,
@@ -65,9 +66,9 @@ const BentoGrid = () => {
         variants={containerVariants}
         className="mx-auto max-w-7xl px-4 mt-6"
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left Column Stack - Takes up 2 columns */}
-          <div className="md:col-span-2 grid grid-rows-[1fr_1fr] gap-8 h-[900px]">
+          <div className="lg:col-span-2 grid grid-rows-[1fr_1fr] gap-8 h-[900px]">
             {/* Headlines Section */}
             <motion.div
               variants={itemVariants}
@@ -97,24 +98,39 @@ const BentoGrid = () => {
             </motion.div>
           </div>
 
-          {/* Event Analysis Section */}
-          <motion.div
-            variants={itemVariants}
-            className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[900px]"
-          >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
-            <FeatureTitle description="Transform complex economic data into profitable trading insights with our advanced AI analysis.">
-              AI Economic Data Insights
-            </FeatureTitle>
-            <div className="mt-32">
-              <EventAnalysisMock />
-            </div>
-          </motion.div>
+          {/* Right Column Stack */}
+          <div className="flex flex-col gap-8">
+            {/* Data Predictions Section */}
+            <motion.div
+              variants={itemVariants}
+              className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px] md:h-[435px] flex flex-col"
+            >
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              <FeatureTitle description="AI-powered analysis of market data with precise min/max predictions and probability ranges.">
+                Data Predictions With Min/Max Expectations
+              </FeatureTitle>
+              <div className="flex-1 flex items-end justify-center w-full px-2 sm:px-4">
+                <DataPredictionMock />
+              </div>
+            </motion.div>
+
+            {/* Speech & Data Report Section */}
+            <motion.div
+              variants={itemVariants}
+              className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px]"
+            >
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              <FeatureTitle description="AI-generated summaries of key speeches and economic reports with market impact analysis.">
+                Speech & Data Report Summaries
+              </FeatureTitle>
+              <div className="mt-32">{/* <EventAnalysisMock /> */}</div>
+            </motion.div>
+          </div>
 
           {/* Bottom Row */}
           <motion.div
             variants={itemVariants}
-            className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] md:col-span-2 h-[400px]"
+            className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] lg:col-span-2 h-[400px]"
           >
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
             <FeatureTitle description="AI-driven pattern recognition across global markets, identifying opportunities others can't see.">
