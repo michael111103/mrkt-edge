@@ -3,12 +3,12 @@ import { Sparkles } from "lucide-react";
 
 const DataPredictionMock = () => {
   return (
-    <div className="flex items-center justify-center p-2 sm:p-4 w-full">
+    <div className="flex items-center justify-center p-2 w-full">
       <div className="bg-gradient-to-br from-purple-500/60 via-indigo-500/60 to-blue-500/60 rounded-lg border-2 border-[#111] p-3 sm:p-4 shadow-xl w-[95%] sm:w-[85%]">
         <div className="flex items-center justify-between mb-3 sm:mb-4">
           <div className="flex items-center gap-1.5 sm:gap-2">
             <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-purple-200" />
-            <h3 className="text-base sm:text-lg md:text-xl font-semibold text-white">
+            <h3 className="text-lg font-semibold text-white">
               US CPI Prediction
             </h3>
           </div>

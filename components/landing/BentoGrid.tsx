@@ -8,7 +8,9 @@ import { HeadlinesMock } from "../mocks/HeadlinesMock";
 import { SessionVolumeMock } from "../mocks/SessionVolumeMock";
 import HeadlineAnalysisMock from "../mocks/HeadlineAnalysisMock";
 import Section from "./section";
-import DataPredictionMock from "../mocks/DataPredictionMock";
+import { DataPredictionList } from "../mocks/DataPredictionList";
+import EconomicSummaryMock from "../mocks/EconomicSummaryMock";
+import Marquee from "../magicui/marquee";
 
 const FeatureTitle = ({
   children,
@@ -17,7 +19,7 @@ const FeatureTitle = ({
   children: React.ReactNode;
   description: string;
 }) => (
-  <div className="absolute top-0 left-0 right-0 p-6 bg-gradient-to-b from-[#000000] from-0% via-[#000000]/80 to-transparent z-10 transition-all duration-300">
+  <div className="absolute top-0 left-0 right-0 p-6 bg-gradient-to-b from-[#111] from-60% via-[#111]/70 to-[#111]/20 z-10 transition-all duration-300">
     <h3 className="text-2xl font-medium text-white mb-1 tracking-tight group-hover:text-white/90">
       {children}
     </h3>
@@ -72,9 +74,9 @@ const BentoGrid = () => {
             {/* Headlines Section */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)]"
+              className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-black hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)]"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.1)_20%,rgba(17,17,17,0.7))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
               <FeatureTitle description="Real-time market headlines with AI-driven asset impact analysis.">
                 Market Headlines
               </FeatureTitle>
@@ -86,9 +88,9 @@ const BentoGrid = () => {
             {/* Economic Calendar Section */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)]"
+              className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-black hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)]"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.1)_20%,rgba(17,17,17,0.7))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
               <FeatureTitle description="Every economic event analyzed by AI in real-time. Get instant insights on market impact and trading opportunities.">
                 AI-Powered Economic Calendar
               </FeatureTitle>
@@ -103,36 +105,111 @@ const BentoGrid = () => {
             {/* Data Predictions Section */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px] md:h-[435px] flex flex-col"
+              className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-black hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px] md:h-[435px] flex flex-col"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
-              <FeatureTitle description="AI-powered analysis of market data with precise min/max predictions and probability ranges.">
-                Data Predictions With Min/Max Expectations
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.2)_20%,rgba(17,17,17,0.7))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              <FeatureTitle description="AI predictions with precise min/max expectations.">
+                Predictions With Min/Max Expectations
               </FeatureTitle>
-              <div className="flex-1 flex items-end justify-center w-full px-2 sm:px-4">
-                <DataPredictionMock />
+              <div className="flex-1 flex items-center mt-12 justify-center w-full px-2 sm:px-4 overflow-hidden">
+                <DataPredictionList />
               </div>
             </motion.div>
 
             {/* Speech & Data Report Section */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px]"
+              className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-black hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px]"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.2)_20%,rgba(17,17,17,0.7))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
               <FeatureTitle description="AI-generated summaries of key speeches and economic reports with market impact analysis.">
                 Speech & Data Report Summaries
               </FeatureTitle>
-              <div className="mt-32">{/* <EventAnalysisMock /> */}</div>
+              <div className="mt-32 relative flex gap-4 justify-center">
+                <Marquee
+                  vertical
+                  pauseOnHover
+                  className="[--duration:20s] [mask-image:linear-gradient(to_bottom,transparent_0%,#000_10%,#000_90%,transparent_100%)]"
+                >
+                  <div className="flex flex-col gap-6 py-4">
+                    <EconomicSummaryMock
+                      title="FOMC Key Points"
+                      content={
+                        <>
+                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
+                            Mixed confidence & caution
+                          </span>{" "}
+                          in Fed's approach.{" "}
+                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
+                            Firm 2% target commitment
+                          </span>
+                          .{" "}
+                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
+                            Economic uncertainty persists
+                          </span>{" "}
+                          with more planned pauses in 2025.
+                        </>
+                      }
+                    />
+                    <EconomicSummaryMock
+                      title="US CPI (Nov) Summary"
+                      content={
+                        <>
+                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
+                            0.3% monthly
+                          </span>{" "}
+                          and{" "}
+                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
+                            2.7% annual
+                          </span>{" "}
+                          inflation increase. Key changes in{" "}
+                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
+                            food, energy, shelter
+                          </span>{" "}
+                          sectors impact policy outlook.
+                        </>
+                      }
+                    />
+                  </div>
+                </Marquee>
+                {/* <Marquee
+                  vertical
+                  direction="down"
+                  pauseOnHover
+                  className="[--duration:20s] [mask-image:linear-gradient(to_bottom,transparent_0%,#000_10%,#000_90%,transparent_100%)]"
+                >
+                  <div className="flex flex-col gap-6 py-4">
+                    <EconomicSummaryMock
+                      title="US CPI (Nov) Summary"
+                      content={
+                        <>
+                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
+                            0.3% monthly
+                          </span>{" "}
+                          and{" "}
+                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
+                            2.7% annual
+                          </span>{" "}
+                          inflation increase. Key changes in{" "}
+                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
+                            food, energy, shelter
+                          </span>{" "}
+                          sectors impact policy outlook.
+                        </>
+                      }
+                    />
+                  </div>
+                </Marquee> */}
+              </div>
             </motion.div>
           </div>
 
           {/* Bottom Row */}
           <motion.div
             variants={itemVariants}
-            className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] lg:col-span-2 h-[400px]"
+            className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] lg:col-span-2 h-[400px]"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.2)_20%,rgba(17,17,17,0.6))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
             <FeatureTitle description="AI-driven pattern recognition across global markets, identifying opportunities others can't see.">
               Historical Data Trends
             </FeatureTitle>
@@ -143,9 +220,9 @@ const BentoGrid = () => {
 
           <motion.div
             variants={itemVariants}
-            className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[400px]"
+            className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[400px]"
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.2)_20%,rgba(17,17,17,0.6))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
             <FeatureTitle description="Stay ahead of market moves with AI that predicts volatility spikes with 91% accuracy.">
               Forecasted Expected Volatility
             </FeatureTitle>

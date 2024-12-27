@@ -74,8 +74,8 @@ const IntroSection = () => {
                   alt="Hero Image"
                   className="hidden relative w-full h-full rounded-lg border object-contain dark:block"
                 />
-                <EconomicSummaryMock />
-                <DataPredictionMock />
+                {/* <EconomicSummaryMock />
+                <DataPredictionMock /> */}
               </div>
             </div>
           </div>
