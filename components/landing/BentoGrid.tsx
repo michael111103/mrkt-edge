@@ -6,6 +6,7 @@ import { EventAnalysisMock } from "../mocks/EventAnalysisMock";
 import { GlobalRatesMock } from "../mocks/GlobalRatesMock";
 import { HeadlinesMock } from "../mocks/HeadlinesMock";
 import { SessionVolumeMock } from "../mocks/SessionVolumeMock";
+import HeadlineAnalysisMock from "../mocks/HeadlineAnalysisMock";
 import Section from "./section";
 
 const FeatureTitle = ({
@@ -15,8 +16,8 @@ const FeatureTitle = ({
   children: React.ReactNode;
   description: string;
 }) => (
-  <div className="absolute top-0 left-0 right-0 p-8 bg-gradient-to-b from-[#000000] from-0% via-[#000000]/80 to-transparent z-10 transition-all duration-300">
-    <h3 className="text-2xl font-medium text-white mb-3 tracking-tight group-hover:text-white/90">
+  <div className="absolute top-0 left-0 right-0 p-6 bg-gradient-to-b from-[#000000] from-0% via-[#000000]/80 to-transparent z-10 transition-all duration-300">
+    <h3 className="text-2xl font-medium text-white mb-1 tracking-tight group-hover:text-white/90">
       {children}
     </h3>
     <p className="text-sm text-gray-300 font-light leading-relaxed max-w-[90%] group-hover:text-white/75">
@@ -73,10 +74,10 @@ const BentoGrid = () => {
               className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)]"
             >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
-              <FeatureTitle description="AI-curated market intelligence and breaking news, analyzed in real-time for maximum trading advantage.">
+              <FeatureTitle description="Real-time market headlines with AI-driven asset impact analysis.">
                 Market Headlines
               </FeatureTitle>
-              <div className="mt-32">
+              <div className="mt-20">
                 <HeadlinesMock />
               </div>
             </motion.div>

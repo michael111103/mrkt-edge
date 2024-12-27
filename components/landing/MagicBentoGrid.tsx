@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import { BentoCard, BentoGrid } from "@/components/ui/bento-grid";
 import DataPredictionMock from "@/components/mocks/DataPredictionMock";
 import HeadlineAnalysisMock from "@/components/mocks/HeadlineAnalysisMock";
+import { HeadlinesMock } from "@/components/mocks/HeadlinesMock";
 
 const features = [
   {
@@ -25,13 +26,18 @@ const features = [
     Icon: BellIcon,
     name: "Market Headlines",
     description:
-      "AI-curated market intelligence and breaking news, analyzed in real-time for maximum",
+      "Real-time market headlines with AI-driven asset impact analysis.",
     href: "#",
     cta: "Learn more",
-    className: "col-span-3 lg:col-span-2",
+    className: "col-span-3 lg:col-span-2 relative overflow-hidden",
     background: (
-      <div className="absolute inset-0 w-full h-full -z-10">
-        <HeadlineAnalysisMock />
+      <div className="absolute inset-0 w-full h-full">
+        <div className="w-full h-full -z-20">
+          <HeadlinesMock />
+        </div>
+        <div className="absolute top-[60%] -translate-y-1/2 right-4 w-[280px] h-[200px] transition-all duration-300 ease-out group-hover:scale-110 z-10">
+          <HeadlineAnalysisMock headline="POWELL: CAN BE CAREFUL ABOUT CUTTING RATES" />
+        </div>
       </div>
     ),
   },
