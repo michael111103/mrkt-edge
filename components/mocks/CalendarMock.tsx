@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import Flag from "react-flagkit";
 import { Fragment } from "react";
 import { ExternalLink, Sparkles } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export const CalendarMock = () => {
   const mockEvents = [
@@ -13,20 +14,11 @@ export const CalendarMock = () => {
           country: "US",
           currency: "USD",
           impact: "High",
-          event: "Average Hourly Earnings (MoM)",
-          actual: "-",
-          forecast: "-",
-          previous: "0.40%",
-        },
-        {
-          time: "08:30 AM",
-          country: "US",
-          currency: "USD",
-          impact: "High",
-          event: "Average Hourly Earnings (YoY)",
-          actual: "-",
-          forecast: "-",
-          previous: "4%",
+          event: "Unemployment Rate",
+          actual: "4.2%",
+          forecast: "4.2%",
+          previous: "4.1%",
+          ratioDeviation: 0.0,
         },
         {
           time: "08:30 AM",
@@ -34,51 +26,28 @@ export const CalendarMock = () => {
           currency: "USD",
           impact: "High",
           event: "Nonfarm Payrolls",
-          actual: "-",
-          forecast: "-",
-          previous: "12K",
+          actual: "227K",
+          forecast: "200K",
+          previous: "36K",
+          ratioDeviation: 0.37,
         },
         {
-          time: "10:00 AM",
+          time: "10:30 AM",
           country: "US",
           currency: "USD",
           impact: "High",
-          event: "Michigan Consumer Sentiment Index",
+          event: "Fed's Powell Speech",
           actual: "-",
           forecast: "-",
-          previous: "72",
-        },
-      ],
-    },
-    {
-      date: "Wednesday, December 11, 2024",
-      events: [
-        {
-          time: "08:30 AM",
-          country: "US",
-          currency: "USD",
-          impact: "High",
-          event: "Consumer Price Index (MoM)",
-          actual: "-",
-          forecast: "-",
-          previous: "0.20%",
-        },
-        {
-          time: "08:30 AM",
-          country: "US",
-          currency: "USD",
-          impact: "High",
-          event: "Consumer Price Index (YoY)",
-          actual: "-",
-          forecast: "-",
-          previous: "2.60%",
+          previous: "-",
+          ratioDeviation: null,
         },
       ],
     },
   ];
 
   return (
-    <div className="p-4 h-full mt-28">
+    <div className="p-4 h-full mt-2 border border-[#333] rounded-3xl bg-black">
       <div className="flex gap-2 mb-4">
         <div className="bg-[#222] text-white px-3 py-1.5 text-sm rounded-md border border-[#333] flex items-center gap-2">
           Countries (1)
@@ -97,17 +66,18 @@ export const CalendarMock = () => {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="min-w-full">
+        <table className="min-w-[75%]">
           <thead className="bg-[#111] sticky top-0">
             <tr className="text-left text-xs text-gray-400">
-              <th className="px-3 py-2">TIME</th>
-              <th className="px-3 py-2">COUNTRY</th>
-              <th className="px-3 py-2">CURRENCY</th>
-              <th className="px-3 py-2">IMPACT</th>
-              <th className="px-3 py-2">EVENT NAME</th>
-              <th className="px-3 py-2">ACTUAL</th>
-              <th className="px-3 py-2">FORECAST</th>
-              <th className="px-3 py-2">PREVIOUS</th>
+              <th className="px-2 py-2">TIME</th>
+              <th className="px-2 py-2">COUNTRY</th>
+              <th className="px-2 py-2">CURRENCY</th>
+              <th className="px-2 py-2">IMPACT</th>
+              <th className="px-2 py-2">EVENT NAME</th>
+              <th className="px-2 py-2">ACTUAL</th>
+              <th className="px-2 py-2">FORECAST</th>
+              <th className="px-2 py-2">PREVIOUS</th>
+              <th className="px-2 py-2">DEVIATION</th>
             </tr>
           </thead>
           <tbody>
@@ -129,17 +99,17 @@ export const CalendarMock = () => {
                     transition={{ delay: 0.1 * eventIndex }}
                     className="border-b border-gray-700 text-sm hover:bg-gray-800/50"
                   >
-                    <td className="px-3 py-2 text-gray-400">{event.time}</td>
-                    <td className="px-3 py-2">
+                    <td className="px-2 py-1 text-gray-400">{event.time}</td>
+                    <td className="px-2 py-1">
                       <Flag country={event.country} size={20} />
                     </td>
-                    <td className="px-3 py-2 text-white">{event.currency}</td>
-                    <td className="px-3 py-2">
+                    <td className="px-2 py-1 text-white">{event.currency}</td>
+                    <td className="px-2 py-1">
                       <span className="px-2 py-1 text-xs rounded-md bg-red-500/20 text-red-400">
                         {event.impact}
                       </span>
                     </td>
-                    <td className="px-3 py-2">
+                    <td className="px-2 py-1">
                       <div
                         className="group/event flex items-center gap-1.5 cursor-pointer"
                         onClick={() => {
@@ -161,6 +131,21 @@ export const CalendarMock = () => {
                     </td>
                     <td className="px-3 py-2 text-gray-400">
                       {event.previous}
+                    </td>
+                    <td className="px-3 py-2 text-gray-400">
+                      <span
+                        className={cn(
+                          "px-2 py-1 rounded-md font-medium",
+                          event.ratioDeviation === null ||
+                            event.ratioDeviation === 0
+                            ? "text-gray-400 bg-gray-500/10"
+                            : event.ratioDeviation > 0
+                            ? "bg-green-500/10 text-green-400"
+                            : "bg-red-500/10 text-red-400"
+                        )}
+                      >
+                        {event.ratioDeviation ?? "-"}
+                      </span>
                     </td>
                   </motion.tr>
                 ))}

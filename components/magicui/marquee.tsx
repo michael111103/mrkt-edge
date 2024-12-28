@@ -11,7 +11,7 @@ interface MarqueeProps {
 
 const Marquee = ({
   children,
-  direction = "up",
+  direction = "left",
   vertical = false,
   className,
   ...props

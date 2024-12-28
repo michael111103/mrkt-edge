@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://mrktedge.ai/cover.png",
+        url: "https://mrktedge.ai/cover2.png",
         width: 1200,
         height: 630,
         alt: "MRKT - Trade with AI-Market Insights & Data",
@@ -29,6 +29,6 @@ export const metadata: Metadata = {
     title,
     description,
     creator: "@mrkt_ai",
-    images: ["https://mrktedge.ai/cover.png"],
+    images: ["https://mrktedge.ai/cover2.png"],
   },
 };

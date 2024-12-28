@@ -212,22 +212,13 @@ export default function PricingSection() {
                 </CardHeader>
                 <CardContent className="flex-grow">
                   <div className="text-3xl font-bold text-white/90 transition-colors duration-300 group-hover:text-white">
-                    {isYearly && !option.name.props.children[1]
-                      ? option.yearlyPrice.replace(" USD", "")
-                      : option.price.replace(" USD", "")}
+                    {isYearly ? option.yearlyPrice : option.price}
                     <span className="text-sm font-medium text-zinc-500 ml-1">
                       USD
                     </span>
                     <span className="text-sm font-medium text-zinc-500">
-                      {isYearly && !option.name.props.children[1]
-                        ? "/year"
-                        : "/month"}
+                      {isYearly ? "/year" : "/month"}
                     </span>
-                    {isYearly && option.name.props.children[1] && (
-                      <div className="text-sm font-medium text-violet-400 mt-1">
-                        Monthly billing only
-                      </div>
-                    )}
                   </div>
                   <ul className="mt-4 space-y-2">
                     {option.features.map((feature, featureIndex) => (
@@ -249,11 +240,7 @@ export default function PricingSection() {
                       const route = isCapitalHungry
                         ? "/capital-hungry"
                         : "/dashboard";
-                      const planType = isCapitalHungry
-                        ? "monthly"
-                        : isYearly
-                        ? "annual"
-                        : "monthly";
+                      const planType = isYearly ? "annual" : "monthly";
                       window.location.href = `https://app.mrktedge.ai/${route}?plan=${planType}`;
                     }}
                   >
