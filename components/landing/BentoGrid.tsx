@@ -12,6 +12,7 @@ import EconomicSummaryMock from "../mocks/EconomicSummaryMock";
 import Marquee from "../magicui/marquee";
 import EventAnalysisMock from "../mocks/EventAnalysisMock";
 import DataPredictionMock from "../mocks/DataPredictionMock";
+import MarketImpactMock from "../mocks/MarketImpactMock";
 
 const FeatureTitle = ({
   children,
@@ -193,11 +194,11 @@ const BentoGrid = () => {
               className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[400px]"
             >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.2)_20%,rgba(17,17,17,0.6))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
-              <FeatureTitle description="Stay ahead of market moves with AI that predicts volatility spikes with 91% accuracy.">
-                Forecasted Expected Volatility
+              <FeatureTitle description="Get instant market impact analysis when key events happen.">
+                Market Impact
               </FeatureTitle>
               <div className="mt-32">
-                <SessionVolumeMock />
+                <MarketImpactMock />
               </div>
             </motion.div>
           </div>
