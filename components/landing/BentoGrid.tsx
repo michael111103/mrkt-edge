@@ -105,35 +105,18 @@ const BentoGrid = () => {
           </div>
 
           {/* Second Row */}
+
           <div className="lg:col-span-2">
-            {/* Speech & Data Report Section */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px]"
+              className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px]"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
-              <FeatureTitle description="AI summaries of key speeches and reports with market impact.">
-                Instant Summaries of Events
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.2)_20%,rgba(17,17,17,0.6))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              <FeatureTitle description="Get instant market impact analysis when key events happen.">
+                Market Impact
               </FeatureTitle>
-              <div className="mt-32 relative flex gap-4 justify-center [perspective:300px]">
-                <Marquee
-                  vertical
-                  pauseOnHover
-                  className="mt-8 justify-center overflow-hidden [--duration:30s] [--gap:1.5rem]"
-                >
-                  <div className="flex flex-col gap-6">
-                    <img
-                      src="/marquee_powell_speech.png"
-                      alt="Powell Speech Analysis"
-                      className="w-[280px] rounded-xl border border-neutral-800 hover:border-neutral-700 transition-colors"
-                    />
-                    <img
-                      src="/marquee_cpi_report.png"
-                      alt="CPI Report Analysis"
-                      className="w-[280px] rounded-xl border border-neutral-800 hover:border-neutral-700 transition-colors"
-                    />
-                  </div>
-                </Marquee>
+              <div className="mt-32">
+                <MarketImpactMock />
               </div>
             </motion.div>
           </div>
@@ -166,13 +149,12 @@ const BentoGrid = () => {
 
           {/* Bottom Row */}
           <div className="lg:col-span-4">
-            {/* Historical Data Trends - Takes up 2/3 of the row */}
             <motion.div
               variants={itemVariants}
               className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[400px]"
             >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.2)_20%,rgba(17,17,17,0.6))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
-              <FeatureTitle description="Providing analysis ahead of every economic event, so you can position yourself ahead of the curve.">
+              <FeatureTitle description="AI analysis ahead of every economic event, so you can position yourself ahead of the curve.">
                 AI Analysis & Breakdowns
               </FeatureTitle>
               <div className="mt-32">
@@ -205,19 +187,35 @@ const BentoGrid = () => {
               </div>
             </motion.div>
           </div>
-
           <div className="lg:col-span-2">
-            {/* Forecasted Volatility - Takes up 1/3 of the row */}
+            {/* Speech & Data Report Section */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[400px]"
+              className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[400px]"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.2)_20%,rgba(17,17,17,0.6))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
-              <FeatureTitle description="Get instant market impact analysis when key events happen.">
-                Market Impact
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              <FeatureTitle description="AI summaries of key speeches and reports with market impact.">
+                Instant Summaries of Events
               </FeatureTitle>
-              <div className="mt-32">
-                <MarketImpactMock />
+              <div className="mt-32 relative flex gap-4 justify-center [perspective:300px]">
+                <Marquee
+                  vertical
+                  pauseOnHover
+                  className="mt-8 justify-center overflow-hidden [--duration:30s] [--gap:1.5rem]"
+                >
+                  <div className="flex flex-col gap-6">
+                    <img
+                      src="/marquee_powell_speech.png"
+                      alt="Powell Speech Analysis"
+                      className="w-[280px] rounded-xl border border-neutral-800 hover:border-neutral-700 transition-colors"
+                    />
+                    <img
+                      src="/marquee_cpi_report.png"
+                      alt="CPI Report Analysis"
+                      className="w-[280px] rounded-xl border border-neutral-800 hover:border-neutral-700 transition-colors"
+                    />
+                  </div>
+                </Marquee>
               </div>
             </motion.div>
           </div>
