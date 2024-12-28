@@ -21,14 +21,14 @@ const predictions: PredictionData[] = [
     date: "Mar 12",
     color: "#FF3D71",
   },
-  {
-    title: "US NFP Prediction",
-    currentValue: "216K",
-    predictedRange: "180K - 230K",
-    probability: "78%",
-    date: "Mar 8",
-    color: "#00C9A7",
-  },
+  //   {
+  //     title: "US NFP Prediction",
+  //     currentValue: "216K",
+  //     predictedRange: "180K - 230K",
+  //     probability: "78%",
+  //     date: "Mar 8",
+  //     color: "#00C9A7",
+  //   },
   //   {
   //     title: "JP GDP Prediction",
   //     currentValue: "1.4%",
@@ -49,39 +49,40 @@ const DataPredictionCard = ({
 }: PredictionData) => {
   return (
     <div className="flex items-center justify-center p-2 w-full">
-      <div className="bg-gradient-to-br from-purple-500/60 via-indigo-500/60 to-blue-500/60 rounded-lg border-2 border-[#111] p-3 sm:p-4 shadow-xl w-[95%] sm:w-[85%]">
-        <div className="flex items-center justify-between mb-2 sm:mb-2">
-          <div className="flex items-center gap-1.5">
-            <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6 text-yellow-500" />
-            <h3 className="text-lg font-semibold text-white">{title}</h3>
+      <div
+        className="bg-gradient-to-br from-purple-500/20 via-indigo-500/20 to-blue-500/20 rounded-lg 
+                      border border-purple-500/30 p-4 w-[95%] sm:w-[85%]
+                      shadow-[0_0_15px_rgba(168,85,247,0.15)]"
+      >
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <Sparkles className="w-5 h-5 text-purple-400" />
+            <h3 className="text-md font-semibold text-white">{title}</h3>
           </div>
         </div>
 
-        <div className="flex text-left justify-between bg-black/60 p-2 rounded-lg border border-purple-400/30">
+        <div
+          className="flex items-center justify-between bg-black/40 p-4 rounded-lg
+                        border border-purple-500/20"
+        >
           <div>
-            <p className="text-xs sm:text-sm font-medium text-gray-100 antialiased">
-              AI Estimate
-            </p>
-            <p className="text-sm sm:text-md font-semibold text-violet-300 mt-0.5 sm:mt-1 antialiased">
+            <span className="text-sm text-gray-300">AI Estimate</span>
+            <div className="text-2xl font-medium text-purple-300 mt-1">
               {currentValue}
-            </p>
+            </div>
           </div>
-          <div className="flex gap-2 sm:gap-3 md:gap-4">
+          <div className="flex gap-4">
             <div>
-              <p className="text-xs sm:text-xs font-medium text-gray-100 antialiased">
-                Min
-              </p>
-              <p className="text-xs sm:text-xs font-semibold text-gray-100 mt-0.5 sm:mt-1 antialiased">
+              <span className="text-sm text-gray-300">Min</span>
+              <div className="text-md font-medium text-gray-200 mt-1">
                 {predictedRange.split(" - ")[0]}
-              </p>
+              </div>
             </div>
             <div>
-              <p className="text-xs sm:text-xs font-medium text-gray-100 antialiased">
-                Max
-              </p>
-              <p className="text-xs sm:text-xs font-semibold text-gray-100 mt-0.5 sm:mt-1 antialiased">
+              <span className="text-sm text-gray-300">Max</span>
+              <div className="text-md font-medium text-gray-200 mt-1">
                 {predictedRange.split(" - ")[1]}
-              </p>
+              </div>
             </div>
           </div>
         </div>

@@ -97,7 +97,7 @@ const BentoGrid = () => {
               <FeatureTitle description="AI predictions with precise min/max expectations.">
                 Predictions With Min/Max Expectations
               </FeatureTitle>
-              <div className="flex-1 flex items-center mt-12 justify-center w-full px-2 sm:px-4 overflow-hidden">
+              <div className="flex-1 flex items-center mt-64 justify-center w-full px-2 sm:px-4 overflow-hidden">
                 <DataPredictionList />
               </div>
             </motion.div>
