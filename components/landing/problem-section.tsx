@@ -28,7 +28,7 @@ export default function ProblemSection() {
   return (
     <Section
       title="Problem"
-      subtitle="Understanding macro data should not be this complicated."
+      subtitle="Understanding market data should not be this complicated."
     >
       <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
         {problems.map((problem, index) => (
