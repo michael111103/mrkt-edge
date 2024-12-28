@@ -30,8 +30,8 @@ export function SiteHeader({
 }) {
   return (
     <>
-      <AnnouncementBanner />
-      <header className="fixed top-[48px] z-50 w-full border-b backdrop-blur-2xl [--animation-delay:600ms] bg-black">
+      {/* <AnnouncementBanner /> */}
+      <header className="fixed z-50 w-full border-b backdrop-blur-2xl [--animation-delay:600ms] bg-black">
         <div className="max-w-[1400px] mx-auto px-6 flex items-center justify-between h-16">
           <Link
             className="text-2xl bg-clip-text flex items-center bg-gradient-to-br from-white from-30% to-white/40"

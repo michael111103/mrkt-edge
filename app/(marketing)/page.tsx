@@ -44,7 +44,7 @@ export default function Page() {
           <BentoGrid />
         </div>
         <Testimonials />
-        <PartnersSection />
+        {/* <PartnersSection /> */}
         <div className="mt-32">
           <PricingSection />
         </div>
