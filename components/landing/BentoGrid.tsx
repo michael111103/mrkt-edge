@@ -112,7 +112,7 @@ const BentoGrid = () => {
             >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
               <FeatureTitle description="AI summaries of key speeches and reports with market impact.">
-                Instant Summaries of Key Speeches and Reports
+                Instant Summaries of Speeches and Data
               </FeatureTitle>
               <div className="mt-32 relative flex gap-4 justify-center [perspective:300px]">
                 <Marquee
@@ -148,17 +148,22 @@ const BentoGrid = () => {
                 AI-Powered Economic Calendar
               </FeatureTitle>
               <div className="mt-32 relative">
-                {/* CPI Chart positioned absolutely behind */}
-                <div className="absolute top-[20px] left-6 w-[280px] border border-[#333] rounded-xl bg-black/80 backdrop-blur-sm p-4 -rotate-12 shadow-lg">
+                {/* <div className="absolute top-[20px] left-6 w-[280px] border border-[#333] rounded-xl bg-black/80 backdrop-blur-sm p-4 -rotate-12 shadow-lg">
                   <EventAnalysisMock />
                 </div>
-                {/* Data Prediction positioned absolutely */}
                 <div className="absolute top-[-50px] right-6 w-[350px] rotate-15 shadow-lg">
                   <DataPredictionMock />
-                </div>
+                </div> */}
                 {/* Calendar in normal flow */}
-                <div className="relative z-10">
-                  <CalendarMock />
+                <div className="relative z-10 mt-[280px] xs:mt-36 sm:mt-36 px-6">
+                  <img
+                    src="/ai_calendar.png"
+                    alt="AI Calendar"
+                    className="w-full h-auto rounded-xl border border-[#333] shadow-lg
+                             transition-all duration-300 ease-out
+                             hover:scale-[1.02] hover:border-violet-500/50 
+                             hover:shadow-[0_0_30px_rgba(139,92,246,0.25)]"
+                  />
                 </div>
               </div>
             </motion.div>

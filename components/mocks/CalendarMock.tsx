@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import Flag from "react-flagkit";
 import { Fragment } from "react";
 import { ExternalLink, Sparkles } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export const CalendarMock = () => {
   const mockEvents = [
@@ -14,9 +15,10 @@ export const CalendarMock = () => {
           currency: "USD",
           impact: "High",
           event: "Unemployment Rate",
-          actual: "-",
-          forecast: "-",
-          previous: "4%",
+          actual: "4.2%",
+          forecast: "4.2%",
+          previous: "4.1%",
+          ratioDeviation: 0.0,
         },
         {
           time: "08:30 AM",
@@ -24,16 +26,28 @@ export const CalendarMock = () => {
           currency: "USD",
           impact: "High",
           event: "Nonfarm Payrolls",
+          actual: "227K",
+          forecast: "200K",
+          previous: "36K",
+          ratioDeviation: 0.37,
+        },
+        {
+          time: "10:30 AM",
+          country: "US",
+          currency: "USD",
+          impact: "High",
+          event: "Fed's Powell Speech",
           actual: "-",
           forecast: "-",
-          previous: "12K",
+          previous: "-",
+          ratioDeviation: null,
         },
       ],
     },
   ];
 
   return (
-    <div className="absolute top-24 translate-x-1/3 p-4 h-auto mt-2 border border-[#333] rounded-3xl bg-black">
+    <div className="p-4 h-full mt-2 border border-[#333] rounded-3xl bg-black">
       <div className="flex gap-2 mb-4">
         <div className="bg-[#222] text-white px-3 py-1.5 text-sm rounded-md border border-[#333] flex items-center gap-2">
           Countries (1)
@@ -63,6 +77,7 @@ export const CalendarMock = () => {
               <th className="px-2 py-2">ACTUAL</th>
               <th className="px-2 py-2">FORECAST</th>
               <th className="px-2 py-2">PREVIOUS</th>
+              <th className="px-2 py-2">DEVIATION</th>
             </tr>
           </thead>
           <tbody>
@@ -116,6 +131,21 @@ export const CalendarMock = () => {
                     </td>
                     <td className="px-3 py-2 text-gray-400">
                       {event.previous}
+                    </td>
+                    <td className="px-3 py-2 text-gray-400">
+                      <span
+                        className={cn(
+                          "px-2 py-1 rounded-md font-medium",
+                          event.ratioDeviation === null ||
+                            event.ratioDeviation === 0
+                            ? "text-gray-400 bg-gray-500/10"
+                            : event.ratioDeviation > 0
+                            ? "bg-green-500/10 text-green-400"
+                            : "bg-red-500/10 text-red-400"
+                        )}
+                      >
+                        {event.ratioDeviation ?? "-"}
+                      </span>
                     </td>
                   </motion.tr>
                 ))}
