@@ -113,7 +113,7 @@ const BentoGrid = () => {
             >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
               <FeatureTitle description="AI summaries of key speeches and reports with market impact.">
-                Instant Summaries of Speeches and Data
+                Instant Summaries of Events
               </FeatureTitle>
               <div className="mt-32 relative flex gap-4 justify-center [perspective:300px]">
                 <Marquee
@@ -149,12 +149,6 @@ const BentoGrid = () => {
                 AI-Powered Economic Calendar
               </FeatureTitle>
               <div className="mt-32 relative">
-                {/* <div className="absolute top-[20px] left-6 w-[280px] border border-[#333] rounded-xl bg-black/80 backdrop-blur-sm p-4 -rotate-12 shadow-lg">
-                  <EventAnalysisMock />
-                </div>
-                <div className="absolute top-[-50px] right-6 w-[350px] rotate-15 shadow-lg">
-                  <DataPredictionMock />
-                </div> */}
                 {/* Calendar in normal flow */}
                 <div className="relative z-10 mt-[280px] xs:mt-36 sm:mt-36 px-6">
                   <img
@@ -178,11 +172,36 @@ const BentoGrid = () => {
               className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[400px]"
             >
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.2)_20%,rgba(17,17,17,0.6))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
-              <FeatureTitle description="AI-driven pattern recognition across global markets, identifying opportunities others can't see.">
-                Historical Data Trends
+              <FeatureTitle description="Providing analysis ahead of every economic event, so you can position yourself ahead of the curve.">
+                AI Analysis & Breakdowns
               </FeatureTitle>
-              <div className="mt-24">
-                <GlobalRatesMock />
+              <div className="mt-32">
+                <div className="flex justify-center items-center px-6 relative h-[300px]">
+                  <img
+                    src="/eu_info.png"
+                    alt="EU Information Analysis"
+                    className="absolute w-[300px] rounded-xl border border-neutral-800 
+                    hover:border-violet-500/50 hover:shadow-[0_0_30px_rgba(139,92,246,0.25)]
+                    transition-all duration-300 hover:scale-[1.02] hover:z-10
+                    transform -rotate-6 translate-x-[-160px]"
+                  />
+                  <img
+                    src="/eu_analysis.png"
+                    alt="EU Data Analysis"
+                    className="absolute w-[300px] rounded-xl border border-neutral-800 
+                    hover:border-violet-500/50 hover:shadow-[0_0_30px_rgba(139,92,246,0.25)]
+                    transition-all duration-300 hover:scale-[1.02] hover:z-10
+                    z-[1]"
+                  />
+                  <img
+                    src="/eu_data.png"
+                    alt="EU Market Impact"
+                    className="absolute w-[300px] rounded-xl border border-neutral-800 
+                    hover:border-violet-500/50 hover:shadow-[0_0_30px_rgba(139,92,246,0.25)]
+                    transition-all duration-300 hover:scale-[1.02] hover:z-10
+                    transform rotate-12 translate-x-[180px] translate-y-[-20px]"
+                  />
+                </div>
               </div>
             </motion.div>
           </div>
