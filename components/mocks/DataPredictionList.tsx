@@ -29,14 +29,14 @@ const predictions: PredictionData[] = [
     date: "Mar 8",
     color: "#00C9A7",
   },
-  {
-    title: "JP GDP Prediction",
-    currentValue: "1.4%",
-    predictedRange: "1.2% - 1.6%",
-    probability: "82%",
-    date: "Mar 11",
-    color: "#1E86FF",
-  },
+  //   {
+  //     title: "JP GDP Prediction",
+  //     currentValue: "1.4%",
+  //     predictedRange: "1.2% - 1.6%",
+  //     probability: "82%",
+  //     date: "Mar 11",
+  //     color: "#1E86FF",
+  //   },
 ];
 
 const DataPredictionCard = ({

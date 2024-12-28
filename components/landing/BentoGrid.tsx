@@ -2,7 +2,6 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { CalendarMock } from "../mocks/CalendarMock";
-import { EventAnalysisMock } from "../mocks/EventAnalysisMock";
 import { GlobalRatesMock } from "../mocks/GlobalRatesMock";
 import { HeadlinesMock } from "../mocks/HeadlinesMock";
 import { SessionVolumeMock } from "../mocks/SessionVolumeMock";
@@ -11,6 +10,8 @@ import Section from "./section";
 import { DataPredictionList } from "../mocks/DataPredictionList";
 import EconomicSummaryMock from "../mocks/EconomicSummaryMock";
 import Marquee from "../magicui/marquee";
+import EventAnalysisMock from "../mocks/EventAnalysisMock";
+import DataPredictionMock from "../mocks/DataPredictionMock";
 
 const FeatureTitle = ({
   children,
@@ -19,11 +20,11 @@ const FeatureTitle = ({
   children: React.ReactNode;
   description: string;
 }) => (
-  <div className="absolute top-0 left-0 right-0 p-6 bg-gradient-to-b from-[#111] from-60% via-[#111]/70 to-[#111]/20 z-10 transition-all duration-300">
-    <h3 className="text-2xl font-medium text-white mb-1 tracking-tight group-hover:text-white/90">
+  <div className="absolute top-0 left-0 right-0 p-8 bg-gradient-to-b from-[#000000] from-0% via-[#000000]/80 to-transparent z-10 transition-all duration-300">
+    <h3 className="text-2xl font-medium text-white tracking-tight group-hover:text-white/90">
       {children}
     </h3>
-    <p className="text-sm text-gray-300 font-light leading-relaxed max-w-[90%] group-hover:text-white/75">
+    <p className="text-md text-gray-300 font-light leading-relaxed max-w-[90%] group-hover:text-white/75">
       {description}
     </p>
   </div>
@@ -74,9 +75,9 @@ const BentoGrid = () => {
             {/* Headlines Section - Takes up 2/3 of the row */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-black hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px]"
+              className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px]"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.1)_20%,rgba(17,17,17,0.7))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
               <FeatureTitle description="Real-time market headlines with AI-driven asset impact analysis.">
                 Market Headlines
               </FeatureTitle>
@@ -90,9 +91,9 @@ const BentoGrid = () => {
             {/* Data Predictions Section */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-black hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px]"
+              className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px]"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.2)_20%,rgba(17,17,17,0.7))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
               <FeatureTitle description="AI predictions with precise min/max expectations.">
                 Predictions With Min/Max Expectations
               </FeatureTitle>
@@ -107,56 +108,28 @@ const BentoGrid = () => {
             {/* Speech & Data Report Section */}
             <motion.div
               variants={itemVariants}
-              className="group relative overflow-hidden rounded-3xl border-2 border-[#333] bg-black hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px]"
+              className="group relative overflow-hidden rounded-3xl border border-[#333] bg-[#111] hover:border-[#666] transition-all duration-300 hover:shadow-[0_0_15px_rgba(255,255,255,0.15)] h-[435px]"
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(17,17,17,0.2)_20%,rgba(17,17,17,0.7))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
-              <FeatureTitle description="AI-generated summaries of key speeches and economic reports with market impact analysis.">
-                Speech & Data Report Summaries
+              <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,rgba(0,0,0,0.8))] pointer-events-none transition-opacity duration-500 group-hover:opacity-0" />
+              <FeatureTitle description="AI summaries of key speeches and reports with market impact.">
+                Instant Summaries of Key Speeches and Reports
               </FeatureTitle>
-              <div className="mt-32 relative flex gap-4 justify-center">
+              <div className="mt-32 relative flex gap-4 justify-center [perspective:300px]">
                 <Marquee
                   vertical
                   pauseOnHover
-                  className="[--duration:20s] [mask-image:linear-gradient(to_bottom,transparent_0%,#000_10%,#000_90%,transparent_100%)]"
+                  className="mt-8 justify-center overflow-hidden [--duration:30s] [--gap:1.5rem]"
                 >
-                  <div className="flex flex-col gap-6 py-4">
-                    <EconomicSummaryMock
-                      title="FOMC Key Points"
-                      content={
-                        <>
-                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
-                            Mixed confidence & caution
-                          </span>{" "}
-                          in Fed's approach.{" "}
-                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
-                            Firm 2% target commitment
-                          </span>
-                          .{" "}
-                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
-                            Economic uncertainty persists
-                          </span>{" "}
-                          with more planned pauses in 2025.
-                        </>
-                      }
+                  <div className="flex flex-col gap-6">
+                    <img
+                      src="/marquee_powell_speech.png"
+                      alt="Powell Speech Analysis"
+                      className="w-[280px] rounded-xl border border-neutral-800 hover:border-neutral-700 transition-colors"
                     />
-                    <EconomicSummaryMock
-                      title="US CPI (Nov) Summary"
-                      content={
-                        <>
-                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
-                            0.3% monthly
-                          </span>{" "}
-                          and{" "}
-                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
-                            2.7% annual
-                          </span>{" "}
-                          inflation increase. Key changes in{" "}
-                          <span className="bg-yellow-500/40 px-1.5 py-0.5 rounded">
-                            food, energy, shelter
-                          </span>{" "}
-                          sectors impact policy outlook.
-                        </>
-                      }
+                    <img
+                      src="/marquee_cpi_report.png"
+                      alt="CPI Report Analysis"
+                      className="w-[280px] rounded-xl border border-neutral-800 hover:border-neutral-700 transition-colors"
                     />
                   </div>
                 </Marquee>
@@ -174,8 +147,19 @@ const BentoGrid = () => {
               <FeatureTitle description="Every economic event analyzed by AI in real-time. Get instant insights on market impact and trading opportunities.">
                 AI-Powered Economic Calendar
               </FeatureTitle>
-              <div className="mt-32">
-                <CalendarMock />
+              <div className="mt-32 relative">
+                {/* CPI Chart positioned absolutely behind */}
+                <div className="absolute top-[20px] left-6 w-[280px] border border-[#333] rounded-xl bg-black/80 backdrop-blur-sm p-4 -rotate-12 shadow-lg">
+                  <EventAnalysisMock />
+                </div>
+                {/* Data Prediction positioned absolutely */}
+                <div className="absolute top-[-50px] right-6 w-[350px] rotate-15 shadow-lg">
+                  <DataPredictionMock />
+                </div>
+                {/* Calendar in normal flow */}
+                <div className="relative z-10">
+                  <CalendarMock />
+                </div>
               </div>
             </motion.div>
           </div>

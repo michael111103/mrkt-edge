@@ -8,24 +8,24 @@ export const HeadlinesMock = () => {
   const [expandedHeadline, setExpandedHeadline] = useState<string>("2");
 
   const mockHeadlines = [
+    // {
+    //   id: "1",
+    //   time: "Just now",
+    //   text: "POWELL: WE ARE AIMING FOR 2% INFLATION, NOT APPROPRIATE TO UNDERSHOOT ON THAT",
+    // },
     {
       id: "1",
       time: "Just now",
-      text: "POWELL: WE ARE AIMING FOR 2% INFLATION, NOT APPROPRIATE TO UNDERSHOOT ON THAT",
+      text: "POWELL: CAN BE CAREFUL ABOUT CUTTING RATES",
     },
     {
       id: "2",
-      time: "1 minute ago",
-      text: "POWELL: CAN BE CAREFUL ABOUT CUTTING RATES",
+      time: "Just now",
+      text: "POWELL: MINDFUL OF RISKS WE GO TOO FAR, TOO FAST",
     },
     {
       id: "3",
       time: "1 minute ago",
-      text: "POWELL: MINDFUL OF RISKS WE GO TOO FAR, TOO FAST",
-    },
-    {
-      id: "4",
-      time: "Just now",
       text: "POWELL: WE ARE AIMING FOR 2% INFLATION, NOT APPROPRIATE TO UNDERSHOOT ON THAT",
     },
   ].reverse();

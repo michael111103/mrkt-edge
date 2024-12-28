@@ -43,9 +43,6 @@ export default function Page() {
         <div className="mt-28">
           <BentoGrid />
         </div>
-        <div className="mt-28">
-          <MagicBentoGrid />
-        </div>
         <Testimonials />
         <PartnersSection />
         <div className="mt-32">
