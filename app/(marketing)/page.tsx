@@ -13,6 +13,7 @@ import SupportSection from "@/components/landing/support-section";
 import { SiteHeader } from "@/components/site-header";
 import Testimonials from "@/components/testimonials/testimonials";
 import MagicBentoGrid from "@/components/landing/MagicBentoGrid";
+import { EmailPopup } from "@/components/EmailPopup";
 
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
@@ -32,6 +33,7 @@ if (typeof window !== "undefined") {
 export default function Page() {
   return (
     <PostHogProvider client={posthog}>
+      <EmailPopup />
       <SiteHeader />
       <div className="h-screen overflow-y-auto overflow-x-hidden">
         <div className="pt-[64px]">
