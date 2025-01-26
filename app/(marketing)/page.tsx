@@ -14,6 +14,7 @@ import { SiteHeader } from "@/components/site-header";
 import Testimonials from "@/components/testimonials/testimonials";
 import MagicBentoGrid from "@/components/landing/MagicBentoGrid";
 import { EmailPopup } from "@/components/EmailPopup";
+import FeatureShowcase from "@/components/landing/feature-showcase/FeatureShowcase";
 
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
@@ -42,6 +43,9 @@ export default function Page() {
         <div className="mt-24">
           <ProblemSection />
         </div>
+
+        <FeatureShowcase />
+
         <div className="mt-28">
           <BentoGrid />
         </div>
