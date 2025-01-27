@@ -28,7 +28,7 @@ const IntroSection = () => {
   const [isHovering, setIsHovering] = useState(false);
 
   const handleScrollToPricing = () => {
-    const pricingSection = document.getElementById("pricing");
+    const pricingSection = document.getElementById("features");
     if (pricingSection) {
       pricingSection.scrollIntoView({ behavior: "smooth" });
     }
@@ -45,7 +45,7 @@ const IntroSection = () => {
         />
         <section
           id="hero"
-          className="relative mx-auto mt-32 sm:mt-32 max-w-[85rem] px-4 sm:px-6 text-center md:px-8"
+          className="relative mx-auto mt-24 sm:mt-24 max-w-[85rem] px-4 sm:px-6 text-center md:px-8"
         >
           {/* Brain icon container with decorative elements */}
           <motion.div
@@ -114,9 +114,45 @@ const IntroSection = () => {
             today.
           </h3>
 
-          {/* Tabs navigation - updated positioning */}
+          {/* Call to action button */}
           <div className="mb-8">
-            <div className="inline-flex bg-background/80 backdrop-blur-sm rounded-2xl px-6 py-3 gap-6 border border-border/50 shadow-lg">
+            <motion.button
+              className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-colors rounded-full
+                bg-gradient-to-r from-violet-600 to-blue-600 dark:from-violet-500 dark:to-blue-500
+                text-white hover:opacity-90
+                shadow-lg shadow-violet-500/25"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={handleScrollToPricing}
+            >
+              Power up your trading with AI
+              <motion.svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-4 h-4 ml-2"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                initial={{ x: 0 }}
+                animate={{ x: [0, 4, 0] }}
+                transition={{
+                  repeat: Infinity,
+                  duration: 1.5,
+                  ease: "easeInOut",
+                }}
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M13 7l5 5m0 0l-5 5m5-5H6"
+                />
+              </motion.svg>
+            </motion.button>
+          </div>
+
+          {/* Tabs navigation - updated positioning */}
+          <div className="mb-4">
+            <div className="inline-flex bg-background/80 backdrop-blur-sm rounded-2xl px-4 py-2 gap-4 border border-border/50 shadow-lg">
               {tabs.map((tab, index) => (
                 <motion.button
                   key={tab.id}

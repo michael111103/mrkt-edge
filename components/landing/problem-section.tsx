@@ -35,7 +35,10 @@ const problems = [
 
 export default function ProblemSection() {
   return (
-    <Section title="Why MRKT?" subtitle="Simplifying the markets for everyone.">
+    <Section
+      title="Why MRKT?"
+      subtitle="Financial Markets is learning a new language, MRKT AI is the translator."
+    >
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mt-8 sm:mt-12">
         {problems.map((problem, index) => (
           <BlurFade key={index} delay={0.2 + index * 0.2} inView>
