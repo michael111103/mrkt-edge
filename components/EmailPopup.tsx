@@ -8,44 +8,32 @@ export function EmailPopup() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const searchParams = useSearchParams();
+  const [hasOpenedThisSession, setHasOpenedThisSession] = useState(false);
 
   useEffect(() => {
-    // Add console logs to debug the conditions
     const fromEmail = searchParams.get("email") === "true";
-    const hasSeenPopup = localStorage.getItem("hasSeenPopup");
 
-    console.log("Popup conditions:", {
-      fromEmail,
-      hasSeenPopup,
-    });
-
-    if (fromEmail) {
+    if (fromEmail || hasOpenedThisSession || isOpen) {
       return;
     }
 
-    if (hasSeenPopup) {
-      return;
-    }
-
-    // Reduce timeout to 1 second for testing
     const timer = setTimeout(() => {
-      console.log("Setting popup to open");
       setIsOpen(true);
+      setHasOpenedThisSession(true);
     }, 1500);
 
-    const handleMouseLeave = (e: MouseEvent) => {
-      if (e.clientY <= 0 && !fromEmail && !hasSeenPopup) {
-        setIsOpen(true);
-      }
+    // Add event listener to handle beforeunload instead of mouseleave
+    const handleBeforeUnload = () => {
+      clearTimeout(timer);
     };
 
-    document.addEventListener("mouseleave", handleMouseLeave);
+    window.addEventListener("beforeunload", handleBeforeUnload);
 
     return () => {
       clearTimeout(timer);
-      document.removeEventListener("mouseleave", handleMouseLeave);
+      window.removeEventListener("beforeunload", handleBeforeUnload);
     };
-  }, [searchParams]);
+  }, [searchParams, hasOpenedThisSession, isOpen]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
