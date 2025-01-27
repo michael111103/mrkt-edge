@@ -187,12 +187,17 @@ export default function FeatureShowcase() {
               initial={{ opacity: 0 }}
               animate={{
                 opacity: activeFeature === index ? 1 : 0,
-                scale: activeFeature === index ? 1 : 0.8,
-                y: `${(index - activeFeature) * 100}%`,
+                y: `${(index - activeFeature) * 50}%`,
               }}
               transition={{
-                duration: 0.5,
-                ease: [0.32, 0.72, 0, 1], // Custom easing for smoother animation
+                opacity: {
+                  duration: 0.3,
+                  ease: "easeInOut",
+                },
+                y: {
+                  duration: 0.3,
+                  ease: "easeInOut",
+                },
               }}
             >
               <div className="container max-w-[1600px] mx-auto px-4">
