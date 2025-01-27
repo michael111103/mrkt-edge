@@ -90,7 +90,7 @@ const IntroSection = () => {
               {/* Subtle middle glow */}
               <div className="absolute -inset-8 rounded-full bg-indigo-400/5 blur-2xl" />
               {/* Container */}
-              <div className="relative rounded-full bg-gradient-to-b from-violet-500/[0.03] to-transparent p-12 backdrop-blur-sm">
+              <div className="relative rounded-full bg-gradient-to-b from-violet-500/[0.03] to-transparent p-2 backdrop-blur-sm">
                 <MrktBrain
                   variant="icon"
                   className="!bg-transparent !border-0 [&>svg]:w-24 [&>svg]:h-24 [&>svg]:text-violet-400/90 transition-transform group-hover:[&>svg]:text-violet-300"
