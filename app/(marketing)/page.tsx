@@ -46,9 +46,9 @@ export default function Page() {
 
         <FeatureShowcase />
 
-        <div className="mt-28">
+        {/* <div className="mt-28">
           <BentoGrid />
-        </div>
+        </div> */}
         <Testimonials />
         {/* <PartnersSection /> */}
         <div className="mt-32">

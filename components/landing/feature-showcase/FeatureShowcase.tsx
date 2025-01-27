@@ -8,6 +8,7 @@ import Safari from "@/components/ui/safari";
 interface Feature {
   id: string;
   title: string;
+  tab: string;
   description: string;
   image: string;
   video?: string;
@@ -16,7 +17,8 @@ interface Feature {
 const features: Feature[] = [
   {
     id: "market-recaps",
-    title: "Daily Market Recaps",
+    title: "Daily Market Recap",
+    tab: "Daily Market Recap",
     description:
       "Stay informed with comprehensive daily market summaries and key insights",
     image: "/features/market_recaps.png",
@@ -24,39 +26,46 @@ const features: Feature[] = [
   },
   {
     id: "economic-calendar",
-    title: "Economic Calendar",
+    title: "AI-Powered Economic Calendar",
+    tab: "Economic Calendar",
     description:
-      "Track important economic events and their potential market impact",
+      "Every economic event analyzed by AI in real-time. Get instant insights on market impact and trading opportunities.",
     image: "/features/economic_calendar.png",
     video: "/features/economic_calendar.mp4",
   },
   {
     id: "headlines",
-    title: "Live Market Headlines",
+    title: "Market News",
+    tab: "Market News",
     description:
-      "Real-time market news and instant analysis of breaking events",
+      "Real-time market headlines with AI-driven asset impact analysis.",
     image: "/features/headlines.png",
     video: "/features/market_headlines.mp4",
   },
   {
-    id: "event-analysis",
+    id: "equities-analysis",
     title: "Equities Analysis",
+    tab: "Equities",
     description:
       "Deep dive analysis of economic events and their market implications",
     image: "/features/stock_analysis.png",
     video: "/features/stock_analysis.mp4",
   },
   {
-    id: "fundamental-analysis",
-    title: "Equities Fundamental Analysis",
-    description: "Detailed fundamental analysis of stocks and market sectors",
-    image: "/features/fundamental-analysis.png",
-  },
-  {
     id: "earnings",
     title: "Earnings",
+    tab: "Earnings",
     description: "Comprehensive earnings reports and analysis",
     image: "/features/earnings.png",
+    video: "/features/earnings.mp4",
+  },
+  {
+    id: "central-bank-positioning",
+    title: "Central Banking Breakdowns",
+    tab: "Central Banking",
+    description: "Comprehensive earnings reports and analysis",
+    image: "/features/central_bank_positioning.png",
+    video: "/features/central_bank.mp4",
   },
 ];
 
@@ -126,21 +135,48 @@ export default function FeatureShowcase() {
         isInView && "snap-center"
       )}
     >
-      <div className="h-full">
-        {/* Optional scroll indicator */}
-        <motion.div
-          className="absolute top-4 left-1/2 -translate-x-1/2 z-10"
-          initial={{ opacity: 0 }}
-          animate={{
-            opacity: isInView ? 1 : 0,
-            y: isInView ? 0 : -20,
-          }}
-          transition={{ duration: 0.3 }}
-        >
-          <div className="bg-background/80 backdrop-blur-sm rounded-full px-4 py-2 text-sm text-muted-foreground">
-            Scroll to explore features
+      <div className="h-full pt-16">
+        {/* Top Navigation Dock */}
+        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-10">
+          <div className="bg-background/80 backdrop-blur-sm rounded-2xl px-6 py-3 flex gap-6 border border-border/50 shadow-lg">
+            {features.map((feature, index) => (
+              <motion.button
+                key={feature.id}
+                className="relative"
+                onClick={() => {
+                  if (isTransitioning) return;
+                  setIsTransitioning(true);
+                  setActiveFeature(index);
+                  setTimeout(() => {
+                    setIsTransitioning(false);
+                  }, 500);
+                }}
+              >
+                {activeFeature === index && (
+                  <motion.div
+                    className="absolute inset-0 -mx-2 bg-primary/10 rounded-lg"
+                    layoutId="activeFeature"
+                    transition={{
+                      type: "spring",
+                      stiffness: 300,
+                      damping: 30,
+                    }}
+                  />
+                )}
+                <span
+                  className={cn(
+                    "relative block text-sm font-medium whitespace-nowrap transition-colors px-2 py-1.5",
+                    activeFeature === index
+                      ? "text-primary"
+                      : "text-muted-foreground hover:text-primary/70"
+                  )}
+                >
+                  {feature.tab}
+                </span>
+              </motion.button>
+            ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Feature Content */}
         <div className="relative h-full">
@@ -159,20 +195,20 @@ export default function FeatureShowcase() {
                 ease: [0.32, 0.72, 0, 1], // Custom easing for smoother animation
               }}
             >
-              <div className="container max-w-[1400px] mx-auto px-4">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
-                  {/* Text content - stacks on mobile, takes 4 columns on desktop */}
-                  <div className="lg:col-span-4 space-y-6 text-center lg:text-left">
-                    <h2 className="text-4xl lg:text-5xl font-bold tracking-tight">
+              <div className="container max-w-[1600px] mx-auto px-4">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-24 items-center">
+                  {/* Text content - adjusted text sizes and spacing */}
+                  <div className="lg:col-span-4 space-y-8 text-center lg:text-left">
+                    <h2 className="text-3xl lg:text-5xl font-normal tracking-tight">
                       {feature.title}
                     </h2>
-                    <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed">
+                    <p className="text-xl lg:text-xl text-muted-foreground leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
 
-                  {/* Video/Image container with Safari frame */}
-                  <div className="lg:col-span-8">
+                  {/* Video/Image container with Safari frame - increased size */}
+                  <div className="lg:col-span-8 scale-110">
                     <Safari url="mrktedge.ai" className="w-full">
                       <div className="w-full h-full">
                         {feature.video ? (
@@ -209,39 +245,6 @@ export default function FeatureShowcase() {
               </div>
             </motion.div>
           ))}
-        </div>
-
-        {/* Dock Navigation */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
-          <div className="bg-background/80 backdrop-blur-sm rounded-full p-3 flex gap-3 border border-border/50 shadow-lg">
-            {features.map((feature, index) => (
-              <motion.button
-                key={feature.id}
-                className={cn(
-                  "w-2.5 h-2.5 rounded-full transition-colors",
-                  activeFeature === index
-                    ? "bg-primary shadow-sm shadow-primary/50"
-                    : "bg-muted hover:bg-muted-foreground/50"
-                )}
-                animate={{
-                  scale: activeFeature === index ? 1.5 : 1,
-                }}
-                transition={{
-                  type: "spring",
-                  stiffness: 300,
-                  damping: 20,
-                }}
-                onClick={() => {
-                  if (isTransitioning) return;
-                  setIsTransitioning(true);
-                  setActiveFeature(index);
-                  setTimeout(() => {
-                    setIsTransitioning(false);
-                  }, 500);
-                }}
-              />
-            ))}
-          </div>
         </div>
       </div>
     </div>
