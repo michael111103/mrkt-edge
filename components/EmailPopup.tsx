@@ -10,24 +10,29 @@ export function EmailPopup() {
   const searchParams = useSearchParams();
 
   useEffect(() => {
-    // Don't show popup if user is coming from email list
+    // Add console logs to debug the conditions
     const fromEmail = searchParams.get("email") === "true";
+    const hasSeenPopup = localStorage.getItem("hasSeenPopup");
+
+    console.log("Popup conditions:", {
+      fromEmail,
+      hasSeenPopup,
+    });
+
     if (fromEmail) {
       return;
     }
 
-    // Don't show if we've shown the popup before
-    const hasSeenPopup = localStorage.getItem("hasSeenPopup");
     if (hasSeenPopup) {
       return;
     }
 
-    // Show popup after 3 seconds
+    // Reduce timeout to 1 second for testing
     const timer = setTimeout(() => {
+      console.log("Setting popup to open");
       setIsOpen(true);
-    }, 3000);
+    }, 1500);
 
-    // Also show on exit intent
     const handleMouseLeave = (e: MouseEvent) => {
       if (e.clientY <= 0 && !fromEmail && !hasSeenPopup) {
         setIsOpen(true);
@@ -36,7 +41,6 @@ export function EmailPopup() {
 
     document.addEventListener("mouseleave", handleMouseLeave);
 
-    // Cleanup
     return () => {
       clearTimeout(timer);
       document.removeEventListener("mouseleave", handleMouseLeave);
@@ -76,38 +80,39 @@ export function EmailPopup() {
     <Transition show={isOpen} as={Fragment}>
       <Dialog onClose={() => setIsOpen(false)} className="relative z-50">
         <div
-          className="fixed inset-0 bg-black/30 backdrop-blur-sm"
+          className="fixed inset-0 bg-black/40 backdrop-blur-[2px]"
           aria-hidden="true"
         />
 
         <div className="fixed inset-0 flex items-center justify-center p-4">
-          <Dialog.Panel className="mx-auto max-w-md rounded-3xl bg-black/80 p-10 border border-white/20 backdrop-blur-lg text-white relative">
+          <Dialog.Panel className="mx-auto max-w-md rounded-2xl bg-white/[0.02] p-8 border border-white/10 backdrop-blur-xl text-white relative">
             <button
               onClick={() => setIsOpen(false)}
-              className="absolute top-4 right-4 p-2 rounded-full hover:bg-white/10 transition-colors"
+              className="absolute top-4 right-4 p-1.5 rounded-lg hover:bg-white/5 transition-colors"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
+                width="20"
+                height="20"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="text-white/70 hover:text-white"
+                className="text-white/50 hover:text-white/80"
               >
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
               </svg>
             </button>
 
-            <Dialog.Title className="text-3xl font-bold">
-              Join Our Newsletter
+            <Dialog.Title className="text-2xl font-medium">
+              Stay up to date with MRKT
             </Dialog.Title>
-            <Dialog.Description className="mt-2 text-white/70">
-              Stay updated with market insights and trading strategies
+            <Dialog.Description className="mt-2 text-white/60 text-md">
+              Join our newsletter to receive trading insights, market analysis,
+              and early access to new features
             </Dialog.Description>
 
             <form onSubmit={handleSubmit} className="mt-6">
@@ -116,19 +121,21 @@ export function EmailPopup() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email"
-                className="w-full px-4 py-3 rounded-full bg-white/10 border border-white/20 text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/30"
+                className="w-full px-4 py-2.5 rounded-lg bg-white/[0.03] border border-white/10 
+                text-sm text-white placeholder:text-white/40 
+                focus:outline-none focus:border-white/20 focus:ring-1 focus:ring-white/20 
+                transition-colors"
                 required
               />
-              {error && <p className="mt-2 text-sm text-red-400">{error}</p>}
+              {error && <p className="mt-2 text-sm text-red-400/90">{error}</p>}
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full mt-4 py-3 px-6 rounded-full font-semibold transition-all 
-                  bg-gradient-to-r from-violet-600 to-indigo-600 
-                  hover:from-violet-500 hover:to-indigo-500 
-                  text-white disabled:opacity-50"
+                className="w-full mt-4 py-2.5 px-6 rounded-lg font-medium text-sm transition-all 
+                  bg-white/10 hover:bg-white/15 border border-white/10
+                  text-white disabled:opacity-50 disabled:cursor-not-allowed"
               >
-                {loading ? "Subscribing..." : "Subscribe Now"}
+                {loading ? "Subscribing..." : "Subscribe"}
               </button>
             </form>
           </Dialog.Panel>
