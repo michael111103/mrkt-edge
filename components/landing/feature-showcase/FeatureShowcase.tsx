@@ -140,51 +140,84 @@ export default function FeatureShowcase() {
           isInView && "snap-center"
         )}
       >
-        <div className="h-full pt-16">
-          {/* Top Navigation Dock */}
-          <div className="fixed top-4 left-1/2 -translate-x-1/2 z-10">
-            <div className="bg-background/80 backdrop-blur-sm rounded-2xl px-6 py-3 flex gap-6 border border-border/50 shadow-lg">
-              {features.map((feature, index) => (
-                <motion.button
-                  key={feature.id}
-                  className="relative"
-                  onClick={() => {
-                    if (isTransitioning) return;
-                    setIsTransitioning(true);
-                    setActiveFeature(index);
-                    setTimeout(() => {
-                      setIsTransitioning(false);
-                    }, 500);
+        <div className="h-full">
+          {/* Navigation Dock - Hidden on mobile */}
+          <div className="absolute top-12 left-1/2 -translate-x-1/2 z-10 hidden md:block">
+            <div className="flex flex-col items-center gap-3">
+              <div className="w-48 h-1 mb-2 bg-border/50 rounded-full overflow-hidden">
+                <motion.div
+                  className="h-full bg-primary"
+                  initial={false}
+                  animate={{
+                    width: `${((activeFeature + 1) / features.length) * 100}%`,
                   }}
-                >
-                  {activeFeature === index && (
-                    <motion.div
-                      className="absolute inset-0 -mx-2 bg-primary/10 rounded-lg"
-                      layoutId="activeFeature"
-                      transition={{
-                        type: "spring",
-                        stiffness: 300,
-                        damping: 30,
-                      }}
-                    />
-                  )}
-                  <span
-                    className={cn(
-                      "relative block text-sm font-medium whitespace-nowrap transition-colors px-2 py-1.5",
-                      activeFeature === index
-                        ? "text-primary"
-                        : "text-muted-foreground hover:text-primary/70"
-                    )}
+                  transition={{
+                    duration: 0.3,
+                    ease: "easeInOut",
+                  }}
+                />
+              </div>
+              {/* Navigation Dock */}
+              <div className="bg-background/80 backdrop-blur-sm rounded-2xl px-6 py-2 flex gap-6 border border-border/50 shadow-lg">
+                {features.map((feature, index) => (
+                  <motion.button
+                    key={feature.id}
+                    className="relative"
+                    onClick={() => {
+                      if (isTransitioning) return;
+                      setIsTransitioning(true);
+                      setActiveFeature(index);
+                      setTimeout(() => {
+                        setIsTransitioning(false);
+                      }, 500);
+                    }}
                   >
-                    {feature.tab}
-                  </span>
-                </motion.button>
-              ))}
+                    {activeFeature === index && (
+                      <motion.div
+                        className="absolute inset-0 -mx-2 bg-primary/10 rounded-lg"
+                        layoutId="activeFeature"
+                        transition={{
+                          type: "spring",
+                          stiffness: 300,
+                          damping: 30,
+                        }}
+                      />
+                    )}
+                    <span
+                      className={cn(
+                        "relative block text-sm font-medium whitespace-nowrap transition-colors px-2 py-1.5",
+                        activeFeature === index
+                          ? "text-primary"
+                          : "text-muted-foreground hover:text-primary/70"
+                      )}
+                    >
+                      {feature.tab}
+                    </span>
+                  </motion.button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Mobile Progress Bar - Visible only on mobile */}
+          <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 w-48 md:hidden">
+            <div className="h-1 bg-border/50 rounded-full overflow-hidden">
+              <motion.div
+                className="h-full bg-primary"
+                initial={false}
+                animate={{
+                  width: `${((activeFeature + 1) / features.length) * 100}%`,
+                }}
+                transition={{
+                  duration: 0.3,
+                  ease: "easeInOut",
+                }}
+              />
             </div>
           </div>
 
           {/* Feature Content */}
-          <div className="relative h-full">
+          <div className="relative h-full -mt-48">
             {features.map((feature, index) => (
               <motion.div
                 key={feature.id}
@@ -218,7 +251,7 @@ export default function FeatureShowcase() {
                     </div>
 
                     {/* Video/Image container with Safari frame - increased size */}
-                    <div className="lg:col-span-8 scale-110">
+                    <div className="lg:col-span-8 scale-100">
                       <Safari url="mrktedge.ai" className="w-full">
                         <div className="w-full h-full">
                           {feature.video ? (
