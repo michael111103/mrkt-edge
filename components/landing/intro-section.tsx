@@ -28,7 +28,7 @@ const IntroSection = () => {
   const [isHovering, setIsHovering] = useState(false);
 
   const handleScrollToPricing = () => {
-    const pricingSection = document.getElementById("pricing");
+    const pricingSection = document.getElementById("features");
     if (pricingSection) {
       pricingSection.scrollIntoView({ behavior: "smooth" });
     }

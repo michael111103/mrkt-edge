@@ -45,17 +45,17 @@ const features: Feature[] = [
   },
   {
     id: "equities-analysis",
-    title: "Equities Analysis",
-    tab: "Equities",
+    title: "Stock Analysis",
+    tab: "Stock Analysis",
     description:
-      "Dive deep into stock performance and market trends with AI-powered insights. Understand the impact of economic events on equities and uncover smarter investing opportunities.",
+      "Dive deep into stock performance and market trends with AI-powered insights. Understand the impact of economic events on equities, get automated technical levels, price projections, AI predictions and uncover smarter investing opportunities.",
     image: "/features/stock_analysis.png",
     video: "/features/stock_analysis.mp4",
   },
   {
     id: "earnings",
-    title: "Earnings",
-    tab: "Earnings",
+    title: "Earnings Predictions",
+    tab: "Earnings Predictions",
     description:
       "Analyze earnings like a pro with AI-driven insights. Identify trends, predict market reactions, and make informed decisions to maximize your gains.",
     image: "/features/earnings.png",
@@ -63,7 +63,7 @@ const features: Feature[] = [
   },
   {
     id: "central-bank-positioning",
-    title: "Central Banking Breakdowns",
+    title: "Central Banking Translations",
     tab: "Central Banking",
     description:
       "Simplify complex central bank decisions and understand their market impact. From rate hikes to strategy changes, keep your trading aligned with market movers.",
@@ -133,7 +133,7 @@ export default function FeatureShowcase() {
   return (
     <Section
       title="Features"
-      subtitle="Everything you need to understand the markets."
+      subtitle="One stop shop for full market coverage with MRKT AI insights"
       className="pt-16 sm:pt-20 md:pt-24"
     >
       <div
@@ -147,19 +147,6 @@ export default function FeatureShowcase() {
           {/* Navigation Dock */}
           <div className="absolute top-28 sm:top-24 md:top-16 lg:top-12 left-1/2 -translate-x-1/2 z-10">
             <div className="flex flex-col items-center gap-3">
-              {/* <div className="w-48 h-1 mb-2 bg-border/50 rounded-full overflow-hidden">
-                <motion.div
-                  className="h-full bg-primary"
-                  initial={false}
-                  animate={{
-                    width: `${((activeFeature + 1) / features.length) * 100}%`,
-                  }}
-                  transition={{
-                    duration: 0.3,
-                    ease: "easeInOut",
-                  }}
-                />
-              </div> */}
               {/* Make the dock scrollable on mobile */}
               <div className="relative w-screen md:w-auto px-4 md:px-0">
                 <div className="bg-background/80 backdrop-blur-sm rounded-2xl px-6 py-2 flex gap-4 md:gap-6 border border-border/50 shadow-lg overflow-x-auto max-w-full scrollbar-hide">
