@@ -45,11 +45,11 @@ const IntroSection = () => {
         />
         <section
           id="hero"
-          className="relative mx-auto mt-32 max-w-[85rem] px-6 text-center md:px-8"
+          className="relative mx-auto mt-32 sm:mt-32 max-w-[85rem] px-4 sm:px-6 text-center md:px-8"
         >
           {/* Brain icon container with decorative elements */}
           <motion.div
-            className="flex items-center justify-center cursor-pointer group"
+            className="flex items-center justify-center cursor-pointer group scale-75 sm:scale-100"
             onClick={handleScrollToPricing}
             onMouseEnter={() => setIsHovering(true)}
             onMouseLeave={() => setIsHovering(false)}
@@ -90,7 +90,7 @@ const IntroSection = () => {
               {/* Subtle middle glow */}
               <div className="absolute -inset-8 rounded-full bg-indigo-400/5 blur-2xl" />
               {/* Container */}
-              <div className="relative rounded-full bg-gradient-to-b from-violet-500/[0.03] to-transparent p-12 backdrop-blur-sm">
+              <div className="relative rounded-full bg-gradient-to-b from-violet-500/[0.03] to-transparent p-2 backdrop-blur-sm">
                 <MrktBrain
                   variant="icon"
                   className="!bg-transparent !border-0 [&>svg]:w-24 [&>svg]:h-24 [&>svg]:text-violet-400/90 transition-transform group-hover:[&>svg]:text-violet-300"
@@ -102,13 +102,13 @@ const IntroSection = () => {
             </div>
           </motion.div>
 
-          <h1 className="mt-4 bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-6 text-6xl font-medium leading-none tracking-tight text-transparent text-balance xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
+          <h1 className="mt-4 bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-4 sm:pb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-none tracking-tight text-transparent text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
             MRKT: Your Edge in Trading.{" "}
             <span className="mt-12 bg-gradient-to-r from-violet-700 via-blue-600 to-violet-700 dark:from-violet-500 dark:via-blue-400 dark:to-violet-500 bg-clip-text text-transparent">
               Powered by AI.
             </span>
           </h1>
-          <h3 className="text-xl text-balance text-muted-foreground mb-6 max-w-[50rem] mx-auto">
+          <h3 className="text-lg sm:text-xl text-balance text-muted-foreground mb-6 max-w-[50rem] mx-auto">
             Outsmart the markets with AI-driven insights, real-time market
             analysis, and data-backed strategies. Start investing like a pro
             today.
@@ -152,7 +152,7 @@ const IntroSection = () => {
           {/* Image section */}
           <div
             ref={ref}
-            className="relative animate-fade-up opacity-0 [--animation-delay:400ms] [perspective:2000px] after:absolute after:inset-0 after:z-50 after:[background:linear-gradient(to_top,rgba(0,0,0,0.75),transparent_70%)]"
+            className="relative animate-fade-up opacity-0 [--animation-delay:400ms] [perspective:2000px] mx-[-1rem] sm:mx-0 after:absolute after:inset-0 after:z-50 after:[background:linear-gradient(to_top,rgba(0,0,0,0.75),transparent_70%)]"
           >
             <div
               className={`rounded-xl border border-white/20 bg-white bg-opacity-[0.01] before:absolute before:bottom-1/2 before:left-0 before:top-0 before:h-full before:w-full before:opacity-0 before:[filter:blur(140px)] before:[background-image:linear-gradient(to_bottom,var(--color-one),var(--color-one),transparent_80%)] ${
