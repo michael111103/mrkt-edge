@@ -21,7 +21,7 @@ const features: Feature[] = [
     title: "Daily Market Recap",
     tab: "Daily Market Recap",
     description:
-      "Stay informed with comprehensive daily market summaries and key insights",
+      "Get a quick, comprehensive summary of the day's market moves and key trends. Stay informed and ready to act, every single day.",
     image: "/features/market_recaps.png",
     video: "/features/market_recaps.mp4",
   },
@@ -30,7 +30,7 @@ const features: Feature[] = [
     title: "AI-Powered Economic Calendar",
     tab: "Economic Calendar",
     description:
-      "Every economic event analyzed by AI in real-time. Get instant insights on market impact and trading opportunities.",
+      "Never miss an economic event again. Our AI analyzes events in real time to deliver insights on market impacts and trading opportunities.",
     image: "/features/economic_calendar.png",
     video: "/features/economic_calendar.mp4",
   },
@@ -39,7 +39,7 @@ const features: Feature[] = [
     title: "Market News",
     tab: "Market News",
     description:
-      "Real-time market headlines with AI-driven asset impact analysis.",
+      "Stay ahead with real-time headlines and AI-powered analysis that breaks down how the news impacts key assets.",
     image: "/features/headlines.png",
     video: "/features/market_headlines.mp4",
   },
@@ -48,7 +48,7 @@ const features: Feature[] = [
     title: "Equities Analysis",
     tab: "Equities",
     description:
-      "Deep dive analysis of economic events and their market implications",
+      "Dive deep into stock performance and market trends with AI-powered insights. Understand the impact of economic events on equities and uncover smarter investing opportunities.",
     image: "/features/stock_analysis.png",
     video: "/features/stock_analysis.mp4",
   },
@@ -56,7 +56,8 @@ const features: Feature[] = [
     id: "earnings",
     title: "Earnings",
     tab: "Earnings",
-    description: "Comprehensive earnings reports and analysis",
+    description:
+      "Analyze earnings like a pro with AI-driven insights. Identify trends, predict market reactions, and make informed decisions to maximize your gains.",
     image: "/features/earnings.png",
     video: "/features/earnings.mp4",
   },
@@ -64,7 +65,8 @@ const features: Feature[] = [
     id: "central-bank-positioning",
     title: "Central Banking Breakdowns",
     tab: "Central Banking",
-    description: "Comprehensive earnings reports and analysis",
+    description:
+      "Simplify complex central bank decisions and understand their market impact. From rate hikes to strategy changes, keep your trading aligned with market movers.",
     image: "/features/central_bank_positioning.png",
     video: "/features/central_bank.mp4",
   },
@@ -242,10 +244,10 @@ export default function FeatureShowcase() {
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-24 items-center">
                     {/* Text content - adjusted text sizes and spacing */}
                     <div className="lg:col-span-4 space-y-8 text-center lg:text-left">
-                      <h2 className="text-3xl lg:text-5xl font-normal tracking-tight">
+                      <h2 className="text-xl lg:text-5xl font-normal tracking-tight">
                         {feature.title}
                       </h2>
-                      <p className="text-xl lg:text-xl text-muted-foreground leading-relaxed">
+                      <p className="text-md lg:text-lg font-light text-muted-foreground leading-relaxed">
                         {feature.description}
                       </p>
                     </div>

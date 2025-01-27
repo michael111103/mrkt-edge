@@ -36,25 +36,25 @@ const problems = [
 export default function ProblemSection() {
   return (
     <Section title="Why MRKT?" subtitle="Simplifying the markets for everyone.">
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mt-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mt-8 sm:mt-12">
         {problems.map((problem, index) => (
           <BlurFade key={index} delay={0.2 + index * 0.2} inView>
             <Card className="relative group h-full overflow-hidden bg-gradient-to-b from-background to-background/80 border border-white/[0.2] shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${problem.gradient} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
               />
-              <CardContent className="flex h-full flex-col p-8 relative">
+              <CardContent className="flex h-full flex-col p-6 sm:p-8 relative">
                 <div
-                  className={`w-16 h-16 mb-6 bg-gradient-to-br ${problem.bgGradient} rounded-2xl flex items-center justify-center transform group-hover:scale-110 transition-all duration-300 group-hover:rotate-3`}
+                  className={`w-12 h-12 sm:w-16 sm:h-16 mb-4 sm:mb-6 bg-gradient-to-br ${problem.bgGradient} rounded-xl sm:rounded-2xl flex items-center justify-center transform group-hover:scale-110 transition-all duration-300 group-hover:rotate-3`}
                 >
                   <problem.icon
-                    className={`w-8 h-8 ${problem.iconColor} transform group-hover:scale-110 transition-transform duration-300`}
+                    className={`w-6 h-6 sm:w-8 sm:h-8 ${problem.iconColor} transform group-hover:scale-110 transition-transform duration-300`}
                   />
                 </div>
-                <h3 className="text-2xl font-semibold mb-4 min-h-[64px] flex items-center leading-tight">
+                <h3 className="text-lg sm:text-xl font-light mb-2 sm:mb-4 min-h-[48px] sm:min-h-[64px] flex items-center leading-tight">
                   {problem.title}
                 </h3>
-                <p className="text-muted-foreground/90 leading-relaxed text-lg">
+                <p className="text-muted-foreground/90 leading-relaxed text-base sm:text-md">
                   {problem.description}
                 </p>
               </CardContent>
