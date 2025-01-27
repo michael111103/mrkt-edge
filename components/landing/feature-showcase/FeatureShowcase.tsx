@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Safari from "@/components/ui/safari";
+import Section from "../section";
 
 interface Feature {
   id: string;
@@ -128,130 +129,135 @@ export default function FeatureShowcase() {
   }, [activeFeature, isTransitioning, isInView]);
 
   return (
-    <div
-      ref={sectionRef}
-      className={cn(
-        "relative h-screen overflow-hidden bg-background/95 backdrop-blur-sm",
-        isInView && "snap-center"
-      )}
+    <Section
+      title="Features"
+      subtitle="Everything you need to understand the markets."
     >
-      <div className="h-full pt-16">
-        {/* Top Navigation Dock */}
-        <div className="fixed top-4 left-1/2 -translate-x-1/2 z-10">
-          <div className="bg-background/80 backdrop-blur-sm rounded-2xl px-6 py-3 flex gap-6 border border-border/50 shadow-lg">
+      <div
+        ref={sectionRef}
+        className={cn(
+          "relative h-screen overflow-hidden bg-background/95 backdrop-blur-sm",
+          isInView && "snap-center"
+        )}
+      >
+        <div className="h-full pt-16">
+          {/* Top Navigation Dock */}
+          <div className="fixed top-4 left-1/2 -translate-x-1/2 z-10">
+            <div className="bg-background/80 backdrop-blur-sm rounded-2xl px-6 py-3 flex gap-6 border border-border/50 shadow-lg">
+              {features.map((feature, index) => (
+                <motion.button
+                  key={feature.id}
+                  className="relative"
+                  onClick={() => {
+                    if (isTransitioning) return;
+                    setIsTransitioning(true);
+                    setActiveFeature(index);
+                    setTimeout(() => {
+                      setIsTransitioning(false);
+                    }, 500);
+                  }}
+                >
+                  {activeFeature === index && (
+                    <motion.div
+                      className="absolute inset-0 -mx-2 bg-primary/10 rounded-lg"
+                      layoutId="activeFeature"
+                      transition={{
+                        type: "spring",
+                        stiffness: 300,
+                        damping: 30,
+                      }}
+                    />
+                  )}
+                  <span
+                    className={cn(
+                      "relative block text-sm font-medium whitespace-nowrap transition-colors px-2 py-1.5",
+                      activeFeature === index
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-primary/70"
+                    )}
+                  >
+                    {feature.tab}
+                  </span>
+                </motion.button>
+              ))}
+            </div>
+          </div>
+
+          {/* Feature Content */}
+          <div className="relative h-full">
             {features.map((feature, index) => (
-              <motion.button
+              <motion.div
                 key={feature.id}
-                className="relative"
-                onClick={() => {
-                  if (isTransitioning) return;
-                  setIsTransitioning(true);
-                  setActiveFeature(index);
-                  setTimeout(() => {
-                    setIsTransitioning(false);
-                  }, 500);
+                className="absolute inset-0 flex items-center justify-center"
+                initial={{ opacity: 0 }}
+                animate={{
+                  opacity: activeFeature === index ? 1 : 0,
+                  y: `${(index - activeFeature) * 50}%`,
+                }}
+                transition={{
+                  opacity: {
+                    duration: 0.3,
+                    ease: "easeInOut",
+                  },
+                  y: {
+                    duration: 0.3,
+                    ease: "easeInOut",
+                  },
                 }}
               >
-                {activeFeature === index && (
-                  <motion.div
-                    className="absolute inset-0 -mx-2 bg-primary/10 rounded-lg"
-                    layoutId="activeFeature"
-                    transition={{
-                      type: "spring",
-                      stiffness: 300,
-                      damping: 30,
-                    }}
-                  />
-                )}
-                <span
-                  className={cn(
-                    "relative block text-sm font-medium whitespace-nowrap transition-colors px-2 py-1.5",
-                    activeFeature === index
-                      ? "text-primary"
-                      : "text-muted-foreground hover:text-primary/70"
-                  )}
-                >
-                  {feature.tab}
-                </span>
-              </motion.button>
+                <div className="container max-w-[1600px] mx-auto px-4">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-24 items-center">
+                    {/* Text content - adjusted text sizes and spacing */}
+                    <div className="lg:col-span-4 space-y-8 text-center lg:text-left">
+                      <h2 className="text-3xl lg:text-5xl font-normal tracking-tight">
+                        {feature.title}
+                      </h2>
+                      <p className="text-xl lg:text-xl text-muted-foreground leading-relaxed">
+                        {feature.description}
+                      </p>
+                    </div>
+
+                    {/* Video/Image container with Safari frame - increased size */}
+                    <div className="lg:col-span-8 scale-110">
+                      <Safari url="mrktedge.ai" className="w-full">
+                        <div className="w-full h-full">
+                          {feature.video ? (
+                            <video
+                              autoPlay
+                              muted
+                              loop
+                              playsInline
+                              className="w-full h-full object-cover"
+                              onError={(e) => {
+                                console.error("Video failed to load:", e);
+                              }}
+                              poster={feature.image}
+                            >
+                              <source
+                                src={feature.video}
+                                type="video/mp4"
+                                onError={(e) => {
+                                  console.error("Source failed to load:", e);
+                                }}
+                              />
+                            </video>
+                          ) : (
+                            <img
+                              src={feature.image}
+                              alt={feature.title}
+                              className="w-full h-full object-cover"
+                            />
+                          )}
+                        </div>
+                      </Safari>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
             ))}
           </div>
         </div>
-
-        {/* Feature Content */}
-        <div className="relative h-full">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.id}
-              className="absolute inset-0 flex items-center justify-center"
-              initial={{ opacity: 0 }}
-              animate={{
-                opacity: activeFeature === index ? 1 : 0,
-                y: `${(index - activeFeature) * 50}%`,
-              }}
-              transition={{
-                opacity: {
-                  duration: 0.3,
-                  ease: "easeInOut",
-                },
-                y: {
-                  duration: 0.3,
-                  ease: "easeInOut",
-                },
-              }}
-            >
-              <div className="container max-w-[1600px] mx-auto px-4">
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-24 items-center">
-                  {/* Text content - adjusted text sizes and spacing */}
-                  <div className="lg:col-span-4 space-y-8 text-center lg:text-left">
-                    <h2 className="text-3xl lg:text-5xl font-normal tracking-tight">
-                      {feature.title}
-                    </h2>
-                    <p className="text-xl lg:text-xl text-muted-foreground leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-
-                  {/* Video/Image container with Safari frame - increased size */}
-                  <div className="lg:col-span-8 scale-110">
-                    <Safari url="mrktedge.ai" className="w-full">
-                      <div className="w-full h-full">
-                        {feature.video ? (
-                          <video
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            className="w-full h-full object-cover"
-                            onError={(e) => {
-                              console.error("Video failed to load:", e);
-                            }}
-                            poster={feature.image}
-                          >
-                            <source
-                              src={feature.video}
-                              type="video/mp4"
-                              onError={(e) => {
-                                console.error("Source failed to load:", e);
-                              }}
-                            />
-                          </video>
-                        ) : (
-                          <img
-                            src={feature.image}
-                            alt={feature.title}
-                            className="w-full h-full object-cover"
-                          />
-                        )}
-                      </div>
-                    </Safari>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
       </div>
-    </div>
+    </Section>
   );
 }
