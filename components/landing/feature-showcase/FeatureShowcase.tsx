@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import Safari from "@/components/ui/safari";
 
 interface Feature {
   id: string;
@@ -26,14 +27,24 @@ const features: Feature[] = [
     title: "Economic Calendar",
     description:
       "Track important economic events and their potential market impact",
-    image: "/features/economic-calendar.png",
+    image: "/features/economic_calendar.png",
+    video: "/features/economic_calendar.mp4",
+  },
+  {
+    id: "headlines",
+    title: "Live Market Headlines",
+    description:
+      "Real-time market news and instant analysis of breaking events",
+    image: "/features/headlines.png",
+    video: "/features/market_headlines.mp4",
   },
   {
     id: "event-analysis",
-    title: "Economic Event Analysis",
+    title: "Equities Analysis",
     description:
       "Deep dive analysis of economic events and their market implications",
-    image: "/features/event-analysis.png",
+    image: "/features/stock_analysis.png",
+    video: "/features/stock_analysis.mp4",
   },
   {
     id: "fundamental-analysis",
@@ -46,13 +57,6 @@ const features: Feature[] = [
     title: "Earnings",
     description: "Comprehensive earnings reports and analysis",
     image: "/features/earnings.png",
-  },
-  {
-    id: "headlines",
-    title: "Live Market Headlines",
-    description:
-      "Real-time market news and instant analysis of breaking events",
-    image: "/features/headlines.png",
   },
 ];
 
@@ -155,50 +159,51 @@ export default function FeatureShowcase() {
                 ease: [0.32, 0.72, 0, 1], // Custom easing for smoother animation
               }}
             >
-              <div className="container mx-auto px-4">
-                <div className="grid grid-cols-2 gap-12 items-center">
-                  <div className="space-y-6">
-                    <h2 className="text-5xl font-bold tracking-tight">
+              <div className="container max-w-[1400px] mx-auto px-4">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+                  {/* Text content - stacks on mobile, takes 4 columns on desktop */}
+                  <div className="lg:col-span-4 space-y-6 text-center lg:text-left">
+                    <h2 className="text-4xl lg:text-5xl font-bold tracking-tight">
                       {feature.title}
                     </h2>
-                    <p className="text-xl text-muted-foreground leading-relaxed">
+                    <p className="text-lg lg:text-xl text-muted-foreground leading-relaxed">
                       {feature.description}
                     </p>
                   </div>
-                  <div className="rounded-xl overflow-hidden shadow-2xl border border-border/50">
-                    {feature.video && feature.id === "market-recaps" ? (
-                      <video
-                        autoPlay
-                        muted
-                        loop
-                        playsInline
-                        className="w-full h-full object-cover"
-                        onError={(e) => {
-                          console.error("Video failed to load:", e);
-                        }}
-                        poster={feature.image}
-                      >
-                        <source
-                          src={feature.video}
-                          type="video/mp4"
-                          onError={(e) => {
-                            console.error("Source failed to load:", e);
-                          }}
-                        />
-                        {/* Fallback for browsers that don't support video */}
-                        <img
-                          src={feature.image}
-                          alt={feature.title}
-                          className="w-full h-auto object-cover"
-                        />
-                      </video>
-                    ) : (
-                      <img
-                        src={feature.image}
-                        alt={feature.title}
-                        className="w-full h-auto object-cover"
-                      />
-                    )}
+
+                  {/* Video/Image container with Safari frame */}
+                  <div className="lg:col-span-8">
+                    <Safari url="mrktedge.ai" className="w-full">
+                      <div className="w-full h-full">
+                        {feature.video ? (
+                          <video
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            className="w-full h-full object-cover"
+                            onError={(e) => {
+                              console.error("Video failed to load:", e);
+                            }}
+                            poster={feature.image}
+                          >
+                            <source
+                              src={feature.video}
+                              type="video/mp4"
+                              onError={(e) => {
+                                console.error("Source failed to load:", e);
+                              }}
+                            />
+                          </video>
+                        ) : (
+                          <img
+                            src={feature.image}
+                            alt={feature.title}
+                            className="w-full h-full object-cover"
+                          />
+                        )}
+                      </div>
+                    </Safari>
                   </div>
                 </div>
               </div>
