@@ -1,18 +1,15 @@
 "use client";
 
+import { Suspense } from "react";
 import Footer from "@/components/Footer";
-import BentoGrid from "@/components/landing/BentoGrid";
 import { CallToAction } from "@/components/landing/call-to-action";
 import FAQSection from "@/components/landing/faq-section";
 import IntroSection from "@/components/landing/intro-section";
-import PartnersSection from "@/components/landing/partners/partners-section";
 import PricingSection from "@/components/landing/pricing/PricingSection";
 import ProblemSection from "@/components/landing/problem-section";
-import SolutionSection from "@/components/landing/solution";
 import SupportSection from "@/components/landing/support-section";
 import { SiteHeader } from "@/components/site-header";
 import Testimonials from "@/components/testimonials/testimonials";
-import MagicBentoGrid from "@/components/landing/MagicBentoGrid";
 import { EmailPopup } from "@/components/EmailPopup";
 import FeatureShowcase from "@/components/landing/feature-showcase/FeatureShowcase";
 
@@ -34,7 +31,9 @@ if (typeof window !== "undefined") {
 export default function Page() {
   return (
     <>
-      <EmailPopup />
+      <Suspense fallback={null}>
+        <EmailPopup />
+      </Suspense>
       <PostHogProvider client={posthog}>
         <SiteHeader />
         <div className="h-screen overflow-y-auto overflow-x-hidden">
