@@ -115,7 +115,7 @@ const IntroSection = () => {
           </h3>
 
           {/* Call to action button */}
-          <div className="mb-12">
+          <div className="mb-8">
             <motion.button
               className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-colors rounded-full
                 bg-gradient-to-r from-violet-600 to-blue-600 dark:from-violet-500 dark:to-blue-500
@@ -151,8 +151,8 @@ const IntroSection = () => {
           </div>
 
           {/* Tabs navigation - updated positioning */}
-          <div className="mb-8">
-            <div className="inline-flex bg-background/80 backdrop-blur-sm rounded-2xl px-6 py-3 gap-6 border border-border/50 shadow-lg">
+          <div className="mb-4">
+            <div className="inline-flex bg-background/80 backdrop-blur-sm rounded-2xl px-4 py-2 gap-4 border border-border/50 shadow-lg">
               {tabs.map((tab, index) => (
                 <motion.button
                   key={tab.id}
