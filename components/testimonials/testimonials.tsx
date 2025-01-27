@@ -66,7 +66,7 @@ export const TestimonialCard = ({
 
       <div className="flex gap-0.5">
         {[...Array(5)].map((_, i) => (
-          <StarFilledIcon key={i} className="size-3 text-violet-500/80" />
+          <StarFilledIcon key={i} className="size-4 text-yellow-500/80" />
         ))}
       </div>
     </div>

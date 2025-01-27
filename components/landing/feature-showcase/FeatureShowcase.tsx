@@ -248,11 +248,40 @@ export default function FeatureShowcase() {
                               muted
                               loop
                               playsInline
-                              className="w-full h-full object-cover"
+                              preload="auto"
+                              webkit-playsinline="true"
+                              className="w-full h-full object-cover bg-background"
                               onError={(e) => {
                                 console.error("Video failed to load:", e);
                               }}
-                              poster={feature.image}
+                              poster={feature.image || undefined}
+                              ref={(el) => {
+                                if (el) {
+                                  const playVideo = () => {
+                                    el.play().catch((error) => {
+                                      console.log("Autoplay prevented:", error);
+                                      // Retry play on user interaction
+                                      document.addEventListener(
+                                        "click",
+                                        () => {
+                                          el.play().catch(() => {});
+                                        },
+                                        { once: true }
+                                      );
+                                    });
+                                  };
+
+                                  if (el.readyState >= 2) {
+                                    // Has enough data to play
+                                    playVideo();
+                                  } else {
+                                    el.addEventListener(
+                                      "loadeddata",
+                                      playVideo
+                                    );
+                                  }
+                                }
+                              }}
                             >
                               <source
                                 src={feature.video}
