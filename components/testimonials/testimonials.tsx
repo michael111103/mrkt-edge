@@ -11,12 +11,7 @@ export const Highlight = ({
   className?: string;
 }) => {
   return (
-    <span
-      className={cn(
-        "bg-violet-400/10 p-1 py-0.5 font-bold text-violet-500 dark:bg-violet-400/10 dark:text-violet-400",
-        className
-      )}
-    >
+    <span className={cn("text-violet-400/90 font-medium", className)}>
       {children}
     </span>
   );
@@ -41,35 +36,38 @@ export const TestimonialCard = ({
 }: TestimonialCardProps) => (
   <div
     className={cn(
-      "mb-4 flex w-full cursor-pointer break-inside-avoid flex-col items-center justify-between gap-6 rounded-xl p-4",
-      "border border-neutral-200 bg-white",
-      "dark:bg-black dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset]",
+      "mb-4 flex w-full cursor-pointer flex-col gap-4 rounded-xl p-6",
+      "bg-neutral-900/50 backdrop-blur-sm",
+      "transition-all duration-300 ease-in-out hover:bg-neutral-900/70",
+      "border border-neutral-800",
       className
     )}
     {...props}
   >
-    <div className="select-none text-md font-normal text-neutral-700 dark:text-neutral-400">
+    <div className="select-none text-sm font-normal leading-relaxed tracking-wide text-neutral-300">
       {description}
-      <div className="flex flex-row py-1">
-        {[...Array(5)].map((_, i) => (
-          <StarFilledIcon key={i} className="size-4 text-yellow-500" />
-        ))}
-      </div>
     </div>
 
-    <div className="flex w-full select-none items-center justify-start gap-5">
-      <img
-        src={
-          img ||
-          `https://api.dicebear.com/7.x/initials/svg?seed=${name}&backgroundColor=27272a`
-        }
-        className="h-10 w-10 rounded-full ring-1 ring-zinc-800/50 ring-offset-2 ring-offset-black"
-        alt={name}
-      />
+    <div className="flex w-full select-none items-center justify-between">
+      <div className="flex items-center gap-3">
+        <img
+          src={
+            img ||
+            `https://api.dicebear.com/7.x/initials/svg?seed=${name}&backgroundColor=27272a`
+          }
+          className="h-8 w-8 rounded-full ring-1 ring-neutral-700"
+          alt={name}
+        />
+        <div>
+          <p className="text-sm font-medium text-neutral-200">{name}</p>
+          <p className="text-xs font-normal text-neutral-500">{location}</p>
+        </div>
+      </div>
 
-      <div>
-        <p className="font-medium text-neutral-500">{name}</p>
-        <p className="text-xs font-normal text-neutral-400">{location}</p>
+      <div className="flex gap-0.5">
+        {[...Array(5)].map((_, i) => (
+          <StarFilledIcon key={i} className="size-3 text-violet-500/80" />
+        ))}
       </div>
     </div>
   </div>
@@ -177,16 +175,16 @@ export default function Testimonials() {
     <Section
       title="Testimonials"
       subtitle="What Our Users Say"
-      className="bg-black"
+      className="bg-black -mt-32"
     >
       <div className="container mx-auto px-4 md:px-8">
-        <div className="relative mt-6 max-h-[650px] overflow-hidden">
+        <div className="relative max-h-[750px] overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[0, 1, 2].map((columnIndex) => (
               <Marquee
                 key={columnIndex}
                 vertical
-                className={cn("h-[650px]", {
+                className={cn("h-[750px]", {
                   "[--duration:40s]": columnIndex === 0,
                   "[--duration:35s]": columnIndex === 1,
                   "[--duration:45s]": columnIndex === 2,
