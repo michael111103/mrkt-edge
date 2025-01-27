@@ -5,9 +5,6 @@ import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { BorderBeam } from "../magicui/border-beam";
 import Particles from "../magicui/particles";
-import { Sparkles, Info } from "lucide-react";
-import DataPredictionMock from "../mocks/DataPredictionMock";
-import EconomicSummaryMock from "../mocks/EconomicSummaryMock";
 import { MrktBrain } from "../MrktBrain";
 import { cn } from "@/lib/utils";
 
@@ -50,45 +47,37 @@ const IntroSection = () => {
           className="relative mx-auto mt-32 max-w-[85rem] px-6 text-center md:px-8"
         >
           {/* Brain icon container with decorative elements */}
-          <div className="mb-8 flex items-center justify-center">
-            {/* Brain icon with glow effect */}
+          <div className="flex items-center justify-center">
+            {/* Brain icon with cloud-like effect */}
             <div className="relative mx-4">
-              {/* Outer glow */}
-              <div className="absolute -inset-4 rounded-full bg-blue-500/10 blur-2xl" />
-              {/* Inner glow */}
-              <div className="absolute -inset-2 rounded-full bg-blue-400/20 blur-xl" />
+              {/* Soft outer glow */}
+              <div className="absolute -inset-16 rounded-full bg-violet-500/5 blur-3xl" />
+              {/* Subtle middle glow */}
+              <div className="absolute -inset-8 rounded-full bg-indigo-400/5 blur-2xl" />
               {/* Container */}
-              <div className="relative rounded-full bg-gradient-to-b from-blue-500/5 via-purple-500/5 to-violet-500/5 p-6 backdrop-blur-sm border border-blue-400/20">
+              <div className="relative rounded-full bg-gradient-to-b from-violet-500/[0.03] to-transparent p-12 backdrop-blur-sm">
                 <MrktBrain
                   variant="icon"
-                  className="!bg-transparent !border-0 [&>svg]:w-14 [&>svg]:h-14 [&>svg]:text-blue-400/90"
+                  className="!bg-transparent !border-0 [&>svg]:w-24 [&>svg]:h-24 [&>svg]:text-violet-400/90"
                 />
               </div>
-              {/* Sparkle effects */}
-              <div className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-blue-400" />
-              <div className="absolute -left-1 -bottom-1 h-2 w-2 rounded-full bg-purple-400" />
+              {/* Subtle sparkles */}
+              <div className="absolute right-0 top-0 h-1.5 w-1.5 rounded-full bg-indigo-400/50" />
+              <div className="absolute -left-3 bottom-0 h-1.5 w-1.5 rounded-full bg-violet-400/50" />
             </div>
           </div>
 
-          <h1 className="mt-8 bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-6 text-4xl font-medium leading-none tracking-tight text-transparent text-balance xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
-            Actionable AI Insights for{" "}
+          <h1 className="mt-4 bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-6 text-6xl font-medium leading-none tracking-tight text-transparent text-balance xs:text-4xl sm:text-5xl md:text-6xl lg:text-7xl translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
+            MRKT: Your Edge in Trading.{" "}
             <span className="mt-12 bg-gradient-to-r from-violet-700 via-blue-600 to-violet-700 dark:from-violet-500 dark:via-blue-400 dark:to-violet-500 bg-clip-text text-transparent">
-              Superior Trading and Investing
+              Powered by AI.
             </span>
           </h1>
-          {/* <h3 className="text-xl text-balance text-muted-foreground mb-6 max-w-[50rem] mx-auto">
-            Empowering retail traders to make smarter decisions with AI-powered
-            macroeconomic and fundamental analysis.
+          <h3 className="text-xl text-balance text-muted-foreground mb-6 max-w-[50rem] mx-auto">
+            Outsmart the markets with AI-driven insights, real-time market
+            analysis, and data-backed strategies. Start investing like a pro
+            today.
           </h3>
-          <button
-            onClick={() => window.open("https://app.mrktedge.ai", "_blank")}
-            className="relative inline-flex h-12 overflow-hidden rounded-full p-[1px] focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 focus:ring-offset-slate-50 transition-transform hover:scale-105"
-          >
-            <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E4B3FF_0%,#8B5CF6_50%,#E4B3FF_100%)]" />
-            <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-gradient-to-r from-violet-600 to-indigo-600 px-8 py-1 text-lg font-medium text-white backdrop-blur-3xl transition-colors hover:from-violet-500 hover:to-indigo-500">
-              Get AI Market Analysis ✨
-            </span>
-          </button> */}
 
           {/* Tabs navigation - updated positioning */}
           <div className="mb-8">

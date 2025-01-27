@@ -37,7 +37,7 @@ export default function Page() {
       <EmailPopup />
       <SiteHeader />
       <div className="h-screen overflow-y-auto overflow-x-hidden">
-        <div className="pt-[64px]">
+        <div className="pt-[16px]">
           <IntroSection />
         </div>
         <div className="mt-24">
