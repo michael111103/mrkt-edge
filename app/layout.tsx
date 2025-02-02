@@ -27,6 +27,10 @@ export default function RootLayout({
           src="https://cdn.tolt.io/tolt.js"
           data-tolt="pk_riFWHwbnD2P3jW2R7sxSrHSr"
         />
+        <script
+          async
+          src={`https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=${process.env.NEXT_PUBLIC_KLAVIYO_API_KEY}`}
+        />
       </head>
       <body
         className={cn(
