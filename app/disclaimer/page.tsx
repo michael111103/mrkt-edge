@@ -15,11 +15,17 @@ export default function DisclaimerPage() {
       <SiteHeader onNavigate={handleNavigate} />
       <div className="absolute inset-0 top-0 bg-black overflow-y-auto pt-24 pb-16">
         <div className="container max-w-4xl mx-auto px-4">
-          <h1 className="text-4xl font-bold mb-12 text-center text-white">
-            Disclaimer
-          </h1>
+          <div className="relative">
+            <h1 className="text-4xl font-bold mb-12 text-center text-white">
+              Disclaimer
+            </h1>
+          </div>
           <div className="prose prose-invert mx-auto">
             <div className="space-y-8 text-zinc-300">
+              <p className="text-sm text-zinc-500 text-right">
+                Last updated: February 5, 2024
+              </p>
+
               <h2 className="text-2xl font-semibold text-white mt-8 mb-4">
                 Platform Purpose
               </h2>
@@ -116,6 +122,11 @@ export default function DisclaimerPage() {
                 or that of our licensors. Users may not copy, reproduce, or
                 distribute any platform content without prior written
                 permission.
+              </p>
+
+              <p className="leading-relaxed">
+                For questions about these Terms, please contact us at{" "}
+                support@mrktedge.ai.
               </p>
             </div>
           </div>
