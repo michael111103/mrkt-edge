@@ -123,7 +123,9 @@ const IntroSection = () => {
                 shadow-lg shadow-violet-500/25"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              onClick={handleScrollToPricing}
+              onClick={() => {
+                window.open("https://app.mrktedge.ai/auth", "_blank");
+              }}
             >
               Power up your trading with AI
               <motion.svg

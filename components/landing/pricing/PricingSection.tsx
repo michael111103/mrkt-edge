@@ -239,7 +239,7 @@ export default function PricingSection() {
                         option.name.props.children[1] !== undefined;
                       const route = isCapitalHungry
                         ? "/capital-hungry"
-                        : "/dashboard";
+                        : "/auth";
                       const planType = isYearly ? "annual" : "monthly";
                       window.location.href = `https://app.mrktedge.ai/${route}?plan=${planType}`;
                     }}

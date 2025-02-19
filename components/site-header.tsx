@@ -80,7 +80,7 @@ export function SiteHeader({
             </a>
             <Link
               className="text-sm font-medium px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-md hover:from-violet-500 hover:to-indigo-500 transition-all"
-              href="https://app.mrktedge.ai"
+              href="https://app.mrktedge.ai/auth"
               target="_blank"
             >
               Unlock MRKT

@@ -164,7 +164,7 @@ export function CallToAction() {
                 </p>
                 <button
                   onClick={() => {
-                    window.open("https://app.mrktedge.ai", "_blank");
+                    window.open("https://app.mrktedge.ai/auth", "_blank");
                   }}
                   className={cn(
                     "inline-flex items-center justify-center px-8 py-3 mt-6 text-lg font-medium text-white transition-all duration-300",
