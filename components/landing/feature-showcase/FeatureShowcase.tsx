@@ -44,6 +44,15 @@ const features: Feature[] = [
     video: "/features/market_headlines.mp4",
   },
   {
+    id: "market-sentiment",
+    title: "Market Sentiment",
+    tab: "Market Sentiment",
+    description:
+      "Get a real-time snapshot of market sentiment and technical analysis across key assets. Understand the 'why' behind price movements.",
+    image: "/features/market_sentiment.png",
+    video: "/features/sentiment.mp4",
+  },
+  {
     id: "equities-analysis",
     title: "Stock Analysis",
     tab: "Stock Analysis",
