@@ -12,12 +12,12 @@ const tabs = [
   {
     id: "currencies",
     label: "Currencies",
-    image: "/dashboard_jan_2025.png",
+    image: "/currencies_dashboard_feb_2025_2.png",
   },
   {
     id: "equities",
     label: "Equities",
-    image: "/equities_dashboard_jan_2025.png",
+    image: "/equities_dashboard_feb_2025_2.png",
   },
 ];
 
@@ -103,15 +103,15 @@ const IntroSection = () => {
           </motion.div>
 
           <h1 className="mt-4 bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-4 sm:pb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-none tracking-tight text-transparent text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
-            MRKT: Your Edge in the Financial Markets.{" "}
+            Your Edge in the Financial Markets.{" "}
             <span className="mt-12 bg-gradient-to-r from-violet-700 via-blue-600 to-violet-700 dark:from-violet-500 dark:via-blue-400 dark:to-violet-500 bg-clip-text text-transparent">
               Powered by AI.
             </span>
           </h1>
           <h3 className="text-lg sm:text-xl text-balance text-muted-foreground mb-6 max-w-[50rem] mx-auto">
             Outsmart the markets with AI-driven insights, real-time market
-            analysis, and data-backed strategies. Start investing like a pro
-            today.
+            sentiment analysis, and data-backed models. Start investing like a
+            pro today.
           </h3>
 
           {/* Call to action button */}

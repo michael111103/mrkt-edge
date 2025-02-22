@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 
-const title =
-  "MRKT - Unlock Smarter, Faster Traders with AI-Powered Market Research Platform";
+const title = "MRKT - Your edge in the financial markets. Powered by AI.";
 const description =
   "Empowering retail traders to make smarter decisions with AI-powered macroeconomic and fundamental analysis.";
 
@@ -17,7 +16,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://mrktedge.ai/cover2.png",
+        url: "https://mrktedge.ai/cover3.png",
         width: 1200,
         height: 630,
         alt: "MRKT - Trade with AI-Market Insights & Data",
@@ -29,6 +28,6 @@ export const metadata: Metadata = {
     title,
     description,
     creator: "@mrkt_ai",
-    images: ["https://mrktedge.ai/cover2.png"],
+    images: ["https://mrktedge.ai/cover3.png"],
   },
 };
