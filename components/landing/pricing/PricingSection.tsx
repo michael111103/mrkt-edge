@@ -47,7 +47,6 @@ const pricingOptions = [
                 We have partnered with{" "}
                 <a
                   href="https://www.capitalhungry.com"
-                  target="_blank"
                   className="text-violet-400 hover:text-violet-300 transition-colors"
                 >
                   Capital Hungry
