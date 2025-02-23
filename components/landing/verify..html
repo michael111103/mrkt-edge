@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html dir="ltr" lang="en">
+  <head>
+    <meta content="text/html; charset=UTF-8" http-equiv="Content-Type" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #f5f5f5;
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      table {
+        border-collapse: collapse;
+      }
+
+      a {
+        text-decoration: none;
+      }
+
+      .email-container {
+        max-width: 600px;
+        margin: 40px auto;
+        background-color: #ffffff;
+        border-radius: 10px;
+        padding: 32px;
+        border: 1px solid #e5e5e5;
+      }
+
+      .email-header img {
+        display: block;
+        margin: 0 auto;
+      }
+
+      .divider {
+        margin: 24px 0;
+        border: none;
+        border-top: 1px solid #eaeaea;
+      }
+
+      .heading {
+        text-align: center;
+        font-size: 24px;
+        font-weight: 600;
+        color: #171717;
+        margin-bottom: 16px;
+      }
+
+      .subheading {
+        text-align: center;
+        font-size: 20px;
+        font-weight: 500; /* Lighter font weight */
+        color: #171717;
+        margin-bottom: 12px;
+      }
+
+      .text {
+        text-align: center;
+        font-size: 16px;
+        line-height: 1.5;
+        color: #171717;
+        margin-bottom: 24px;
+      }
+
+      .info-box {
+        background-color: #fafafa;
+        border: 1px dashed #e5e5e5;
+        border-radius: 8px;
+        padding: 16px;
+        text-align: left;
+        margin-bottom: 24px;
+      }
+
+      .info-item {
+        font-size: 14px;
+        line-height: 24px;
+        font-weight: 600;
+        color: #171717;
+      }
+
+      .info-value {
+        font-size: 14px;
+        line-height: 24px;
+        color: #333;
+        word-break: break-word;
+      }
+
+      .cta-button {
+        display: block;
+        width: fit-content;
+        margin: 24px auto;
+        padding: 12px 24px;
+        background-color: #171717;
+        color: #ffffff !important;
+        font-size: 16px;
+        font-weight: 600;
+        border-radius: 8px;
+        text-align: center;
+        text-decoration: none !important;
+        border: none;
+      }
+
+      .footer {
+        text-align: center;
+        font-size: 12px;
+        color: #a3a3a3;
+        margin-top: 24px;
+      }
+
+      .footer a {
+        color: #1a73e8;
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="email-container">
+      <!-- Logo -->
+      <div class="email-header">
+        <a href="{{ home_url | escape }}">
+          <img alt="MRKT Logo" height="70" src="https://mrkt-server-a240deff7152.herokuapp.com/images/logo.png" style="margin:0 auto;display:block;outline:none;border:none;text-decoration:none;" />
+        </a>
+      </div>
+
+      <!-- Heading -->
+      <h1 class="heading">Verify Your Account</h1>
+
+      <hr class="divider" />
+
+      <!-- Welcome Message -->
+      <div style="text-align: center;">
+        <h2 class="subheading">We're excited to have you on board!</h2>
+        <p class="text">
+          Over the next few days, you'll receive exclusive insights on how MRKT is transforming the industry and giving traders a data-driven edge.
+        </p>
+        <p class="text">
+          Stay tuned for actionable strategies, market trends, and tools designed to keep you ahead of the game.
+        </p>
+      </div>
+
+      <!-- Message -->
+      <p class="text">
+        To activate your account, please verify your email by clicking the button below.
+      </p>
+
+      <!-- Account Information -->
+      <div class="info-box">
+        <p class="info-item">Account:</p>
+        <p class="info-value">{{ user.email | escape }}</p>
+
+        <hr class="divider" />
+
+        <p class="info-item">Verification Link:</p>
+        <p class="info-value">
+          <a href="{{ url | escape }}" target="_blank">{{ url | escape }}</a>
+        </p>
+      </div>
+
+      <!-- CTA Button -->
+      <a href="{{ url | escape }}" class="cta-button">Verify Your Account</a>
+
+      <!-- Support Note -->
+      <p class="text">
+        If you experience any issues, reply to this email and our team will be happy to assist.
+      </p>
+
+      <hr class="divider" />
+
+      <!-- Footer -->
+      <p class="footer">
+        You're receiving this email because you have an account with
+        <strong>{{ friendly_name | escape }}</strong>. If you're unsure why you're receiving this,
+        please contact us
+        {% if support_url != blank %}
+        through our
+        <a href="{{ support_url | escape }}" target="_blank">Support Center</a>
+        {% endif %}.
+      </p>
+    </div>
+  </body>
+</html>
