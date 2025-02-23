@@ -124,7 +124,7 @@ const IntroSection = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => {
-                window.open("https://app.mrktedge.ai/auth", "_blank");
+                window.open("https://app.mrktedge.ai/auth");
               }}
             >
               Power up your trading with AI

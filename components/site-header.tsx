@@ -66,14 +66,12 @@ export function SiteHeader({
           <div className="flex items-center gap-4">
             <a
               href="https://x.com/MRKT_AI"
-              target="_blank"
               className="text-white/70 hover:text-white transition-colors"
             >
               <Twitter className="h-5 w-5" />
             </a>
             <a
               href="https://instagram.com/mrkt_ai"
-              target="_blank"
               className="text-white/70 hover:text-white transition-colors"
             >
               <Instagram className="h-5 w-5" />
@@ -81,7 +79,6 @@ export function SiteHeader({
             <Link
               className="text-sm font-medium px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-md hover:from-violet-500 hover:to-indigo-500 transition-all"
               href="https://app.mrktedge.ai/auth"
-              target="_blank"
             >
               Unlock MRKT
             </Link>
