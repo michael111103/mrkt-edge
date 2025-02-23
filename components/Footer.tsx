@@ -24,12 +24,20 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              {["Features", "Partners", "Pricing", "Contact"].map(
+              {["Features", "Affiliates", "Pricing", "Contact"].map(
                 (item, index) => (
                   <li key={index}>
                     <a
-                      href="#"
+                      href={
+                        item === "Affiliates"
+                          ? "https://mrkt.tolt.io/onboarding"
+                          : "#"
+                      }
                       onClick={(e) => {
+                        if (item === "Affiliates") {
+                          // Don't prevent default for Affiliates to allow external navigation
+                          return;
+                        }
                         e.preventDefault();
                         handleNavClick(item);
                       }}
@@ -61,7 +69,6 @@ const Footer: React.FC = () => {
               <li>
                 <a
                   href="https://x.com/MRKT_AI"
-                  target="_blank"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   Twitter
@@ -70,7 +77,6 @@ const Footer: React.FC = () => {
               <li>
                 <a
                   href="https://instagram.com/mrkt_ai"
-                  target="_blank"
                   className="text-gray-400 hover:text-white transition-colors"
                 >
                   Instagram

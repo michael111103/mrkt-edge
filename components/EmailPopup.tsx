@@ -11,7 +11,7 @@ export function EmailPopup() {
   const [hasOpenedThisSession, setHasOpenedThisSession] = useState(false);
 
   useEffect(() => {
-    const fromEmail = searchParams.get("email") === "true";
+    const fromEmail = searchParams?.get("email") === "true";
 
     if (fromEmail || hasOpenedThisSession || isOpen) {
       return;
@@ -20,7 +20,7 @@ export function EmailPopup() {
     const timer = setTimeout(() => {
       setIsOpen(true);
       setHasOpenedThisSession(true);
-    }, 1500);
+    }, 2500);
 
     // Add event listener to handle beforeunload instead of mouseleave
     const handleBeforeUnload = () => {
