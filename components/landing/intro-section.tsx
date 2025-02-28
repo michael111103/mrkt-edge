@@ -117,14 +117,14 @@ const IntroSection = () => {
           {/* Call to action button */}
           <div className="mb-8">
             <motion.button
-              className="inline-flex items-center justify-center px-6 py-3 text-sm font-medium transition-colors rounded-full
+              className="inline-flex items-center justify-center px-6 py-3 text-md font-medium transition-colors rounded-full
                 bg-gradient-to-r from-violet-600 to-blue-600 dark:from-violet-500 dark:to-blue-500
                 text-white hover:opacity-90
                 shadow-lg shadow-violet-500/25"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => {
-                window.open("https://app.mrktedge.ai/auth");
+                window.location.href = "https://app.mrktedge.ai/auth";
               }}
             >
               Power up your trading with AI
