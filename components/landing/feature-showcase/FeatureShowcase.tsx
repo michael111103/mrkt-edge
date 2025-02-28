@@ -240,7 +240,6 @@ export default function FeatureShowcase() {
                         <div className="w-full h-full">
                           {feature.video ? (
                             <video
-                              autoPlay
                               muted
                               loop
                               playsInline
@@ -253,28 +252,33 @@ export default function FeatureShowcase() {
                               poster={feature.image || undefined}
                               ref={(el) => {
                                 if (el) {
-                                  const playVideo = () => {
-                                    el.play().catch((error) => {
-                                      console.log("Autoplay prevented:", error);
-                                      // Retry play on user interaction
-                                      document.addEventListener(
-                                        "click",
-                                        () => {
-                                          el.play().catch(() => {});
-                                        },
-                                        { once: true }
-                                      );
-                                    });
-                                  };
+                                  if (activeFeature === index) {
+                                    const playVideo = () => {
+                                      el.play().catch((error) => {
+                                        console.log(
+                                          "Autoplay prevented:",
+                                          error
+                                        );
+                                        document.addEventListener(
+                                          "click",
+                                          () => {
+                                            el.play().catch(() => {});
+                                          },
+                                          { once: true }
+                                        );
+                                      });
+                                    };
 
-                                  if (el.readyState >= 2) {
-                                    // Has enough data to play
-                                    playVideo();
+                                    if (el.readyState >= 2) {
+                                      playVideo();
+                                    } else {
+                                      el.addEventListener(
+                                        "loadeddata",
+                                        playVideo
+                                      );
+                                    }
                                   } else {
-                                    el.addEventListener(
-                                      "loadeddata",
-                                      playVideo
-                                    );
+                                    el.pause();
                                   }
                                 }
                               }}
