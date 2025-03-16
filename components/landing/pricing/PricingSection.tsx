@@ -4,7 +4,7 @@ import {
   CardContent,
   CardFooter,
   CardHeader,
-  CardTitle,
+  CardDescription,
 } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { ArrowRight, Check } from "lucide-react";
@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 const pricingOptions = [
   {
     name: (
-      <div className="flex items-center gap-2 h-11">
+      <div className="flex items-center gap-2 min-h-[44px]">
         <span className="text-white text-lg font-bold">PRO</span>
       </div>
     ),
@@ -26,75 +26,15 @@ const pricingOptions = [
     description:
       "Access real-time market data and AI-powered insights to make smarter financial decisions.",
     features: [
-      "Real-Time Market Headlines",
-      "AI-Powered Financial Insights",
-      "Volume & Volatility Alerts",
-      "AI-Powered Economic Calendar",
-      "Real-Time Market Data Access",
-    ],
-  },
-  {
-    name: (
-      <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2 sm:gap-3">
-        <span className="text-white text-lg font-bold">PRO</span>
-        <div className="relative group">
-          <span className="text-white text-sm sm:text-base font-semibold bg-green-500/70 px-2 py-1.5 rounded-md whitespace-nowrap">
-            Capital Hungry Members Discount
-          </span>
-          <div className="absolute bottom-full left-1/2 transform -translate-x-1/2 mb-2 w-[280px] sm:w-72 opacity-0 group-hover:opacity-100 transition-opacity duration-200 z-10">
-            <div className="relative">
-              <div className="bg-black border border-zinc-800 rounded-lg p-3 text-sm text-zinc-300 shadow-xl backdrop-blur-sm">
-                We have partnered with{" "}
-                <a
-                  href="https://www.capitalhungry.com"
-                  className="text-violet-400 hover:text-violet-300 transition-colors"
-                >
-                  Capital Hungry
-                </a>
-                , an industry leader in market research education, to provide
-                their members an exclusive discount
-                <div className="absolute w-3 h-3 bg-black border-r border-b border-zinc-800 transform rotate-45 left-1/2 -translate-x-1/2 -bottom-1.5"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    ),
-    price: "$24.99",
-    yearlyPrice: "$249.99",
-    description:
-      "Get the same powerful financial intelligence tools at a special rate for Capital Hungry members.",
-    features: [
-      "Real-Time Market Headlines",
-      "AI-Powered Financial Insights",
-      "Volume & Volatility Alerts",
-      "AI-Powered Economic Calendar",
-      "Real-Time Market Data Access",
+      "Personalized AI-Powered Marktet Analysis",
+      "Real-Time Market Sentiment",
+      "Live Market Headlines & News",
+      "AI-Enhanced Economic Calendar",
+      "Global Market Dashboards",
+      "Advanced Stock Research Tools",
     ],
   },
 ];
-
-const ShinyButton = ({
-  className,
-  children,
-}: {
-  className?: string;
-  children: React.ReactNode;
-}) => {
-  return (
-    <div
-      className={cn(
-        "relative inline-flex overflow-hidden rounded-full p-[1px]",
-        className
-      )}
-    >
-      <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#06b6d4_0%,#818cf8_50%,#06b6d4_100%)]" />
-      <div className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-slate-950/90 px-3 py-1 text-xs font-medium text-white backdrop-blur-3xl">
-        {children}
-      </div>
-    </div>
-  );
-};
 
 const GradientButton = ({
   children,
@@ -132,7 +72,7 @@ const GradientButton = ({
 };
 
 export default function PricingSection() {
-  const [isYearly, setIsYearly] = useState(false);
+  const [isYearly, setIsYearly] = useState(true);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
 
@@ -172,78 +112,102 @@ export default function PricingSection() {
         variants={containerVariants}
         className="container mx-auto max-w-5xl"
       >
-        <motion.div
-          variants={itemVariants}
-          className="mt-5 flex items-center justify-center"
-        >
-          <div className="inline-flex items-center justify-center rounded-full border border-zinc-800 bg-black">
-            <span
-              className={`px-4 py-2 font-bold ${
-                !isYearly ? "" : "text-muted-foreground"
-              }`}
-            >
-              Monthly
-            </span>
-            <Switch checked={isYearly} onCheckedChange={setIsYearly} />
-            <span
-              className={`px-4 py-2 font-bold ${
-                isYearly ? "" : "text-muted-foreground"
-              }`}
-            >
-              Yearly
-            </span>
-            <ShinyButton className="mr-2">
-              <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
-                2 months free
+        <motion.div variants={itemVariants}>
+          <div className="flex items-center justify-center mb-6">
+            <div className="inline-flex items-center rounded-full border border-zinc-800 bg-black px-2 py-1">
+              <span
+                className={`px-2 py-1 text-sm font-medium transition-colors ${
+                  !isYearly ? "text-white" : "text-zinc-500"
+                }`}
+              >
+                Monthly
               </span>
-            </ShinyButton>
+              <Switch
+                checked={isYearly}
+                onCheckedChange={setIsYearly}
+                className={cn(
+                  "mx-1",
+                  "data-[state=checked]:bg-green-500",
+                  "data-[state=unchecked]:bg-zinc-700"
+                )}
+              />
+              <span
+                className={`px-2 py-1 text-sm font-medium transition-colors ${
+                  isYearly ? "text-white" : "text-zinc-500"
+                }`}
+              >
+                Annual
+              </span>
+            </div>
+            {isYearly && (
+              <span className="ml-2 inline-flex items-center rounded-full bg-green-500/20 px-2 py-1 text-xs font-medium text-green-500">
+                Save 17%
+              </span>
+            )}
           </div>
         </motion.div>
-        <div className="mx-auto grid gap-6 px-10 py-8 lg:grid-cols-2">
+
+        <div className="mx-auto max-w-lg px-4">
           {pricingOptions.map((option, index) => (
-            <motion.div key={index} variants={itemVariants} className="h-full">
-              <Card className="flex h-full flex-col shadow-none border-zinc-800/50 hover:border-zinc-700/50 transition-all duration-300 bg-[#0A0A0A] backdrop-blur-sm hover:shadow-lg hover:shadow-cyan-950/10">
-                <CardHeader>
-                  <CardTitle className="min-h-[44px]">{option.name}</CardTitle>
-                  <p className="text-zinc-400 min-h-[48px] group-hover:text-zinc-300 transition-colors duration-300">
-                    {option.description}
-                  </p>
+            <motion.div key={index} variants={itemVariants}>
+              <Card className="w-full flex h-full flex-col shadow-xl border border-zinc-800 hover:border-cyan-500/30 transition-all duration-300 bg-[#0a0a0a] backdrop-blur-sm hover:shadow-2xl hover:shadow-cyan-500/10 rounded-xl overflow-hidden mb-6">
+                <div className="bg-gradient-to-r from-cyan-500/10 to-violet-500/10 py-2 text-center">
+                  <span className="text-xs font-semibold text-cyan-400 uppercase tracking-wider">
+                    Premium Plan
+                  </span>
+                </div>
+
+                <CardHeader className="text-center pt-4 pb-2 px-4">
+                  {/* <CardDescription className="text-zinc-200 text-sm font-medium">
+                    AI market insights to elevate your trading
+                  </CardDescription> */}
                 </CardHeader>
-                <CardContent className="flex-grow">
-                  <div className="text-3xl font-bold text-white/90 transition-colors duration-300 group-hover:text-white">
-                    {isYearly ? option.yearlyPrice : option.price}
-                    <span className="text-sm font-medium text-zinc-500 ml-1">
-                      USD
-                    </span>
-                    <span className="text-sm font-medium text-zinc-500">
-                      {isYearly ? "/year" : "/month"}
-                    </span>
+
+                <CardContent className="space-y-4 px-4">
+                  <div className="text-center">
+                    <div className="flex items-center justify-center">
+                      <span className="text-4xl font-bold bg-gradient-to-r from-cyan-400 to-violet-400 bg-clip-text text-transparent">
+                        {isYearly ? "$41.67" : option.price}
+                      </span>
+                      <span className="text-zinc-300 ml-1 text-base">
+                        /month
+                      </span>
+                    </div>
+                    {isYearly && (
+                      <p className="text-sm text-zinc-300 mt-1 font-medium">
+                        Billed annually ({option.yearlyPrice}/year)
+                      </p>
+                    )}
                   </div>
-                  <ul className="mt-4 space-y-2">
-                    {option.features.map((feature, featureIndex) => (
-                      <li
-                        key={featureIndex}
-                        className="flex items-center text-zinc-400 group-hover:text-zinc-300 transition-colors duration-300"
-                      >
-                        <Check className="mr-2 h-4 w-4 text-cyan-500 flex-shrink-0" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
+
+                  <div className="border-t border-zinc-800/30 pt-4">
+                    <ul className="space-y-4">
+                      {option.features.map((feature, featureIndex) => (
+                        <li
+                          key={featureIndex}
+                          className="flex items-start group"
+                        >
+                          <div className="h-5 w-5 rounded-full bg-cyan-400/10 flex items-center justify-center mr-2 group-hover:bg-cyan-500/20 transition-colors duration-200 mt-0.5">
+                            <Check className="h-3 w-3 text-green-500 shrink-0" />
+                          </div>
+                          <span className="text-zinc-200 text-sm group-hover:text-white transition-colors duration-200">
+                            {feature}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </CardContent>
-                <CardFooter className="mt-auto">
+
+                <CardFooter className="px-4 pb-6 pt-6">
                   <GradientButton
                     onClick={() => {
-                      const isCapitalHungry =
-                        option.name.props.children[1] !== undefined;
-                      const route = isCapitalHungry
-                        ? "/capital-hungry"
-                        : "/auth";
                       const planType = isYearly ? "annual" : "monthly";
-                      window.location.href = `https://app.mrktedge.ai/${route}?plan=${planType}`;
+                      window.location.href = `https://app.mrktedge.ai/auth?plan=${planType}`;
                     }}
+                    className="bg-gradient-to-r from-cyan-500 to-violet-500 hover:from-cyan-600 hover:to-violet-600 rounded-lg py-3 text-sm"
                   >
-                    Choose Plan
+                    Access MRKT now
                   </GradientButton>
                 </CardFooter>
               </Card>
