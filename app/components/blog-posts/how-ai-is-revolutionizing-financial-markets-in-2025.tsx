@@ -78,7 +78,7 @@ export const AIRevolutionizingMarketsPost = () => {
           navigate the complexities of the financial markets with confidence.
           From predictive analytics to real-time decision-making, AI is
           unlocking new levels of efficiency, accuracy, and insight. In this
-          blog, we'll explore how AI is revolutionizing financial market
+          blog, we&apos;ll explore how AI is revolutionizing financial market
           analysis and what it means for the future of investing.
         </p>
 
@@ -126,8 +126,8 @@ export const AIRevolutionizingMarketsPost = () => {
             />
           </div>
           <figcaption className="mt-6 text-sm text-zinc-500 text-center">
-            MRKT's advanced predictive analytics dashboard showing market trend
-            forecasting and analysis
+            MRKT&apos;s advanced predictive analytics dashboard showing market
+            trend forecasting and analysis
           </figcaption>
         </figure>
 
@@ -175,7 +175,7 @@ export const AIRevolutionizingMarketsPost = () => {
             />
           </div>
           <figcaption className="mt-6 text-sm text-zinc-500 text-left">
-            MRKT's real-time news analysis dashboard showing instant market
+            MRKT&apos;s real-time news analysis dashboard showing instant market
             updates and AI-powered insights
           </figcaption>
         </figure>
@@ -236,7 +236,7 @@ export const AIRevolutionizingMarketsPost = () => {
             </div>
           </div>
           <figcaption className="mt-6 text-sm text-zinc-500 text-left">
-            MRKT's comprehensive sentiment analysis tools showing real-time
+            MRKT&apos;s comprehensive sentiment analysis tools showing real-time
             market sentiment (left) and technical analysis (right)
           </figcaption>
         </figure>
@@ -307,8 +307,8 @@ export const AIRevolutionizingMarketsPost = () => {
             />
           </div>
           <figcaption className="mt-6 text-sm text-zinc-500 text-left">
-            MRKT's personalized investment dashboard showing tailored portfolio
-            recommendations and dynamic adjustments
+            MRKT&apos;s personalized investment dashboard showing tailored
+            portfolio recommendations and dynamic adjustments
           </figcaption>
         </figure>
 
@@ -319,7 +319,7 @@ export const AIRevolutionizingMarketsPost = () => {
         </h2>
 
         <p className="text-zinc-300">
-          At MRKT, we're at the forefront of this AI revolution. Our
+          At MRKT, we&apos;re at the forefront of this AI revolution. Our
           cutting-edge AI solutions empower investors and institutions to
           navigate the complexities of financial markets with confidence. From
           predictive analytics to real-time insights, our tools are designed to
@@ -359,7 +359,7 @@ export const AIRevolutionizingMarketsPost = () => {
 
         <p className="text-zinc-300">
           Ready to revolutionize your approach to market analysis? Explore
-          MRKT's AI-driven solutions today and stay ahead of the curve.
+          MRKT&apos;s AI-driven solutions today and stay ahead of the curve.
         </p>
 
         <figure className="mt-12">
@@ -375,8 +375,8 @@ export const AIRevolutionizingMarketsPost = () => {
             />
           </div>
           <figcaption className="mt-6 text-sm text-zinc-500 text-left">
-            MRKT's comprehensive equities dashboard showcasing our AI-powered
-            market analysis capabilities
+            MRKT&apos;s comprehensive equities dashboard showcasing our
+            AI-powered market analysis capabilities
           </figcaption>
         </figure>
 

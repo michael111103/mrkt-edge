@@ -36,8 +36,8 @@ export default function BlogPage() {
               <p className="text-zinc-400 line-clamp-2">
                 Discover how AI is transforming financial markets with
                 predictive analytics, real-time processing, and sentiment
-                analysis. Learn how MRKT's cutting-edge AI solutions are shaping
-                the future of investing.
+                analysis. Learn how MRKT&apos;s cutting-edge AI solutions are
+                shaping the future of investing.
               </p>
             </div>
           </Link>
