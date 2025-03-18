@@ -25,14 +25,14 @@ export default function BlogPage() {
               />
             </div>
             <div className="space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="text-sm text-zinc-500">February 5, 2024</span>
-                <span className="text-zinc-700">•</span>
-                <span className="text-sm text-zinc-500">5 min read</span>
-              </div>
               <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors">
                 How AI is Revolutionizing Financial Markets in 2025
               </h2>
+              <div className="flex items-center gap-2">
+                <span className="text-md text-zinc-400">March 17th, 2025</span>
+                <span className="text-zinc-700">•</span>
+                <span className="text-md text-zinc-400">5 min read</span>
+              </div>
               <p className="text-zinc-400 line-clamp-2">
                 Discover how AI is transforming financial markets with
                 predictive analytics, real-time processing, and sentiment

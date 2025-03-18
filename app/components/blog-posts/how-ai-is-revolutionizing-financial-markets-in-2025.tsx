@@ -138,9 +138,9 @@ export const AIRevolutionizingMarketsPost = () => {
         </h2>
 
         <p className="text-zinc-300">
-          In today's fast-paced financial markets, timing is everything. AI
+          In today&apos;s fast-paced financial markets, timing is everything. AI
           enables real-time data processing, allowing investors to react to
-          market changes instantly. Whether it's a sudden price drop or a
+          market changes instantly. Whether it&apos;s a sudden price drop or a
           breaking news event, AI-powered systems can analyze and interpret data
           in milliseconds.
         </p>
@@ -166,7 +166,7 @@ export const AIRevolutionizingMarketsPost = () => {
           <div className="relative w-full aspect-[16/9] md:h-[500px] md:aspect-auto">
             <Image
               src="/live_news.png"
-              alt="MRKT's Real-Time News Analysis Dashboard"
+              alt="MRKT's Real-Time Market Headlines"
               fill
               className="object-contain"
               sizes="100vw"
@@ -183,7 +183,7 @@ export const AIRevolutionizingMarketsPost = () => {
         <hr className="border-zinc-800" />
 
         <h2 className="text-2xl font-semibold text-white mt-8 mb-4">
-          Sentiment Analysis: Understanding the "Why"
+          Sentiment Analysis: Understanding the &ldquo;Why&rdquo;
         </h2>
 
         <p className="text-zinc-300">
@@ -203,7 +203,7 @@ export const AIRevolutionizingMarketsPost = () => {
             before they impact prices.
           </li>
           <li>
-            This capability is vital for proactive decision-making. MRKT's
+            This capability is vital for proactive decision-making. MRKT&apos;s
             market sentiment feature offers a real-time snapshot of market
             sentiment, combining macro and technical analysis to give users an
             edge
@@ -249,9 +249,9 @@ export const AIRevolutionizingMarketsPost = () => {
 
         <p className="text-zinc-300">
           Risk management is a cornerstone of successful investing. Volatility
-          is inevitable—but losses don't have to be. AI enhances risk management
-          by identifying vulnerabilities and simulating scenarios that human
-          analysts might overlook.
+          is inevitable—but losses don&apos;t have to be. AI enhances risk
+          management by identifying vulnerabilities and simulating scenarios
+          that human analysts might overlook.
         </p>
 
         <h3 className="text-xl font-medium text-white">The MRKT Approach:</h3>
@@ -350,11 +350,11 @@ export const AIRevolutionizingMarketsPost = () => {
 
         <p className="text-zinc-300">
           The integration of AI into financial market analysis is no longer a
-          luxury—it's a necessity. As we move further into 2025, investors and
-          institutions that embrace AI will gain a competitive edge, while those
-          that resist risk being left behind. At MRKT, we're committed to
-          helping you harness the power of AI to make smarter, faster, and more
-          informed decisions.
+          luxury—it&apos;s a necessity. As we move further into 2025, investors
+          and institutions that embrace AI will gain a competitive edge, while
+          those that resist risk being left behind. At MRKT, we&apos;re
+          committed to helping you harness the power of AI to make smarter,
+          faster, and more informed decisions.
         </p>
 
         <p className="text-zinc-300">
