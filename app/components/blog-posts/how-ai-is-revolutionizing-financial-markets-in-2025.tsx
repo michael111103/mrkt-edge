@@ -1,15 +1,47 @@
 import Image from "next/image";
 import Footer from "@/components/Footer";
-import Head from "next/head";
+import { Metadata } from "next";
+
+const blogTitle = "How AI is Revolutionizing Financial Markets in 2025";
+const blogDescription =
+  "Discover how artificial intelligence is transforming financial markets in 2025. Learn about predictive analytics, real-time data processing, and sentiment analysis in trading.";
+const blogUrl =
+  "https://www.mrktedge.ai/blog/how-ai-is-revolutionizing-financial-markets-in-2025";
+const previewImage = "https://www.mrktedge.ai/ai_in_markets.png";
+
+export const metadata: Metadata = {
+  title: `${blogTitle} | MRKT`,
+  description: blogDescription,
+  openGraph: {
+    type: "article",
+    title: blogTitle,
+    description: blogDescription,
+    url: blogUrl,
+    images: [
+      {
+        url: previewImage,
+        width: 1200,
+        height: 630,
+        alt: blogTitle,
+      },
+    ],
+    siteName: "MRKT",
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@MRKT_AI",
+    creator: "@MRKT_AI",
+    title: blogTitle,
+    description: blogDescription,
+    images: [previewImage],
+  },
+  authors: [{ name: "MRKT Research Team" }],
+  alternates: {
+    canonical: blogUrl,
+  },
+};
 
 export const AIRevolutionizingMarketsPost = () => {
-  const blogTitle = "How AI is Revolutionizing Financial Markets in 2025";
-  const blogDescription =
-    "Discover how artificial intelligence is transforming financial markets in 2025. Learn about predictive analytics, real-time data processing, and sentiment analysis in trading.";
-  const blogUrl =
-    "https://www.mrktedge.ai/blog/how-ai-is-revolutionizing-financial-markets-in-2025";
-  const previewImage = "https://www.mrktedge.ai/ai_in_markets.png";
-
   const handleShare = (platform: string) => {
     const text = encodeURIComponent(blogTitle);
     const url = encodeURIComponent(blogUrl);
@@ -25,34 +57,6 @@ export const AIRevolutionizingMarketsPost = () => {
 
   return (
     <>
-      <Head>
-        <title>{blogTitle} | MRKT</title>
-        <meta name="description" content={blogDescription} />
-
-        {/* Open Graph / Facebook */}
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content={blogTitle} />
-        <meta property="og:description" content={blogDescription} />
-        <meta property="og:url" content={blogUrl} />
-        <meta property="og:image" content={previewImage} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
-        <meta property="og:site_name" content="MRKT" />
-
-        {/* Twitter */}
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:site" content="@MRKT_AI" />
-        <meta name="twitter:creator" content="@MRKT_AI" />
-        <meta name="twitter:title" content={blogTitle} />
-        <meta name="twitter:description" content={blogDescription} />
-        <meta name="twitter:image" content={previewImage} />
-
-        {/* Additional SEO */}
-        <meta name="author" content="MRKT Research Team" />
-        <meta name="robots" content="index, follow" />
-        <link rel="canonical" href={blogUrl} />
-      </Head>
-
       <div className="space-y-8 text-zinc-300 -mt-12">
         <h1 className="text-4xl font-normal mb-2 text-white">
           How AI is Revolutionizing Financial Markets in 2025
