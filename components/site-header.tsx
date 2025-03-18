@@ -10,6 +10,10 @@ const navigation = [
     href: "#features",
   },
   {
+    name: "Blogs",
+    href: "/blog",
+  },
+  {
     name: "Testimonials",
     href: "#testimonials",
   },
@@ -41,26 +45,36 @@ export function SiteHeader({
           </Link>
 
           <nav className="hidden md:flex items-center gap-6">
-            {navigation.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                className="text-md font-medium text-white/70 hover:text-white transition-colors"
-                onClick={(e) => {
-                  e.preventDefault();
-                  if (onNavigate) {
-                    onNavigate(item.href);
-                  } else {
-                    const element = document.querySelector(item.href);
-                    if (element) {
-                      element.scrollIntoView({ behavior: "smooth" });
+            {navigation.map((item) =>
+              item.href.startsWith("#") ? (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-md font-medium text-white/70 hover:text-white transition-colors"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    if (onNavigate) {
+                      onNavigate(item.href);
+                    } else {
+                      const element = document.querySelector(item.href);
+                      if (element) {
+                        element.scrollIntoView({ behavior: "smooth" });
+                      }
                     }
-                  }
-                }}
-              >
-                {item.name}
-              </a>
-            ))}
+                  }}
+                >
+                  {item.name}
+                </a>
+              ) : (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  className="text-md font-medium text-white/70 hover:text-white transition-colors"
+                >
+                  {item.name}
+                </Link>
+              )
+            )}
           </nav>
 
           <div className="flex items-center gap-4">
