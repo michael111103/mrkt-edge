@@ -1,6 +1,7 @@
+"use client";
+
 import Image from "next/image";
 import Footer from "@/components/Footer";
-import { Metadata } from "next";
 
 const blogTitle = "How AI is Revolutionizing Financial Markets in 2025";
 const blogDescription =
@@ -8,38 +9,6 @@ const blogDescription =
 const blogUrl =
   "https://www.mrktedge.ai/blog/how-ai-is-revolutionizing-financial-markets-in-2025";
 const previewImage = "https://www.mrktedge.ai/ai_in_markets.png";
-
-export const metadata: Metadata = {
-  title: `${blogTitle} | MRKT`,
-  description: blogDescription,
-  openGraph: {
-    type: "article",
-    title: blogTitle,
-    description: blogDescription,
-    url: blogUrl,
-    images: [
-      {
-        url: previewImage,
-        width: 1200,
-        height: 630,
-        alt: blogTitle,
-      },
-    ],
-    siteName: "MRKT",
-  },
-  twitter: {
-    card: "summary_large_image",
-    site: "@MRKT_AI",
-    creator: "@MRKT_AI",
-    title: blogTitle,
-    description: blogDescription,
-    images: [previewImage],
-  },
-  authors: [{ name: "MRKT Research Team" }],
-  alternates: {
-    canonical: blogUrl,
-  },
-};
 
 export const AIRevolutionizingMarketsPost = () => {
   const handleShare = (platform: string) => {
@@ -57,10 +26,8 @@ export const AIRevolutionizingMarketsPost = () => {
 
   return (
     <>
-      <div className="space-y-8 text-zinc-300 -mt-12">
-        <h1 className="text-4xl font-normal mb-2 text-white">
-          How AI is Revolutionizing Financial Markets in 2025
-        </h1>
+      <div className="space-y-8 text-zinc-300">
+        <h1 className="text-4xl font-normal mb-2 text-white">{blogTitle}</h1>
         <p className="text-sm text-zinc-500 text-left">March 17th, 2025</p>
 
         <div className="relative w-full aspect-[16/9] mb-8">
