@@ -75,7 +75,7 @@ export function SiteHeader({
             {navigation.map((item) =>
               item.href.startsWith("#") ? (
                 item.name === "Updates" ? (
-                  // ✅ Changelog uses <Link> for new page navigation
+                  //  Changelog uses <Link> for new page navigation
                   <Link
                     key={item.name}
                     href={item.href}
