@@ -8,10 +8,6 @@ import posthog from "posthog-js";
 
 const navigation = [
   {
-    name: "Testimonials",
-    href: "#testimonials",
-  },
-  {
     name: "Features",
     href: "#features",
   },
@@ -25,12 +21,16 @@ const navigation = [
     href: "#faq",
   },
   {
+    name: "Contact",
+    href: "#contact",
+  },
+  {
     name: "Blogs",
     href: "/blog",
   },
   {
-    name: "Contact",
-    href: "#faq",
+    name: "Updates",
+    href: "/updates",
   },
 ];
 

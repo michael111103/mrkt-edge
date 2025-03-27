@@ -11,14 +11,7 @@ const navigation = [
     name: "Features",
     href: "#features",
   },
-  {
-    name: "Blogs",
-    href: "/blog",
-  },
-  {
-    name: "Testimonials",
-    href: "#testimonials",
-  },
+
   {
     name: "Pricing",
     href: "#pricing",
@@ -26,6 +19,18 @@ const navigation = [
   {
     name: "FAQ",
     href: "#faq",
+  },
+  {
+    name: "Contact",
+    href: "#faq",
+  },
+  {
+    name: "Blogs",
+    href: "/blog",
+  },
+  {
+    name: "Updates",
+    href: "/updates",
   },
 ];
 
@@ -69,17 +74,28 @@ export function SiteHeader({
           <nav className="hidden md:flex items-center gap-6">
             {navigation.map((item) =>
               item.href.startsWith("#") ? (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  className="text-md font-medium text-white/70 hover:text-white transition-colors"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item);
-                  }}
-                >
-                  {item.name}
-                </a>
+                item.name === "Updates" ? (
+                  // ✅ Changelog uses <Link> for new page navigation
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    className="text-md font-medium text-white/70 hover:text-white transition-colors"
+                  >
+                    {item.name}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    className="text-md font-medium text-white/70 hover:text-white transition-colors"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item);
+                    }}
+                  >
+                    {item.name}
+                  </a>
+                )
               ) : (
                 <Link
                   key={item.name}
@@ -93,18 +109,6 @@ export function SiteHeader({
           </nav>
 
           <div className="flex items-center gap-4">
-            <a
-              href="https://x.com/MRKT_AI"
-              className="text-white/70 hover:text-white transition-colors"
-            >
-              <Twitter className="h-5 w-5" />
-            </a>
-            <a
-              href="https://instagram.com/mrkt_ai"
-              className="text-white/70 hover:text-white transition-colors"
-            >
-              <Instagram className="h-5 w-5" />
-            </a>
             <button
               className="text-sm font-medium px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-md hover:from-violet-500 hover:to-indigo-500 transition-all"
               onClick={() => redirectToAuth({ cta: "header_cta" })}

@@ -51,6 +51,12 @@ function NavBar({ className, navItems }: NavBarProps) {
           contactSection.scrollIntoView({ behavior: "smooth" });
         }
         break;
+        case "Changelog":
+          const changelogSection = document.getElementById("contact-section");
+          if (changelogSection) {
+            changelogSection.scrollIntoView({ behavior: "smooth" });
+          }
+          break;
     }
   };
 
