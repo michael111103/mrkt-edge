@@ -10,6 +10,11 @@ import { cn } from "@/lib/utils";
 
 const tabs = [
   {
+    id: "home",
+    label: "Home",
+    image: "/mrkt_view.png",
+  },
+  {
     id: "currencies",
     label: "Currencies",
     image: "/currencies_dashboard_feb_2025_2.png",
