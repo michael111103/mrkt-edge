@@ -30,8 +30,8 @@ export default function PrivacyPage() {
                 Introduction
               </h2>
               <p className="leading-relaxed">
-                MRKT Technologies Inc. ("us", "we", or "our") operates the
-                website
+                MRKT Technologies Inc. (&ldquo;us&rdquo;, &ldquo;we&rdquo;, or
+                &ldquo;our&rdquo;) operates the website
                 <a
                   href="https://www.mrktedge.ai"
                   className="text-blue-400 hover:text-blue-300"
@@ -40,7 +40,7 @@ export default function PrivacyPage() {
                   www.mrktedge.ai
                 </a>{" "}
                 and associated services, applications, or tools (hereinafter
-                referred to as the "Service").
+                referred to as the &ldquo;Service&rdquo;).
               </p>
               <p className="leading-relaxed">
                 We use your data to provide and improve the Service. By using
@@ -194,10 +194,10 @@ export default function PrivacyPage() {
               </p>
 
               <h2 className="text-2xl font-semibold text-white mt-8 mb-4">
-                Children's Privacy
+                Children&apos;s Privacy
               </h2>
               <p className="leading-relaxed">
-                We do not knowingly collect data from individuals under 18.
+                We don&apos;t knowingly collect data from individuals under 18.
               </p>
 
               <h2 className="text-2xl font-semibold text-white mt-8 mb-4">
