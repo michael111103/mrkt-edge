@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { AnnouncementBanner } from "./landing/announcement-banner";
-import { Instagram, Twitter } from "lucide-react";
+import { Instagram, Menu, Twitter, X } from "lucide-react";
+import { useState } from "react";
 
 const navigation = [
   {
@@ -32,6 +33,22 @@ export function SiteHeader({
 }: {
   onNavigate?: (href: string) => void;
 }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const handleNavClick = (item: { href: string }) => {
+    if (item.href.startsWith("#")) {
+      if (onNavigate) {
+        onNavigate(item.href);
+      } else {
+        const element = document.querySelector(item.href);
+        if (element) {
+          element.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    }
+    setMobileMenuOpen(false);
+  };
+
   return (
     <>
       {/* <AnnouncementBanner /> */}
@@ -53,14 +70,7 @@ export function SiteHeader({
                   className="text-md font-medium text-white/70 hover:text-white transition-colors"
                   onClick={(e) => {
                     e.preventDefault();
-                    if (onNavigate) {
-                      onNavigate(item.href);
-                    } else {
-                      const element = document.querySelector(item.href);
-                      if (element) {
-                        element.scrollIntoView({ behavior: "smooth" });
-                      }
-                    }
+                    handleNavClick(item);
                   }}
                 >
                   {item.name}
@@ -96,8 +106,53 @@ export function SiteHeader({
             >
               Unlock MRKT
             </Link>
+
+            {/* Mobile menu button */}
+            <button
+              type="button"
+              className="md:hidden text-white inline-flex items-center justify-center"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? (
+                <X className="h-6 w-6" />
+              ) : (
+                <Menu className="h-6 w-6" />
+              )}
+            </button>
           </div>
         </div>
+
+        {/* Mobile navigation menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden">
+            <div className="px-4 py-3 space-y-1 bg-black/95 border-t border-gray-800">
+              {navigation.map((item) => (
+                <div key={item.name} className="py-2">
+                  {item.href.startsWith("#") ? (
+                    <a
+                      href={item.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleNavClick(item);
+                      }}
+                      className="block text-base font-medium text-white hover:text-white/70 transition-colors"
+                    >
+                      {item.name}
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="block text-base font-medium text-white hover:text-white/70 transition-colors"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      {item.name}
+                    </Link>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </header>
     </>
   );
