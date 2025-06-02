@@ -4,6 +4,7 @@ import Link from "next/link";
 import { AnnouncementBanner } from "./landing/announcement-banner";
 import { Instagram, Menu, Twitter, X } from "lucide-react";
 import { useState } from "react";
+import { redirectToAuth } from "@/lib/utils";
 
 const navigation = [
   {
@@ -100,12 +101,12 @@ export function SiteHeader({
             >
               <Instagram className="h-5 w-5" />
             </a>
-            <Link
+            <button
               className="text-sm font-medium px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-md hover:from-violet-500 hover:to-indigo-500 transition-all"
-              href="https://app.mrktedge.ai/auth"
+              onClick={() => redirectToAuth({ cta: "Header CTA" })}
             >
               Unlock MRKT
-            </Link>
+            </button>
 
             {/* Mobile menu button */}
             <button

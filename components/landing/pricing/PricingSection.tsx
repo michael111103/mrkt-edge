@@ -12,7 +12,7 @@ import { useState } from "react";
 import Section from "../section";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { cn } from "@/lib/utils";
+import { cn, redirectToAuth } from "@/lib/utils";
 
 const pricingOptions = [
   {
@@ -203,7 +203,7 @@ export default function PricingSection() {
                   <GradientButton
                     onClick={() => {
                       const planType = isYearly ? "annual" : "monthly";
-                      window.location.href = `https://app.mrktedge.ai/auth?plan=${planType}`;
+                      redirectToAuth({ cta: "Pricing CTA", plan: planType });
                     }}
                     className="bg-gradient-to-r from-cyan-500 to-violet-500 hover:from-cyan-600 hover:to-violet-600 rounded-lg py-3 text-sm"
                   >
