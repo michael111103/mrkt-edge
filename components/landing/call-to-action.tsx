@@ -1,7 +1,7 @@
 "use client";
 
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import { cn, redirectToAuth } from "@/lib/utils";
 import Marquee from "@/components/magicui/marquee";
 import { motion, useAnimation, useInView } from "framer-motion";
 import {
@@ -163,9 +163,7 @@ export function CallToAction() {
                   Get institutional-grade market analysis at your fingertips
                 </p>
                 <button
-                  onClick={() => {
-                    window.location.href = "https://app.mrktedge.ai/auth";
-                  }}
+                  onClick={() => redirectToAuth({ cta: "Footer CTA" })}
                   className={cn(
                     "inline-flex items-center justify-center px-8 py-3 mt-6 text-lg font-medium text-white transition-all duration-300",
                     "bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600 hover:from-violet-500 hover:via-indigo-500 hover:to-violet-500",

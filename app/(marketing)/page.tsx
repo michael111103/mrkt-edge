@@ -25,6 +25,10 @@ if (typeof window !== "undefined") {
     loaded: (posthog) => {
       if (process.env.NODE_ENV === "development") posthog.debug(); // debug mode in development
     },
+    persistence: "localStorage+cookie",
+    cross_subdomain_cookie: true, // enable tracking across subdomains
+    secure_cookie: true,
+    capture_pageview: true,
   });
 }
 

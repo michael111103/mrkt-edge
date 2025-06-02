@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { BorderBeam } from "../magicui/border-beam";
 import Particles from "../magicui/particles";
 import { MrktBrain } from "../MrktBrain";
-import { cn } from "@/lib/utils";
+import { cn, redirectToAuth } from "@/lib/utils";
 
 const tabs = [
   {
@@ -128,9 +128,7 @@ const IntroSection = () => {
                 shadow-lg shadow-violet-500/25"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => {
-                window.location.href = "https://app.mrktedge.ai/auth";
-              }}
+              onClick={() => redirectToAuth({ cta: "Hero CTA" })}
             >
               Power up your trading with AI
               <motion.svg
