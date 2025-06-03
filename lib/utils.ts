@@ -9,13 +9,14 @@ export function cn(...inputs: ClassValue[]) {
 export function redirectToAuth({
   cta,
   plan,
-  url = "https://app.mrktedge.ai/auth",
+  url = "https://app.mrktedge.ai/auth/login",
 }: {
   cta: string
   plan?: "monthly" | "annual"
   url?: string
 }) {
   const anonymousId = posthog.get_distinct_id()
+
   if (anonymousId) {
     localStorage.setItem("ph_anonymous_id", anonymousId)
   }
@@ -25,6 +26,10 @@ export function redirectToAuth({
     plan,
   })
 
-  const target = plan ? `${url}?plan=${plan}` : url
-  window.location.href = target
+  // Build query params
+  const params = new URLSearchParams()
+  if (plan) params.set("plan", plan)
+  if (anonymousId) params.set("ph_id", anonymousId)
+
+  window.location.href = `${url}?${params.toString()}`
 }
