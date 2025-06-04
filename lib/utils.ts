@@ -9,7 +9,7 @@ export function cn(...inputs: ClassValue[]) {
 export function redirectToAuth({
   cta,
   plan,
-  url = "https://app.mrktedge.ai/auth/login",
+  url = "https://app.mrktedge.ai/auth",
 }: {
   cta: string
   plan?: "monthly" | "annual"
