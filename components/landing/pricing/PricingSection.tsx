@@ -8,11 +8,12 @@ import {
 } from "@/components/ui/card";
 import { Switch } from "@/components/ui/switch";
 import { ArrowRight, Check } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Section from "../section";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { cn, redirectToAuth } from "@/lib/utils";
+import posthog from "posthog-js";
 
 const pricingOptions = [
   {
@@ -75,7 +76,13 @@ export default function PricingSection() {
   const [isYearly, setIsYearly] = useState(true);
   const sectionRef = useRef(null);
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" });
-
+  useEffect(() => {
+    if (isInView) {
+      posthog.capture("pricing_section_viewed", {
+        isYearly,
+      });
+    }
+  }, [isInView, isYearly]);
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
