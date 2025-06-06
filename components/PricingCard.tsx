@@ -1,5 +1,6 @@
 import { motion, useInView } from "framer-motion";
-import { memo, useRef } from "react";
+import posthog from "posthog-js";
+import { memo, useEffect, useRef } from "react";
 
 interface PricingCardProps {
   title: string;
@@ -18,6 +19,17 @@ function PricingCardBase({
 }: PricingCardProps) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  useEffect(() => {
+    if (isInView) {
+      posthog.capture("pricing_card_viewed", {
+        title,
+        price,
+        isPopular,
+        isYearly,
+      });
+    }
+  }, [isInView, title, price, isPopular, isYearly]);
 
   return (
     <motion.div
