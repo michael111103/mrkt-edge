@@ -12,9 +12,8 @@ import { useEffect, useState } from "react";
 import Section from "../section";
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { cn, redirectToAuth } from "@/lib/utils";
+import { cn } from "@/lib/utils";
 import posthog from "posthog-js";
-
 const pricingOptions = [
   {
     name: (
@@ -121,7 +120,7 @@ export default function PricingSection() {
       >
         <motion.div variants={itemVariants}>
           <div className="flex items-center justify-center mb-6">
-            <div className="inline-flex items-center rounded-full border border-zinc-800 bg-black px-2 py-1">
+            <div className="ml-16 inline-flex items-center rounded-full border border-zinc-800 bg-black px-2 py-1">
               <span
                 className={`px-2 py-1 text-sm font-medium transition-colors ${
                   !isYearly ? "text-white" : "text-zinc-500"
@@ -146,15 +145,20 @@ export default function PricingSection() {
                 Annual
               </span>
             </div>
-            {isYearly && (
-              <span className="ml-2 inline-flex items-center rounded-full bg-green-500/20 px-2 py-1 text-xs font-medium text-green-500">
-                Save 17%
-              </span>
-            )}
+
+            {/* Always rendered for consistent layout */}
+            <span
+              className={cn(
+                "ml-2 inline-flex items-center rounded-full bg-green-500/20 px-2 py-1 text-xs font-medium text-green-500 transition-opacity duration-300",
+                isYearly ? "opacity-100 visible" : "opacity-0 invisible"
+              )}
+            >
+              Save 17%
+            </span>
           </div>
         </motion.div>
 
-        <div className="mx-auto max-w-lg px-4">
+        <div className="mx-auto w-[400px] max-w-lg px-4">
           {pricingOptions.map((option, index) => (
             <motion.div key={index} variants={itemVariants}>
               <Card className="w-full flex h-full flex-col shadow-xl border border-zinc-800 hover:border-cyan-500/30 transition-all duration-300 bg-[#0a0a0a] backdrop-blur-sm hover:shadow-2xl hover:shadow-cyan-500/10 rounded-xl overflow-hidden mb-6">
@@ -165,9 +169,7 @@ export default function PricingSection() {
                 </div>
 
                 <CardHeader className="text-center pt-4 pb-2 px-4">
-                  {/* <CardDescription className="text-zinc-200 text-sm font-medium">
-                    AI market insights to elevate your trading
-                  </CardDescription> */}
+                  {/* Optional description here */}
                 </CardHeader>
 
                 <CardContent className="space-y-4 px-4">
@@ -180,11 +182,16 @@ export default function PricingSection() {
                         /month
                       </span>
                     </div>
-                    {isYearly && (
-                      <p className="text-sm text-zinc-300 mt-1 font-medium">
-                        Billed annually ({option.yearlyPrice}/year)
-                      </p>
-                    )}
+
+                    {/* Always rendered — height consistency maintained */}
+                    <p
+                      className={cn(
+                        "text-sm text-zinc-300 mt-1 font-medium min-h-[1.25rem] transition-opacity duration-300",
+                        isYearly ? "opacity-100 visible" : "opacity-0 invisible"
+                      )}
+                    >
+                      Billed annually ({option.yearlyPrice}/year)
+                    </p>
                   </div>
 
                   <div className="border-t border-zinc-800/30 pt-4">
@@ -210,7 +217,7 @@ export default function PricingSection() {
                   <GradientButton
                     onClick={() => {
                       const planType = isYearly ? "annual" : "monthly";
-                      redirectToAuth({ cta: "Pricing CTA", plan: planType });
+                      window.location.href = `https://app.mrktedge.ai/auth?plan=${planType}`;
                     }}
                     className="bg-gradient-to-r from-cyan-500 to-violet-500 hover:from-cyan-600 hover:to-violet-600 rounded-lg py-3 text-sm"
                   >

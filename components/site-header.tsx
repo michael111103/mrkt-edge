@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { AnnouncementBanner } from "./landing/announcement-banner";
 import { Instagram, Menu, Twitter, X } from "lucide-react";
 import { useState } from "react";
 import { redirectToAuth } from "@/lib/utils";

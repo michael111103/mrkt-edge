@@ -1,6 +1,5 @@
 "use client";
 
-import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import { CallToAction } from "@/components/landing/call-to-action";
 import FAQSection from "@/components/landing/faq-section";
@@ -10,11 +9,15 @@ import ProblemSection from "@/components/landing/problem-section";
 import SupportSection from "@/components/landing/support-section";
 import { SiteHeader } from "@/components/site-header";
 import Testimonials from "@/components/testimonials/testimonials";
-import { EmailPopup } from "@/components/EmailPopup";
 import FeatureShowcase from "@/components/landing/feature-showcase/FeatureShowcase";
+import LandingV2 from "@/components/landing-v2/landingv2";
 
 import posthog from "posthog-js";
-import { PostHogProvider } from "posthog-js/react";
+import {
+  PostHogProvider,
+  useFeatureFlagEnabled,
+  useFeatureFlagVariantKey,
+} from "posthog-js/react";
 import { useEffect } from "react";
 
 if (typeof window !== "undefined") {
@@ -37,38 +40,47 @@ export default function Page() {
   useEffect(() => {
     posthog.capture("homepage_viewed");
   }, []);
+  const homepageVariant = useFeatureFlagVariantKey("new-landing-page-2025");
+  console.log("homepageVariant", homepageVariant);
+
+  if (homepageVariant === undefined) {
+    return null;
+  }
   return (
     <>
-      <Suspense fallback={null}>
-        <EmailPopup />
-      </Suspense>
       <PostHogProvider client={posthog}>
-        <SiteHeader />
-        <div className="h-screen overflow-y-auto overflow-x-hidden">
-          <div className="pt-[16px]">
-            <IntroSection />
-          </div>
-          <div className="mt-24">
-            <ProblemSection />
-          </div>
+        {homepageVariant === "v2" ? (
+          <LandingV2 />
+        ) : (
+          <>
+            <SiteHeader />
+            <div className="h-screen overflow-y-auto overflow-x-hidden">
+              <div className="pt-[16px]">
+                <IntroSection />
+              </div>
+              <div className="mt-24">
+                <ProblemSection />
+              </div>
 
-          <FeatureShowcase />
-          <div className="-mt-72">
-            <Testimonials />
-          </div>
-          {/* <PartnersSection /> */}
-          <div className="mt-32">
-            <PricingSection />
-          </div>
-          <FAQSection />
-          <CallToAction />
-          <div className="mt-24">
-            <SupportSection />
-          </div>
-          <div className="mt-24">
-            <Footer />
-          </div>
-        </div>
+              <FeatureShowcase />
+              <div className="-mt-72">
+                <Testimonials />
+              </div>
+              {/* <PartnersSection /> */}
+              <div className="mt-32">
+                <PricingSection />
+              </div>
+              <FAQSection />
+              <CallToAction />
+              <div className="mt-24">
+                <SupportSection />
+              </div>
+              <div className="mt-24">
+                <Footer />
+              </div>
+            </div>
+          </>
+        )}
       </PostHogProvider>
     </>
   );
