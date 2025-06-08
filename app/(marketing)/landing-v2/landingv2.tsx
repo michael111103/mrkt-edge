@@ -1,13 +1,13 @@
 import { IntroSectionV2 } from "./intro-sectionv2";
 import FeatureShowcaseV2 from "./FeatureShowcasev2";
 import { SiteHeaderV2 } from "./site-headerv2";
-import Testimonials from "../testimonials/testimonials";
-import PricingSection from "../landing/pricing/PricingSection";
 
 import FAQSectionV2 from "./FAQSectionv2";
 import { FooterV2 } from "./Footerv2";
 import ContactSection from "./ContactSection";
-import ProblemSection from "../landing/problem-section";
+import ProblemSection from "@/components/landing/problem-section";
+import TestimonialCarousel from "./TestimoninalCarousel";
+import PricingSection from "@/components/landing/pricing/PricingSection";
 
 const LandingV2 = () => {
   return (
@@ -19,7 +19,7 @@ const LandingV2 = () => {
         <ProblemSection />
       </div>
       <div className="mb-52">
-        <Testimonials />
+        <TestimonialCarousel />
       </div>
       <PricingSection />
       <FAQSectionV2 />

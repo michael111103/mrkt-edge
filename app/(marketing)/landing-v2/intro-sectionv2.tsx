@@ -3,8 +3,9 @@
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
-import { BorderBeam } from "../magicui/border-beam";
-import { cn, redirectToAuth } from "@/lib/utils";
+
+import { cn } from "@/lib/utils";
+import { BorderBeam } from "@/components/magicui/border-beam";
 
 const tabs = [
   {

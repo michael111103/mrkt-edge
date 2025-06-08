@@ -1,5 +1,5 @@
 import { Mail } from "lucide-react";
-import Section from "../landing/section";
+import Section from "@/components/landing/section";
 
 export default function ContactSection() {
   return (
