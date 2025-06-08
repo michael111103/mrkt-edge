@@ -45,25 +45,21 @@ export const IntroSectionV2 = () => {
           className="relative mx-auto my-36 sm:mt-24 max-w-[85rem] px-4 sm:px-6 text-center md:px-8"
         >
           <h1 className="mt-4 bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-4 sm:pb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-none tracking-tight text-transparent text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
-            MRKT
-            <br />
+            Wall Street Grade Insights Built for Everyday Traders
           </h1>
+
           <h3 className="text-lg sm:text-xl text-balance text-muted-foreground mb-6 max-w-[50rem] mx-auto">
-            Your market research knowledge terminal, powered by AI.
-            <br />
-            <div className="pt-4 text-lg sm:text-xl text-balance text-muted-foreground mb-6 max-w-[50rem] mx-auto ">
-              Cut through the market noise with crystal-clear insights and
-              pro-grade market data — all decoded by AI
-            </div>
-            <div className="py-12">
-              <button
-                onClick={handleScrollToPricing}
-                className="inline-flex items-center px-6 py-3 text-base font-medium text-white rounded-lg bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 transition-all duration-200 shadow-lg hover:shadow-violet-500/25"
-              >
-                Get Market Access
-              </button>
-            </div>
+            MRKT AI helps you trade with confidence by turning complex macro
+            data into clear, actionable insights powered by AI.
           </h3>
+          <div className="py-12">
+            <button
+              onClick={handleScrollToPricing}
+              className="inline-flex items-center px-6 py-3 text-base font-medium text-white rounded-lg bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 transition-all duration-200 shadow-lg hover:shadow-violet-500/25"
+            >
+              Get Market Access
+            </button>
+          </div>
 
           {/* Tabs navigation - updated positioning */}
           <div className="mb-8">

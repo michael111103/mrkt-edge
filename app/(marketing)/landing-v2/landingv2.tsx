@@ -14,13 +14,15 @@ const LandingV2 = () => {
     <div className="h-screen overflow-y-auto overflow-x-hidden">
       <SiteHeaderV2 />
       <IntroSectionV2 />
-      <FeatureShowcaseV2 />
-      <div className="-mt-[440px] mb-32">
-        <ProblemSection />
-      </div>
+
       <div className="mb-52">
         <TestimonialCarousel />
       </div>
+      <div className="mb-32">
+        <ProblemSection />
+      </div>
+      <FeatureShowcaseV2 />
+
       <PricingSection />
       <FAQSectionV2 />
 
