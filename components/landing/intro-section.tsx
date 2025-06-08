@@ -7,6 +7,7 @@ import { BorderBeam } from "../magicui/border-beam";
 import Particles from "../magicui/particles";
 import { MrktBrain } from "../MrktBrain";
 import { cn, redirectToAuth } from "@/lib/utils";
+import posthog from "posthog-js";
 
 const tabs = [
   {
@@ -162,7 +163,12 @@ const IntroSection = () => {
                 <motion.button
                   key={tab.id}
                   className="relative"
-                  onClick={() => setActiveTab(index)}
+                  onClick={() => {
+                    setActiveTab(index);
+                    posthog.capture("intro_section_tab_clicked", {
+                      tab: tab.label,
+                    });
+                  }}
                 >
                   {activeTab === index && (
                     <motion.div

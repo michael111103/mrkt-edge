@@ -61,6 +61,7 @@ function PricingCardBase({
       <div className="w-full h-px bg-white/20 mb-6"></div>
       <button
         onClick={() => {
+          posthog.capture("pricing_cta_clicked");
           if (isYearly) {
             window.location.href =
               "http://localhost:5173/dashboard?plan=annual";

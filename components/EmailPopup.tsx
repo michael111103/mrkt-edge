@@ -1,6 +1,7 @@
 import { Dialog, Transition } from "@headlessui/react";
 import { Fragment, useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
+import posthog from "posthog-js";
 
 export function EmailPopup() {
   const [isOpen, setIsOpen] = useState(false);
@@ -36,6 +37,7 @@ export function EmailPopup() {
   }, [searchParams, hasOpenedThisSession, isOpen]);
 
   const handleSubmit = async (e: React.FormEvent) => {
+    posthog.capture("email_popup_submitted", { email });
     e.preventDefault();
     setLoading(true);
     setError(null); // Reset error state
