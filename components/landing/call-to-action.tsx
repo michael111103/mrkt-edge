@@ -16,6 +16,7 @@ import {
   AreaChart,
 } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
+import posthog from "posthog-js";
 
 const tiles = [
   {
@@ -108,6 +109,8 @@ export function CallToAction() {
   const [randomTiles2, setRandomTiles2] = useState<typeof tiles>([]);
   const [randomTiles3, setRandomTiles3] = useState<typeof tiles>([]);
   const [randomTiles4, setRandomTiles4] = useState<typeof tiles>([]);
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -118,9 +121,15 @@ export function CallToAction() {
     }
   }, []);
 
+  useEffect(() => {
+    if (isInView) {
+      posthog.capture("call_to_action_viewed", { once: true });
+    }
+  }, [isInView]);
+
   return (
     <section id="cta">
-      <div className="py-14">
+      <div className="py-14" ref={ref}>
         <div className="container flex w-full flex-col items-center justify-center p-4">
           <div className="relative flex w-full max-w-[1000px] flex-col items-center justify-center overflow-hidden rounded-[2rem] border">
             <Marquee

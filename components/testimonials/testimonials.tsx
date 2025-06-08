@@ -2,6 +2,10 @@ import { cn } from "@/lib/utils";
 import Marquee from "@/components/magicui/marquee";
 import { StarFilledIcon } from "@radix-ui/react-icons";
 import Section from "../landing/section";
+import { useEffect, useState } from "react";
+import posthog from "posthog-js";
+import { useInView } from "framer-motion";
+import { useRef } from "react";
 
 export const Highlight = ({
   children,
@@ -171,13 +175,21 @@ const testimonials = [
 ];
 
 export default function Testimonials() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  useEffect(() => {
+    if (isInView) {
+      posthog.capture("testimonials_viewed", { once: true });
+    }
+  }, [isInView]);
   return (
     <Section
       title="Testimonials"
       subtitle="What Our Users Say"
       className="bg-black -mt-32"
     >
-      <div className="container mx-auto px-4 md:px-8">
+      <div className="container mx-auto px-4 md:px-8" ref={ref}>
         <div className="relative max-h-[750px] overflow-hidden">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {[0, 1, 2].map((columnIndex) => (

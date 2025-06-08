@@ -5,6 +5,7 @@ import { AnnouncementBanner } from "./landing/announcement-banner";
 import { Instagram, Menu, Twitter, X } from "lucide-react";
 import { useState } from "react";
 import { redirectToAuth } from "@/lib/utils";
+import posthog from "posthog-js";
 
 const navigation = [
   {
@@ -37,6 +38,7 @@ export function SiteHeader({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (item: { href: string }) => {
+    posthog.capture("nav_clicked", { href: item.href });
     if (item.href.startsWith("#")) {
       if (onNavigate) {
         onNavigate(item.href);

@@ -89,9 +89,8 @@ export default function FeatureShowcase() {
   const sectionRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    console.log("isInView", isInView);
     if (isInView) {
-      posthog.capture("feature_showcase_viewed");
+      posthog.capture("feature_showcase_viewed", { once: true });
     }
   }, [isInView]);
 

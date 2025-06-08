@@ -5,6 +5,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useInView } from "framer-motion";
+import posthog from "posthog-js";
+import { useEffect, useRef } from "react";
 
 const faqs = [
   {
@@ -55,9 +58,17 @@ const faqs = [
 ];
 
 export default function FAQSection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+
+  useEffect(() => {
+    if (isInView) {
+      posthog.capture("faq_section_viewed", { once: true });
+    }
+  }, [isInView]);
   return (
     <Section title="FAQ" subtitle="Frequently Asked Questions">
-      <div className="mx-auto max-w-2xl mt-12">
+      <div className="mx-auto max-w-2xl mt-12" ref={ref}>
         <Accordion type="single" collapsible className="w-full">
           {faqs.map((faq, index) => (
             <AccordionItem key={index} value={`item-${index}`}>
