@@ -15,7 +15,7 @@ const LandingV2 = () => {
       <SiteHeaderV2 />
       <IntroSectionV2 />
       <FeatureShowcaseV2 />
-      <div className="-mt-[440px] mb-52">
+      <div className="-mt-[440px] mb-32">
         <ProblemSection />
       </div>
       <div className="mb-52">
