@@ -37,7 +37,10 @@ export function SiteHeader({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (item: { href: string }) => {
-    posthog.capture("nav_clicked", { href: item.href });
+    posthog.capture("nav_clicked", {
+      href: item.href,
+      variant: posthog.get_property("homepage_variant"),
+    });
     if (item.href.startsWith("#")) {
       if (onNavigate) {
         onNavigate(item.href);

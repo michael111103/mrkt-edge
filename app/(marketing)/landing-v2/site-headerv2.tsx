@@ -4,16 +4,18 @@ import Link from "next/link";
 import { Instagram, Menu, Twitter, X } from "lucide-react";
 import { useState } from "react";
 import { redirectToAuth } from "@/lib/utils";
+import posthog from "posthog-js";
 
 const navigation = [
-  {
-    name: "Features",
-    href: "#features",
-  },
   {
     name: "Testimonials",
     href: "#testimonials",
   },
+  {
+    name: "Features",
+    href: "#features",
+  },
+
   {
     name: "Pricing",
     href: "#pricing",
@@ -36,6 +38,10 @@ export function SiteHeaderV2({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (item: { href: string }) => {
+    posthog.capture("nav_clicked", {
+      href: item.href,
+      variant: posthog.get_property("homepage_variant"),
+    });
     if (item.href.startsWith("#")) {
       if (onNavigate) {
         onNavigate(item.href);

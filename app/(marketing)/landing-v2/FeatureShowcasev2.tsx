@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Safari from "@/components/ui/safari";
 import Section from "@/components/landing/section";
+import posthog from "posthog-js";
 
 interface Feature {
   id: string;
@@ -86,6 +87,16 @@ export default function FeatureShowcaseV2() {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const ref = useRef(null);
+  const isInViewTracking = useInView(ref, { once: true, margin: "-100px" });
+  useEffect(() => {
+    if (isInViewTracking) {
+      posthog.capture("feature_showcase_viewed", {
+        once: true,
+        variant: posthog.get_property("homepage_variant"),
+      });
+    }
+  }, [isInViewTracking]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -119,7 +130,7 @@ export default function FeatureShowcaseV2() {
           isInView && "snap-center"
         )}
       >
-        <div className="h-full">
+        <div className="h-full" ref={ref}>
           {/* Navigation Dock */}
           <div className="absolute top-28 sm:top-24 md:top-16 lg:top-12 left-1/2 -translate-x-1/2 z-10">
             <div className="flex flex-col items-center gap-3">
@@ -131,6 +142,14 @@ export default function FeatureShowcaseV2() {
                       key={feature.id}
                       className="relative shrink-0"
                       onClick={() => {
+                        console.log(
+                          "feature_showcase_tab_clicked",
+                          feature.tab
+                        );
+                        posthog.capture("feature_showcase_tab_clicked", {
+                          feature: feature.tab,
+                          variant: posthog.get_property("homepage_variant"),
+                        });
                         if (isTransitioning) return;
                         setIsTransitioning(true);
                         setActiveFeature(index);

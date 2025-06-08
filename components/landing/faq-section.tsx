@@ -63,7 +63,10 @@ export default function FAQSection() {
 
   useEffect(() => {
     if (isInView) {
-      posthog.capture("faq_section_viewed", { once: true });
+      posthog.capture("faq_section_viewed", {
+        once: true,
+        variant: posthog.get_property("homepage_variant"),
+      });
     }
   }, [isInView]);
   return (

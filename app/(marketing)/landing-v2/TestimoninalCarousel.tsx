@@ -9,6 +9,9 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Star, Shield, ShieldCheck } from "lucide-react";
 import { clipText, timeAgoFromDate } from "@/lib/utils";
+import posthog from "posthog-js";
+import { useEffect, useRef } from "react";
+import { useInView } from "framer-motion";
 
 const testimonials = [
   {
@@ -88,9 +91,21 @@ const testimonials = [
 ];
 
 export default function TestimonialCarousel() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  useEffect(() => {
+    if (isInView) {
+      posthog.capture("testimonials_viewed", {
+        once: true,
+        variant: posthog.get_property("homepage_variant"),
+      });
+    }
+  }, [isInView]);
   return (
     <div
       id="testimonials"
+      ref={ref}
       className="w-full max-w-6xl mx-auto px-4 py-8 bg-black pt-24"
     >
       {/* Header Section */}

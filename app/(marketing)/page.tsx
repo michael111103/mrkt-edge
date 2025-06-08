@@ -14,6 +14,7 @@ import FeatureShowcase from "@/components/landing/feature-showcase/FeatureShowca
 import posthog from "posthog-js";
 import { PostHogProvider, useFeatureFlagVariantKey } from "posthog-js/react";
 import LandingV2 from "./landing-v2/landingv2";
+import { useEffect } from "react";
 
 if (typeof window !== "undefined") {
   // checks that we are client-side
@@ -33,7 +34,8 @@ if (typeof window !== "undefined") {
 
 export default function Page() {
   useEffect(() => {
-    posthog.capture("homepage_viewed");
+    posthog.register({ homepage_variant: homepageVariant });
+    posthog.capture("homepage_viewed", { variant: homepageVariant });
   }, []);
   const homepageVariant = useFeatureFlagVariantKey("homepage_variant");
 

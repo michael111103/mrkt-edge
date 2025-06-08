@@ -18,12 +18,14 @@ const LandingV2 = () => {
       <div className="mb-52">
         <TestimonialCarousel />
       </div>
-      <div className="mb-32">
+      <div className="mb-48">
         <ProblemSection />
       </div>
       <FeatureShowcaseV2 />
 
-      <PricingSection />
+      <div className="mt-[-300px]">
+        <PricingSection />
+      </div>
       <FAQSectionV2 />
 
       <div className="mt-24">

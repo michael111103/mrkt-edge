@@ -5,6 +5,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { useInView } from "framer-motion";
+import posthog from "posthog-js";
+import { useEffect } from "react";
+import { useRef } from "react";
 
 const faqs = [
   {
@@ -13,9 +17,24 @@ const faqs = [
       "MRKT is an AI-powered financial market intelligence platform that aggregates and analyzes market data, news, and economic events in real-time to help traders make informed decisions.",
   },
   {
+    question: "What edge does MRKT give traders?",
+    answer:
+      "MRKT delivers five key advantages:\n\n" +
+      "• Real-time sentiment analysis that detects market-moving events early\n\n" +
+      "• Institutional-grade data consolidation that turns fragmented information into clear insights\n\n" +
+      "• AI-powered detection of market anomalies and trends\n\n" +
+      "• Automated monitoring of global economic events and central bank communications\n\n" +
+      "• Cross-market analysis that identifies opportunities across multiple asset classes",
+  },
+  {
     question: "Who is MRKT designed for?",
     answer:
       "MRKT is designed for traders, investors, and financial professionals who need real-time market insights, from beginners to experienced traders. It's a great tool for anyone who wants to stay ahead of the curve and make smarter decisions.",
+  },
+  {
+    question: "What is MRKT's mission?",
+    answer:
+      "Our mission is to democratize financial market intelligence by providing retail traders with institutional-grade tools and data at an accessible price point. We believe that sophisticated market analysis shouldn't be confined to Wall Street terminals. Through cutting-edge AI technology, we're leveling the playing field and empowering individual traders with the same quality of real-time insights that were previously available only to large financial institutions.",
   },
   {
     question: "What types of AI models does your platform use?",
@@ -40,9 +59,20 @@ const faqs = [
 ];
 
 export default function FAQSectionV2() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+
+  useEffect(() => {
+    if (isInView) {
+      posthog.capture("faq_section_viewed", {
+        once: true,
+        variant: posthog.get_property("homepage_variant"),
+      });
+    }
+  }, [isInView]);
   return (
     <Section title="FAQ" subtitle="Frequently Asked Questions">
-      <div className="mx-auto max-w-2xl mt-12">
+      <div className="mx-auto max-w-2xl mt-12" ref={ref}>
         <Accordion type="single" collapsible className="w-full">
           {faqs.map((faq, index) => (
             <AccordionItem key={index} value={`item-${index}`}>

@@ -167,6 +167,7 @@ const IntroSection = () => {
                     setActiveTab(index);
                     posthog.capture("intro_section_tab_clicked", {
                       tab: tab.label,
+                      variant: posthog.get_property("homepage_variant"),
                     });
                   }}
                 >

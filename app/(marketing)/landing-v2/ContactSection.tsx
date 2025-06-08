@@ -1,7 +1,22 @@
 import { Mail } from "lucide-react";
 import Section from "@/components/landing/section";
+import { useRef } from "react";
+import { useEffect } from "react";
+import { useInView } from "framer-motion";
+import posthog from "posthog-js";
 
 export default function ContactSection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true });
+
+  useEffect(() => {
+    if (isInView) {
+      posthog.capture("contact_section_viewed", {
+        once: true,
+        variant: posthog.get_property("homepage_variant"),
+      });
+    }
+  }, [isInView]);
   return (
     <Section
       id="Contact"
@@ -9,7 +24,7 @@ export default function ContactSection() {
       subtitle="Have more questions?"
       className="bg-black"
     >
-      <div className="max-w-3xl mx-auto text-center">
+      <div className="max-w-3xl mx-auto text-center" ref={ref}>
         <div className="flex flex-col items-center gap-6 p-8">
           <div className="w-16 h-16 bg-gradient-to-br from-violet-600/20 to-indigo-600/20 rounded-xl flex items-center justify-center border border-violet-500/20">
             <Mail className="w-8 h-8 text-violet-500" />

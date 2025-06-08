@@ -27,6 +27,7 @@ function PricingCardBase({
         price,
         isPopular,
         isYearly,
+        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInView, title, price, isPopular, isYearly]);
@@ -61,7 +62,9 @@ function PricingCardBase({
       <div className="w-full h-px bg-white/20 mb-6"></div>
       <button
         onClick={() => {
-          posthog.capture("pricing_cta_clicked");
+          posthog.capture("pricing_cta_clicked", {
+            variant: posthog.get_property("homepage_variant"),
+          });
           if (isYearly) {
             window.location.href =
               "http://localhost:5173/dashboard?plan=annual";

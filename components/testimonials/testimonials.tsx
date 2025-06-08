@@ -180,7 +180,10 @@ export default function Testimonials() {
 
   useEffect(() => {
     if (isInView) {
-      posthog.capture("testimonials_viewed", { once: true });
+      posthog.capture("testimonials_viewed", {
+        once: true,
+        variant: posthog.get_property("homepage_variant"),
+      });
     }
   }, [isInView]);
   return (

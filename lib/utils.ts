@@ -24,6 +24,7 @@ export function redirectToAuth({
   posthog.capture("cta_clicked", {
     cta,
     plan,
+    variant: posthog.get_property("homepage_variant"),
   })
 
   // Build query params
