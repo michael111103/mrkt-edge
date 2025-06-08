@@ -12,11 +12,7 @@ import Testimonials from "@/components/testimonials/testimonials";
 import FeatureShowcase from "@/components/landing/feature-showcase/FeatureShowcase";
 
 import posthog from "posthog-js";
-import {
-  PostHogProvider,
-  useFeatureFlagEnabled,
-  useFeatureFlagVariantKey,
-} from "posthog-js/react";
+import { PostHogProvider, useFeatureFlagVariantKey } from "posthog-js/react";
 import LandingV2 from "./landing-v2/landingv2";
 
 if (typeof window !== "undefined") {
@@ -40,7 +36,6 @@ export default function Page() {
     posthog.capture("homepage_viewed");
   }, []);
   const homepageVariant = useFeatureFlagVariantKey("homepage_variant");
-  console.log("homepageVariant", homepageVariant);
 
   if (homepageVariant === undefined) {
     return null;
