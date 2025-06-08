@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Safari from "@/components/ui/safari";
 import Section from "../section";
+import posthog from "posthog-js";
 
 interface Feature {
   id: string;
@@ -86,6 +87,13 @@ export default function FeatureShowcase() {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    console.log("isInView", isInView);
+    if (isInView) {
+      posthog.capture("feature_showcase_viewed");
+    }
+  }, [isInView]);
 
   const handleWheel = (e: WheelEvent) => {
     // Only handle wheel events when section is in view

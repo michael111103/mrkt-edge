@@ -15,6 +15,7 @@ import FeatureShowcase from "@/components/landing/feature-showcase/FeatureShowca
 
 import posthog from "posthog-js";
 import { PostHogProvider } from "posthog-js/react";
+import { useEffect } from "react";
 
 if (typeof window !== "undefined") {
   // checks that we are client-side
@@ -33,6 +34,9 @@ if (typeof window !== "undefined") {
 }
 
 export default function Page() {
+  useEffect(() => {
+    posthog.capture("homepage_viewed");
+  }, []);
   return (
     <>
       <Suspense fallback={null}>
