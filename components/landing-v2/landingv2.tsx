@@ -7,6 +7,7 @@ import PricingSection from "../landing/pricing/PricingSection";
 import FAQSectionV2 from "./FAQSectionv2";
 import { FooterV2 } from "./Footerv2";
 import ContactSection from "./ContactSection";
+import ProblemSection from "../landing/problem-section";
 
 const LandingV2 = () => {
   return (
@@ -14,7 +15,10 @@ const LandingV2 = () => {
       <SiteHeaderV2 />
       <IntroSectionV2 />
       <FeatureShowcaseV2 />
-      <div className="-mt-72 mb-52">
+      <div className="-mt-[440px] mb-52">
+        <ProblemSection />
+      </div>
+      <div className="mb-52">
         <Testimonials />
       </div>
       <PricingSection />
