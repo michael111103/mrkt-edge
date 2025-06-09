@@ -22,10 +22,12 @@ if (typeof window !== "undefined") {
     api_host:
       process.env.NEXT_PUBLIC_POSTHOG_HOST || "https://us.i.posthog.com",
     person_profiles: "identified_only", // or 'always' to create profiles for anonymous users as well
-    loaded: (posthog) => {
-      if (process.env.NODE_ENV === "development") posthog.debug(); // debug mode in development
-    },
+    // loaded: (posthog) => {
+    //   if (process.env.NODE_ENV === "development") posthog.debug(); // debug mode in development
+    // },
     persistence: "localStorage+cookie",
+    autocapture: process.env.NODE_ENV !== "development",
+    disable_session_recording: process.env.NODE_ENV === "development",
     cross_subdomain_cookie: true, // enable tracking across subdomains
     secure_cookie: true,
     capture_pageview: true,

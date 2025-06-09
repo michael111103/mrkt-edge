@@ -16,7 +16,6 @@ export function redirectToAuth({
   url?: string
 }) {
   const anonymousId = posthog.get_distinct_id()
-
   if (anonymousId) {
     localStorage.setItem("ph_anonymous_id", anonymousId)
   }

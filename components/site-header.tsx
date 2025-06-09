@@ -107,7 +107,7 @@ export function SiteHeader({
             </a>
             <button
               className="text-sm font-medium px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-md hover:from-violet-500 hover:to-indigo-500 transition-all"
-              onClick={() => redirectToAuth({ cta: "Header CTA" })}
+              onClick={() => redirectToAuth({ cta: "header_cta" })}
             >
               Unlock MRKT
             </button>

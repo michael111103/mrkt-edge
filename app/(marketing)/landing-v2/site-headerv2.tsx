@@ -95,14 +95,14 @@ export function SiteHeaderV2({
           <div className="flex items-center gap-4">
             <button
               className="text-sm font-medium px-4 py-2 bg-black border border-white/20 rounded-md hover:bg-white/10 transition-all text-white"
-              onClick={() => redirectToAuth({ cta: "Header CTA" })}
+              onClick={() => redirectToAuth({ cta: "header_sign_in_clicked" })}
             >
               Sign In
             </button>
 
             <button
               className="text-sm font-medium px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-md hover:from-violet-500 hover:to-indigo-500 transition-all"
-              onClick={() => redirectToAuth({ cta: "Header CTA" })}
+              onClick={() => redirectToAuth({ cta: "header_cta" })}
             >
               Unlock MRKT
             </button>

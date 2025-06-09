@@ -175,7 +175,7 @@ export function CallToAction() {
                   Get institutional-grade market analysis at your fingertips
                 </p>
                 <button
-                  onClick={() => redirectToAuth({ cta: "Footer CTA" })}
+                  onClick={() => redirectToAuth({ cta: "footer_cta" })}
                   className={cn(
                     "inline-flex items-center justify-center px-8 py-3 mt-6 text-lg font-medium text-white transition-all duration-300",
                     "bg-gradient-to-r from-violet-600 via-indigo-600 to-violet-600 hover:from-violet-500 hover:via-indigo-500 hover:to-violet-500",

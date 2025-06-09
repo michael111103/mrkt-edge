@@ -129,7 +129,7 @@ const IntroSection = () => {
                 shadow-lg shadow-violet-500/25"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              onClick={() => redirectToAuth({ cta: "Hero CTA" })}
+              onClick={() => redirectToAuth({ cta: "hero_cta" })}
             >
               Power up your trading with AI
               <motion.svg

@@ -142,14 +142,6 @@ export default function FeatureShowcaseV2() {
                       key={feature.id}
                       className="relative shrink-0"
                       onClick={() => {
-                        console.log(
-                          "feature_showcase_tab_clicked",
-                          feature.tab
-                        );
-                        posthog.capture("feature_showcase_tab_clicked", {
-                          feature: feature.tab,
-                          variant: posthog.get_property("homepage_variant"),
-                        });
                         if (isTransitioning) return;
                         setIsTransitioning(true);
                         setActiveFeature(index);
