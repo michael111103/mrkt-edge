@@ -9,6 +9,7 @@ import ProblemSectionV2 from "./ProblemSectionv2";
 import TestimonialCarousel from "./TestimoninalCarousel";
 import PricingSection from "@/components/landing/pricing/PricingSection";
 import { CallToAction } from "@/components/landing/call-to-action";
+import { EmailSignupSection } from "./EmailSignupSection";
 
 const LandingV2 = () => {
   return (
@@ -33,9 +34,12 @@ const LandingV2 = () => {
         <ContactSection />
       </div>
 
-      <div className="mb-24">
+      <div className="mb-14">
         <CallToAction />
       </div>
+
+      <EmailSignupSection />
+
       <FooterV2 />
     </div>
   );

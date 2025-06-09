@@ -15,6 +15,8 @@ import posthog from "posthog-js";
 import { PostHogProvider, useFeatureFlagVariantKey } from "posthog-js/react";
 import LandingV2 from "./landing-v2/landingv2";
 import { useEffect } from "react";
+import { Suspense } from "react";
+import { EmailPopup } from "@/components/EmailPopup";
 
 if (typeof window !== "undefined") {
   // checks that we are client-side
@@ -50,6 +52,9 @@ export default function Page() {
         ) : (
           <>
             <SiteHeader />
+            <Suspense fallback={null}>
+              <EmailPopup />
+            </Suspense>
             <div className="h-screen overflow-y-auto overflow-x-hidden">
               <div className="pt-[16px]">
                 <IntroSection />
