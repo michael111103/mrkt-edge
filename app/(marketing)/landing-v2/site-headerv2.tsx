@@ -25,6 +25,10 @@ const navigation = [
     href: "#faq",
   },
   {
+    name: "Blogs",
+    href: "/blog",
+  },
+  {
     name: "Contact",
     href: "#faq",
   },
