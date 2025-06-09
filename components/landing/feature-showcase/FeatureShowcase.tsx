@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { cn } from "@/lib/utils";
 import Safari from "@/components/ui/safari";
 import Section from "../section";
@@ -87,12 +87,17 @@ export default function FeatureShowcase() {
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isInView, setIsInView] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const ref = useRef(null);
+  const isInViewTracking = useInView(ref, { once: true, margin: "-100px" });
 
   useEffect(() => {
-    if (isInView) {
-      posthog.capture("feature_showcase_viewed", { once: true });
+    if (isInViewTracking) {
+      posthog.capture("feature_showcase_viewed", {
+        once: true,
+        variant: posthog.get_property("homepage_variant"),
+      });
     }
-  }, [isInView]);
+  }, [isInViewTracking]);
 
   const handleWheel = (e: WheelEvent) => {
     // Only handle wheel events when section is in view
@@ -159,7 +164,7 @@ export default function FeatureShowcase() {
           isInView && "snap-center"
         )}
       >
-        <div className="h-full">
+        <div className="h-full" ref={ref}>
           {/* Navigation Dock */}
           <div className="absolute top-28 sm:top-24 md:top-16 lg:top-12 left-1/2 -translate-x-1/2 z-10">
             <div className="flex flex-col items-center gap-3">
@@ -171,6 +176,10 @@ export default function FeatureShowcase() {
                       key={feature.id}
                       className="relative shrink-0"
                       onClick={() => {
+                        posthog.capture("feature_showcase_tab_clicked", {
+                          feature: feature.tab,
+                          variant: posthog.get_property("homepage_variant"),
+                        });
                         if (isTransitioning) return;
                         setIsTransitioning(true);
                         setActiveFeature(index);

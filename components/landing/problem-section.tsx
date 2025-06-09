@@ -2,6 +2,10 @@ import Section from "@/components/landing/section";
 import { Card, CardContent } from "@/components/ui/card";
 import { BookOpenCheck, Zap, Sparkles } from "lucide-react";
 import { BlurFade } from "../magicui/blur-fade";
+import { useRef } from "react";
+import { useEffect } from "react";
+import { useInView } from "framer-motion";
+import posthog from "posthog-js";
 
 const problems = [
   {
@@ -34,6 +38,17 @@ const problems = [
 ];
 
 export default function ProblemSection() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
+  useEffect(() => {
+    if (isInView) {
+      posthog.capture("problem_section_viewed", {
+        once: true,
+        variant: posthog.get_property("homepage_variant"),
+      });
+    }
+  }, [isInView]);
   return (
     <Section
       title="Why MRKT?"

@@ -1,6 +1,5 @@
 "use client";
 
-import { Suspense } from "react";
 import Footer from "@/components/Footer";
 import { CallToAction } from "@/components/landing/call-to-action";
 import FAQSection from "@/components/landing/faq-section";
@@ -10,12 +9,14 @@ import ProblemSection from "@/components/landing/problem-section";
 import SupportSection from "@/components/landing/support-section";
 import { SiteHeader } from "@/components/site-header";
 import Testimonials from "@/components/testimonials/testimonials";
-import { EmailPopup } from "@/components/EmailPopup";
 import FeatureShowcase from "@/components/landing/feature-showcase/FeatureShowcase";
 
 import posthog from "posthog-js";
-import { PostHogProvider } from "posthog-js/react";
+import { PostHogProvider, useFeatureFlagVariantKey } from "posthog-js/react";
+import LandingV2 from "./landing-v2/landingv2";
 import { useEffect } from "react";
+import { Suspense } from "react";
+import { EmailPopup } from "@/components/EmailPopup";
 
 if (typeof window !== "undefined") {
   // checks that we are client-side
@@ -35,40 +36,52 @@ if (typeof window !== "undefined") {
 
 export default function Page() {
   useEffect(() => {
-    posthog.capture("homepage_viewed");
+    posthog.register({ homepage_variant: homepageVariant });
+    posthog.capture("homepage_viewed", { variant: homepageVariant });
   }, []);
+  const homepageVariant = useFeatureFlagVariantKey("homepage_variant");
+
+  if (homepageVariant === undefined) {
+    return null;
+  }
   return (
     <>
-      <Suspense fallback={null}>
-        <EmailPopup />
-      </Suspense>
       <PostHogProvider client={posthog}>
-        <SiteHeader />
-        <div className="h-screen overflow-y-auto overflow-x-hidden">
-          <div className="pt-[16px]">
-            <IntroSection />
-          </div>
-          <div className="mt-24">
-            <ProblemSection />
-          </div>
+        {homepageVariant === "v2" ? (
+          <LandingV2 />
+        ) : (
+          <>
+            <SiteHeader />
+            <Suspense fallback={null}>
+              <EmailPopup />
+            </Suspense>
+            <div className="h-screen overflow-y-auto overflow-x-hidden">
+              <div className="pt-[16px]">
+                <IntroSection />
+              </div>
+              <div className="mt-24">
+                <ProblemSection />
+              </div>
 
-          <FeatureShowcase />
-          <div className="-mt-72">
-            <Testimonials />
-          </div>
-          {/* <PartnersSection /> */}
-          <div className="mt-32">
-            <PricingSection />
-          </div>
-          <FAQSection />
-          <CallToAction />
-          <div className="mt-24">
-            <SupportSection />
-          </div>
-          <div className="mt-24">
-            <Footer />
-          </div>
-        </div>
+              <FeatureShowcase />
+              <div className="-mt-72">
+                <Testimonials />
+              </div>
+              {/* <PartnersSection /> */}
+              <div className="mt-32">
+                <PricingSection />
+              </div>
+              <FAQSection />
+              <CallToAction />
+              <div className="mt-24">
+                <SupportSection />
+              </div>
+              <div className="mt-24">
+                <Footer />
+              </div>
+            </div>
+          </>
+        )}
       </PostHogProvider>
     </>
   );
