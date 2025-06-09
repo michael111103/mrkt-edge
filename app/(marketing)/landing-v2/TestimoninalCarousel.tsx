@@ -7,7 +7,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Star, Shield, ShieldCheck } from "lucide-react";
+import { Star, ShieldCheck } from "lucide-react";
 import { clipText, timeAgoFromDate } from "@/lib/utils";
 import posthog from "posthog-js";
 import { useEffect, useRef } from "react";
@@ -43,49 +43,54 @@ const testimonials = [
   },
   {
     id: 3,
-    name: "Emily Rodriguez",
-    location: "United Kingdom",
+    name: "Vigneshwar Srinivasan",
+    location: "U.A.E",
     image:
       "/placeholder.svg?height=40&width=40&query=professional woman with glasses",
-    title: "Hands down the best Financial Information Tool!",
+    title: "GAME CHANGER",
+    url: "https://ca.trustpilot.com/reviews/674ed9ca6ba232c3859a53ce",
     testimonial:
-      "Game changer for our business. Easy to use, reliable, and the results speak for themselves. Our productivity has increased dramatically.",
+      "This platform is a game changer in terms of Market headlines, economic calendar and the analysis behind all the economical data. Gives you full insight of event overview, market analysis, expectations and risks involved. Gives you live headlines in in real time to understand news headlines. The user interface is super convenient and friendly. Best part? Gives you insight with the help of AI. Everything you need in on 1 website. Truly a game changer.",
     rating: 5,
-    date: "3 days ago",
+    date: timeAgoFromDate("2024-03-12"),
     verified: true,
   },
   {
     id: 4,
-    name: "David Thompson",
-    location: "Australia",
+    name: "JAlil Halime",
+    location: "UZ",
+    title: "I've had an outstanding experience with MRKT!",
     image:
-      "/placeholder.svg?height=40&width=40&query=professional man with beard",
+      "https://user-images.trustpilot.com/640037c2861a8800125f1001/73x73.png",
     testimonial:
-      "Fantastic product with excellent customer support. The implementation was smooth and we saw immediate improvements in our workflow.",
-    rating: 4,
-    date: "5 days ago",
+      "I've had an outstanding experience with MRKT! The platform provides accurate, real-time insights, helping me make informed decisions with confidence. The beautiful UI , comprehensive analytics, make it a top-tier choice for anyone looking to optimize their trading. Highly recommended",
+    rating: 5,
+    date: timeAgoFromDate("2025-05-22"),
+    url: "https://ca.trustpilot.com/reviews/682f0fb447afbc3f08511bb1",
     verified: true,
   },
   {
     id: 5,
-    name: "Lisa Wang",
-    location: "Singapore",
-    image: "/placeholder.svg?height=40&width=40&query=professional asian woman",
+    name: "Ryan Blainey",
+    location: "Canada",
+    image: "",
     testimonial:
-      "Very impressed with the quality and reliability. The team went above and beyond to ensure our success. Couldn't be happier!",
+      "Great tool with great features. If you are a serious trader this is a great tool for your arsenal.",
     rating: 5,
-    date: "1 week ago",
+    url: "https://ca.trustpilot.com/reviews/67e3c69381b781b755080b64",
+    date: timeAgoFromDate("2025-05-26"),
     verified: true,
   },
   {
     id: 6,
-    name: "James Miller",
-    location: "Germany",
-    image: "/placeholder.svg?height=40&width=40&query=professional man smiling",
+    name: "Ruan",
+    location: "ZA",
+    title: "The tools I could only wish I had as a newbie trader",
     testimonial:
-      "Excellent value for money. The features are comprehensive and the user experience is seamless. Highly recommend to other businesses.",
-    rating: 5,
-    date: "4 days ago",
+      "The experience with the platform has been great. What is really great to see is the fact that the owner is super hands on and super agile with their approach. Always looking at smarter ways to cut the endless hours of time spend on research and automating the key fundamentals as well as tailored dashboards to help you gain an informative edge in the market. I look forward to the updates they have lined up going forward. The AI integration is great for getting a better understanding of the technical terms and jargon of the “economic politics” that distorts the sentiment of the market.",
+    rating: 4,
+    url: "https://ca.trustpilot.com/reviews/67e3c69381b781b755080b64",
+    date: timeAgoFromDate("2025-03-26"),
     verified: true,
   },
 ];

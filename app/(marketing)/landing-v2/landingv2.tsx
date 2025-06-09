@@ -5,9 +5,10 @@ import { SiteHeaderV2 } from "./site-headerv2";
 import FAQSectionV2 from "./FAQSectionv2";
 import { FooterV2 } from "./Footerv2";
 import ContactSection from "./ContactSection";
-import ProblemSection from "@/components/landing/problem-section";
+import ProblemSectionV2 from "./ProblemSectionv2";
 import TestimonialCarousel from "./TestimoninalCarousel";
 import PricingSection from "@/components/landing/pricing/PricingSection";
+import { CallToAction } from "@/components/landing/call-to-action";
 
 const LandingV2 = () => {
   return (
@@ -19,7 +20,7 @@ const LandingV2 = () => {
         <TestimonialCarousel />
       </div>
       <div className="mb-48">
-        <ProblemSection />
+        <ProblemSectionV2 />
       </div>
       <FeatureShowcaseV2 />
 
@@ -30,6 +31,10 @@ const LandingV2 = () => {
 
       <div className="mt-24">
         <ContactSection />
+      </div>
+
+      <div className="mb-24">
+        <CallToAction />
       </div>
       <FooterV2 />
     </div>
