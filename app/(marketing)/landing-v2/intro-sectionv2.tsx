@@ -42,11 +42,11 @@ export const IntroSectionV2 = () => {
             Wall Street Clarity for Retail Traders.
             <span className="mt-12 bg-gradient-to-r from-violet-700 via-blue-600 to-violet-700 dark:from-violet-500 dark:via-blue-400 dark:to-violet-500 bg-clip-text text-transparent">
               {" "}
-              Powered by AI
+              Powered by AI.
             </span>
           </h1>
           <h3 className="text-lg sm:text-xl text-balance text-muted-foreground mb-6 max-w-[50rem] mx-auto">
-            We give retail traders, insitutional level clarity
+            We give retail traders, insitutional level clarity.
           </h3>
           <div className="py-12">
             <motion.button
