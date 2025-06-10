@@ -88,6 +88,30 @@ export const FooterV2: React.FC = () => {
                   Instagram
                 </a>
               </li>
+              <li>
+                <a
+                  href="https://www.youtube.com/@MRKT-AI"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  YouTube
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/mrktedge-ai/about/"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.tiktok.com/@mrkt_ai?lang=en"
+                  className="text-gray-400 hover:text-white transition-colors"
+                >
+                  TikTok
+                </a>
+              </li>
             </ul>
           </div>
         </div>
