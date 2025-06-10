@@ -1,4 +1,5 @@
 import Link from "next/link";
+import posthog from "posthog-js";
 import React from "react";
 
 const Footer: React.FC = () => {
@@ -74,22 +75,34 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="text-lg font-semibold mb-4">Connect</h4>
             <ul className="space-y-2">
-              <li>
-                <a
-                  href="https://x.com/MRKT_AI"
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  Twitter
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://instagram.com/mrkt_ai"
-                  className="text-gray-400 hover:text-white transition-colors"
-                >
-                  Instagram
-                </a>
-              </li>
+              {[
+                { name: "Instagram", url: "https://instagram.com/mrkt_ai" },
+                {
+                  name: "LinkedIn",
+                  url: "https://www.linkedin.com/company/mrktedge-ai/about/",
+                },
+                {
+                  name: "TikTok",
+                  url: "https://www.tiktok.com/@mrkt_ai?lang=en",
+                },
+                { name: "Twitter", url: "https://x.com/MRKT_AI" },
+                { name: "YouTube", url: "https://www.youtube.com/@MRKT-AI" },
+              ].map((social) => (
+                <li key={social.name}>
+                  <a
+                    href={social.url}
+                    className="text-gray-400 hover:text-white transition-colors"
+                    onClick={() => {
+                      posthog.capture("social_link_clicked", {
+                        platform: social.name,
+                        variant: posthog.get_property("homepage_variant"),
+                      });
+                    }}
+                  >
+                    {social.name}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
