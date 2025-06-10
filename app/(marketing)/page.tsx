@@ -61,6 +61,11 @@ function useFeatureFlagWithFallback(key: string, fallback: string = "control") {
   return finalVariant;
 }
 
+if (process.env.NODE_ENV === "development") {
+  posthog.featureFlags.override({
+    homepage_variant: "v1", // or 'v1', etc.
+  });
+}
 export default function Page() {
   const homepageVariant = useFeatureFlagWithFallback("homepage_variant", "v2");
   useEffect(() => {
