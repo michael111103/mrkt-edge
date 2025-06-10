@@ -14,7 +14,7 @@ import FeatureShowcase from "@/components/landing/feature-showcase/FeatureShowca
 import posthog from "posthog-js";
 import { PostHogProvider, useFeatureFlagVariantKey } from "posthog-js/react";
 import LandingV2 from "./landing-v2/landingv2";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Suspense } from "react";
 import { EmailPopup } from "@/components/EmailPopup";
 
@@ -34,13 +34,41 @@ if (typeof window !== "undefined") {
   });
 }
 
+function useFeatureFlagWithFallback(key: string, fallback: string = "control") {
+  const variant = useFeatureFlagVariantKey(key);
+  const [finalVariant, setFinalVariant] = useState<string | undefined>(
+    variant as string | undefined
+  );
+
+  useEffect(() => {
+    if (variant !== undefined) {
+      setFinalVariant(variant as string | undefined);
+      return;
+    }
+
+    const timeout = setTimeout(() => {
+      if (variant === undefined) {
+        console.warn(
+          `[PostHog] Feature flag '${key}' missing. Falling back to '${fallback}'`
+        );
+        setFinalVariant(fallback);
+      }
+    }, 1000); // 1 second timeout
+
+    return () => clearTimeout(timeout);
+  }, [variant, key, fallback]);
+
+  return finalVariant;
+}
+
 export default function Page() {
+  const homepageVariant = useFeatureFlagWithFallback("homepage_variant", "v2");
   useEffect(() => {
     posthog.register({ homepage_variant: homepageVariant });
     posthog.capture("homepage_viewed", { variant: homepageVariant });
   }, []);
-  const homepageVariant = useFeatureFlagVariantKey("homepage_variant");
 
+  console.log("homepage", homepageVariant);
   if (homepageVariant === undefined) {
     return null;
   }
