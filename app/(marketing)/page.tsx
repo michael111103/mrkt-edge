@@ -73,7 +73,6 @@ export default function Page() {
     posthog.capture("homepage_viewed", { variant: homepageVariant });
   }, []);
 
-  console.log("homepage", homepageVariant);
   if (homepageVariant === undefined) {
     return null;
   }
@@ -89,7 +88,7 @@ export default function Page() {
               <EmailPopup />
             </Suspense>
             <div className="h-screen overflow-y-auto overflow-x-hidden">
-              <div className="pt-[16px]">
+              <div className="pt-[78px]">
                 <IntroSection />
               </div>
               <div className="mt-24">
