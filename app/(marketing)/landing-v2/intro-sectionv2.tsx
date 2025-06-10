@@ -39,14 +39,17 @@ export const IntroSectionV2 = () => {
           className="relative mx-auto my-36 sm:mt-24 max-w-[85rem] px-4 sm:px-6 text-center md:px-8"
         >
           <h1 className="mt-4 bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-4 sm:pb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-none tracking-tight text-transparent text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
-            Wall Street Clarity for Retail Traders.
+            Trade Like A
             <span className="mt-12 bg-gradient-to-r from-violet-700 via-blue-600 to-violet-700 dark:from-violet-500 dark:via-blue-400 dark:to-violet-500 bg-clip-text text-transparent">
               {" "}
-              Powered by AI.
+              Market Maker
             </span>
           </h1>
           <h3 className="text-lg sm:text-xl text-balance text-muted-foreground mb-6 max-w-[50rem] mx-auto">
-            We give retail traders, insitutional level clarity.
+            We deliver institutional-grade data to retail traders, simplified
+            and{" "}
+            <span className="bg-gradient-to-r from-violet-700 via-blue-600 to-violet-700 dark:from-violet-500 dark:via-blue-400 dark:to-violet-500 bg-clip-text text-transparent"></span>
+            made actionable with AI.
           </h3>
           <div className="py-12">
             <motion.button

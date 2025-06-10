@@ -53,71 +53,15 @@ const IntroSection = () => {
           id="hero"
           className="relative mx-auto mt-24 sm:mt-24 max-w-[85rem] px-4 sm:px-6 text-center md:px-8"
         >
-          {/* Brain icon container with decorative elements */}
-          <motion.div
-            className="flex items-center justify-center cursor-pointer group scale-75 sm:scale-100"
-            onClick={handleScrollToPricing}
-            onMouseEnter={() => setIsHovering(true)}
-            onMouseLeave={() => setIsHovering(false)}
-            whileHover={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 400, damping: 10 }}
-          >
-            {/* Brain icon with cloud-like effect */}
-            <div className="relative mx-4">
-              {/* Animated analysis rings */}
-              <motion.div
-                className="absolute -inset-16 rounded-full border border-violet-500/20"
-                animate={{
-                  scale: [1, 1.05, 1],
-                  opacity: isHovering ? [0.3, 0.5, 0.3] : [0.1, 0.2, 0.1],
-                  rotate: 360,
-                }}
-                transition={{
-                  duration: isHovering ? 3 : 5,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-              />
-              <motion.div
-                className="absolute -inset-12 rounded-full border border-blue-400/20"
-                animate={{
-                  scale: [1.1, 1, 1.1],
-                  opacity: isHovering ? [0.5, 0.3, 0.5] : [0.2, 0.1, 0.2],
-                  rotate: -360,
-                }}
-                transition={{
-                  duration: isHovering ? 3 : 5,
-                  repeat: Infinity,
-                  ease: "linear",
-                }}
-              />
-              {/* Soft outer glow */}
-              <div className="absolute -inset-16 rounded-full bg-violet-500/5 blur-3xl" />
-              {/* Subtle middle glow */}
-              <div className="absolute -inset-8 rounded-full bg-indigo-400/5 blur-2xl" />
-              {/* Container */}
-              <div className="relative rounded-full bg-gradient-to-b from-violet-500/[0.03] to-transparent p-2 backdrop-blur-sm">
-                <MrktBrain
-                  variant="icon"
-                  className="!bg-transparent !border-0 [&>svg]:w-24 [&>svg]:h-24 [&>svg]:text-violet-400/90 transition-transform group-hover:[&>svg]:text-violet-300"
-                />
-              </div>
-              {/* Subtle sparkles */}
-              <div className="absolute right-0 top-0 h-1.5 w-1.5 rounded-full bg-indigo-400/50" />
-              <div className="absolute -left-3 bottom-0 h-1.5 w-1.5 rounded-full bg-violet-400/50" />
-            </div>
-          </motion.div>
-
           <h1 className="mt-4 bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-4 sm:pb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-none tracking-tight text-transparent text-balance translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
-            Your Edge in the Financial Markets.{" "}
+            Trade Smarter with AI-Powered{" "}
             <span className="mt-12 bg-gradient-to-r from-violet-700 via-blue-600 to-violet-700 dark:from-violet-500 dark:via-blue-400 dark:to-violet-500 bg-clip-text text-transparent">
-              Powered by AI.
+              Market Intelligence
             </span>
           </h1>
           <h3 className="text-lg sm:text-xl text-balance text-muted-foreground mb-6 max-w-[50rem] mx-auto">
-            Outsmart the markets with AI-driven insights, real-time market
-            sentiment analysis, and data-backed models. Start investing like a
-            pro today.
+            We decode complex institutional data into clear, tradable insights —
+            built for retail traders.
           </h3>
 
           {/* Call to action button */}

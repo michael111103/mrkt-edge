@@ -61,6 +61,11 @@ function useFeatureFlagWithFallback(key: string, fallback: string = "control") {
   return finalVariant;
 }
 
+if (process.env.NODE_ENV === "development") {
+  posthog.featureFlags.override({
+    homepage_variant: "v1", // or 'v1', etc.
+  });
+}
 export default function Page() {
   const homepageVariant = useFeatureFlagWithFallback("homepage_variant", "v2");
   useEffect(() => {
@@ -68,7 +73,6 @@ export default function Page() {
     posthog.capture("homepage_viewed", { variant: homepageVariant });
   }, []);
 
-  console.log("homepage", homepageVariant);
   if (homepageVariant === undefined) {
     return null;
   }
@@ -84,7 +88,7 @@ export default function Page() {
               <EmailPopup />
             </Suspense>
             <div className="h-screen overflow-y-auto overflow-x-hidden">
-              <div className="pt-[16px]">
+              <div className="pt-[78px]">
                 <IntroSection />
               </div>
               <div className="mt-24">
