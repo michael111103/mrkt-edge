@@ -160,7 +160,7 @@ export default function FeatureShowcase() {
       <div
         ref={sectionRef}
         className={cn(
-          "relative min-h-[800px] h-screen overflow-hidden bg-background/95 backdrop-blur-sm pb-16 sm:pb-24 md:pb-0",
+          "relative min-h-[800px] h-screen overflow-hidden top-[230px] bg-background/95 backdrop-blur-sm pb-16 sm:pb-24 md:pb-0",
           isInView && "snap-center"
         )}
       >
@@ -239,7 +239,7 @@ export default function FeatureShowcase() {
                 }}
               >
                 <div className="container max-w-[1600px] mx-auto px-4">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-24 items-center">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-24 items-center sm:mt-24 mt-48">
                     {/* Text content */}
                     <div className="lg:col-span-4 space-y-8 text-center lg:text-left mt-24 sm:mt-20 md:mt-16 lg:mt-0">
                       <h2 className="text-xl lg:text-5xl font-normal tracking-tight">
