@@ -159,7 +159,7 @@ export default function PricingSection() {
           </div>
         </motion.div>
 
-        <div className="mx-auto w-[400px] max-w-lg px-4">
+        <div className="mx-auto w-min-[400px] max-w-lg px-4">
           {pricingOptions.map((option, index) => (
             <motion.div key={index} variants={itemVariants}>
               <Card className="w-full flex h-full flex-col shadow-xl border border-zinc-800 hover:border-cyan-500/30 transition-all duration-300 bg-[#0a0a0a] backdrop-blur-sm hover:shadow-2xl hover:shadow-cyan-500/10 rounded-xl overflow-hidden mb-6">
