@@ -24,7 +24,7 @@ export default function FeatureMedia({
   const isActive = activeFeature === index;
   const shouldShowGifFallback = feature.video && isMobile;
   const shouldShowVideo = feature.video && !isMobile;
-
+  console.log(feature.gif);
   if (shouldShowGifFallback) {
     return (
       <Image
