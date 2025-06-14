@@ -217,58 +217,72 @@ export default function FeatureShowcaseV2() {
                       <Safari url="mrktedge.ai" className="w-full">
                         <div className="w-full h-full">
                           {feature.video ? (
-                            <video
-                              muted
-                              loop
-                              playsInline
-                              preload="auto"
-                              webkit-playsinline="true"
-                              className="w-full h-full object-cover bg-background"
-                              onError={(e) => {
-                                console.error("Video failed to load:", e);
-                              }}
-                              poster={feature.image || undefined}
-                              ref={(el) => {
-                                if (el) {
-                                  if (activeFeature === index) {
-                                    const playVideo = () => {
-                                      el.play().catch((error) => {
-                                        console.log(
-                                          "Autoplay prevented:",
-                                          error
-                                        );
-                                        document.addEventListener(
-                                          "click",
-                                          () => {
-                                            el.play().catch(() => {});
-                                          },
-                                          { once: true }
-                                        );
-                                      });
-                                    };
+                            <>
+                              {typeof window !== "undefined" &&
+                              window.innerWidth <= 768 ? (
+                                <img
+                                  src={feature.image.replace(".mp4", ".gif")}
+                                  alt={feature.title}
+                                  className="w-full h-full object-cover"
+                                />
+                              ) : (
+                                <video
+                                  muted
+                                  loop
+                                  playsInline
+                                  preload="auto"
+                                  webkit-playsinline="true"
+                                  className="w-full h-full object-cover bg-background"
+                                  onError={(e) => {
+                                    console.error("Video failed to load:", e);
+                                  }}
+                                  poster={feature.image || undefined}
+                                  ref={(el) => {
+                                    if (el) {
+                                      if (activeFeature === index) {
+                                        const playVideo = () => {
+                                          el.play().catch((error) => {
+                                            console.log(
+                                              "Autoplay prevented:",
+                                              error
+                                            );
+                                            document.addEventListener(
+                                              "click",
+                                              () => {
+                                                el.play().catch(() => {});
+                                              },
+                                              { once: true }
+                                            );
+                                          });
+                                        };
 
-                                    if (el.readyState >= 2) {
-                                      playVideo();
-                                    } else {
-                                      el.addEventListener(
-                                        "loadeddata",
-                                        playVideo
-                                      );
+                                        if (el.readyState >= 2) {
+                                          playVideo();
+                                        } else {
+                                          el.addEventListener(
+                                            "loadeddata",
+                                            playVideo
+                                          );
+                                        }
+                                      } else {
+                                        el.pause();
+                                      }
                                     }
-                                  } else {
-                                    el.pause();
-                                  }
-                                }
-                              }}
-                            >
-                              <source
-                                src={feature.video}
-                                type="video/mp4"
-                                onError={(e) => {
-                                  console.error("Source failed to load:", e);
-                                }}
-                              />
-                            </video>
+                                  }}
+                                >
+                                  <source
+                                    src={feature.video}
+                                    type="video/mp4"
+                                    onError={(e) => {
+                                      console.error(
+                                        "Source failed to load:",
+                                        e
+                                      );
+                                    }}
+                                  />
+                                </video>
+                              )}
+                            </>
                           ) : (
                             <img
                               src={feature.image}
