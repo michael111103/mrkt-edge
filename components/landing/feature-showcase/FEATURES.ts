@@ -39,7 +39,7 @@ export const features: Feature[] = [
       "Get a real-time snapshot of market sentiment and technical analysis across key assets. Understand the 'why' behind price movements.",
     image: "/features/market_sentiment.png",
     video: "/features/sentiment.mp4",
-    gif: "/features/market_sentiment.gif",
+    gif: "/features/sentiment.gif",
   },
   {
     id: "equities-analysis",

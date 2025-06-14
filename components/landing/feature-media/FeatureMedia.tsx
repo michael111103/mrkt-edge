@@ -28,6 +28,7 @@ export default function FeatureMedia({
   if (shouldShowGifFallback) {
     return (
       <Image
+        unoptimized
         src={feature.gif || ""}
         alt={feature.title}
         className="w-full h-full object-cover"
