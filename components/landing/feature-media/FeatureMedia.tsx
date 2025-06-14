@@ -28,7 +28,7 @@ export default function FeatureMedia({
   if (shouldShowGifFallback) {
     return (
       <Image
-        src={"/features/market_recaps.gif"}
+        src={feature.gif || ""}
         alt={feature.title}
         className="w-full h-full object-cover"
         width={400}
