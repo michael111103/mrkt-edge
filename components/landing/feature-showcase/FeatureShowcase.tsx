@@ -13,7 +13,7 @@ export default function FeatureShowcase() {
   const [activeFeature, setActiveFeature] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isInView, setIsInView] = useState(false);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(typeof window !== "undefined" && window.innerWidth <= 768);
   const sectionRef = useRef<HTMLDivElement>(null);
   const ref = useRef(null);
   const isInViewTracking = useInView(ref, { once: true, margin: "-100px" });

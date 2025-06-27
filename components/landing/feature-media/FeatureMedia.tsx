@@ -22,23 +22,8 @@ export default function FeatureMedia({
   isMobile: boolean;
 }) {
   const isActive = activeFeature === index;
-  const shouldShowGifFallback = feature.video && isMobile;
-  const shouldShowVideo = feature.video && !isMobile;
 
-  if (shouldShowGifFallback) {
-    return (
-      <Image
-        unoptimized
-        src={feature.gif || ""}
-        alt={feature.title}
-        className="w-full h-full object-cover"
-        width={400}
-        height={400}
-      />
-    );
-  }
-
-  if (shouldShowVideo) {
+  if (feature.video) {
     return (
       <video
         muted
