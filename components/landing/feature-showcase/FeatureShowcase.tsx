@@ -13,9 +13,21 @@ export default function FeatureShowcase() {
   const [activeFeature, setActiveFeature] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isInView, setIsInView] = useState(false);
+  const [isMobile, setIsMobile] = useState(typeof window !== "undefined" && window.innerWidth <= 768);
   const sectionRef = useRef<HTMLDivElement>(null);
   const ref = useRef(null);
   const isInViewTracking = useInView(ref, { once: true, margin: "-100px" });
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   useEffect(() => {
     if (isInViewTracking) {
@@ -78,7 +90,6 @@ export default function FeatureShowcase() {
     };
   }, [activeFeature, isTransitioning, isInView]);
 
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
   return (
     <Section
@@ -181,17 +192,14 @@ export default function FeatureShowcase() {
                       </div>
 
                       {/* Video/Image container */}
-                      <div className="lg:col-span-8 scale-100 mb-16 sm:mb-24 md:mb-0">
+                      <div className="lg:col-span-8 scale-100 mb-16 sm:mb-24 md:mb-0 w-full max-w-[95%] xs:max-w-[90%] sm:max-w-[85%] lg:max-w-[90%] xl:max-w-[85%] mx-auto">
                         <Safari url="mrktedge.ai" className="w-full">
                           <div className="w-full h-full">
                             <FeatureMedia
                               feature={feature}
                               activeFeature={activeFeature}
                               index={index}
-                              isMobile={
-                                typeof window !== "undefined" &&
-                                window.innerWidth <= 768
-                              }
+                              isMobile={isMobile}
                             />
                           </div>
                         </Safari>

@@ -22,50 +22,42 @@ export default function FeatureMedia({
   isMobile: boolean;
 }) {
   const isActive = activeFeature === index;
-  const shouldShowGifFallback = feature.video && isMobile;
-  const shouldShowVideo = feature.video && !isMobile;
 
-  if (shouldShowGifFallback) {
-    return (
-      <Image
-        unoptimized
-        src={feature.gif || ""}
-        alt={feature.title}
-        className="w-full h-full object-cover"
-        width={400}
-        height={400}
-      />
-    );
-  }
-
-  if (shouldShowVideo) {
+  if (feature.video) {
     return (
       <video
         muted
         playsInline
         loop
-        preload="metadata"
+        preload="auto"
+        autoPlay={isActive}
         className="w-full h-full object-cover bg-background"
         poster={feature.image}
+        controls={false}
         ref={(el) => {
           if (!el) return;
 
           if (isActive) {
-            const play = () =>
+            // Force load the video first
+            el.load();
+            
+            const play = () => {
+              el.currentTime = 0;
               el.play().catch((err) => {
                 console.warn("Autoplay blocked:", err);
-                document.addEventListener(
-                  "click",
-                  () => el.play().catch(() => {}),
-                  { once: true }
-                );
+                // On mobile, show poster if autoplay fails
+                el.load();
               });
+            };
 
-            if (el.readyState >= 2) {
-              play();
-            } else {
-              el.addEventListener("loadeddata", play);
-            }
+            // Small delay to ensure video is loaded
+            setTimeout(() => {
+              if (el.readyState >= 2) {
+                play();
+              } else {
+                el.addEventListener("loadeddata", play, { once: true });
+              }
+            }, 100);
           } else {
             el.pause();
           }

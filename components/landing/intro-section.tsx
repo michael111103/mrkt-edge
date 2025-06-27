@@ -8,6 +8,7 @@ import Particles from "../magicui/particles";
 import { MrktBrain } from "../MrktBrain";
 import { cn, redirectToAuth } from "@/lib/utils";
 import posthog from "posthog-js";
+import AnimatedHeadlines from "./animated-headlines";
 
 const tabs = [
   {
@@ -181,6 +182,10 @@ const IntroSection = () => {
                     }}
                   />
                 ))}
+                {/* Animated Headlines Overlay - only show on Home tab */}
+                {/* {activeTab === 0 && (
+                  <AnimatedHeadlines />
+                )} */}
               </div>
             </div>
           </div>
