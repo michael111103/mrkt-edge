@@ -183,9 +183,9 @@ const IntroSection = () => {
                   />
                 ))}
                 {/* Animated Headlines Overlay - only show on Home tab */}
-                {activeTab === 0 && (
+                {/* {activeTab === 0 && (
                   <AnimatedHeadlines />
-                )}
+                )} */}
               </div>
             </div>
           </div>

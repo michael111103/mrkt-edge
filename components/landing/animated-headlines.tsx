@@ -152,13 +152,23 @@ const AnimatedHeadlines: React.FC = () => {
   };
 
   return (
-    <motion.div
-      className="absolute left-[-10%] top-[40%] sm:top-[45%] -translate-y-1/2 z-40 w-[70%] sm:w-[55%] md:w-[45%] max-w-[500px] max-h-[85%] overflow-y-auto"
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-    >
-      <div className="text-[clamp(0.4rem,1vw,1rem)]">
+    <>
+      <style jsx>{`
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
+      <motion.div
+        className="absolute left-[-15%] sm:left-[-12%] md:left-[-10%] top-[50%] -translate-y-1/2 z-40 w-[50%] sm:w-[45%] md:w-[40%] max-w-[450px] max-h-[65vh] sm:max-h-[75vh] md:max-h-[85vh] overflow-y-auto scrollbar-hide"
+        variants={containerVariants}
+        initial="hidden"
+        animate="visible"
+      >
+      <div className="text-[0.65rem] sm:text-[0.8rem] md:text-[1rem]">
         <div className="space-y-[0.3em]">
           {mockHeadlines.map((headline, index) => (
             <motion.div
@@ -178,8 +188,8 @@ const AnimatedHeadlines: React.FC = () => {
                   flex flex-col transition-all duration-300 ease-out
                   ${
                     headline.isHot
-                      ? "bg-orange-500/15 border border-orange-500/20 rounded-lg p-[1.5%] sm:p-[2%] md:p-[3%]"
-                      : "p-[1.5%] sm:p-[2%] md:p-[3%]"
+                      ? "bg-orange-500/15 border border-orange-500/20 rounded-md sm:rounded-lg p-2 sm:p-3 md:p-4"
+                      : "p-2 sm:p-3 md:p-4"
                   }
                 `}
               >
@@ -241,7 +251,7 @@ const AnimatedHeadlines: React.FC = () => {
 
                 {/* Headline Text - Left Aligned */}
                 <p
-                  className={`text-[0.85em] leading-relaxed font-medium mt-[0.5em] text-left ${
+                  className={`text-[0.75em] sm:text-[0.8em] md:text-[0.85em] leading-tight sm:leading-snug md:leading-relaxed font-medium mt-1 sm:mt-[0.5em] text-left ${
                     headline.isHot ? "text-orange-50" : "text-gray-100"
                   }`}
                 >
@@ -250,7 +260,7 @@ const AnimatedHeadlines: React.FC = () => {
 
                 {/* AI Analysis (Expandable) */}
                 {expandedHeadlines.has(headline.id) && headline.analysis && (
-                  <div className="mt-[0.6em] p-[2%] sm:p-[2.5%] md:p-[3%] bg-gray-900/50 border border-gray-800 rounded-lg">
+                  <div className="mt-2 sm:mt-[0.6em] p-2 sm:p-3 md:p-4 bg-gray-900/50 border border-gray-800 rounded-md sm:rounded-lg">
                     <div className="flex items-center justify-between mb-[0.5em]">
                       <div className="flex items-center gap-[0.5em]">
                         <Brain className="w-[1em] h-[1em] text-purple-400" />
@@ -266,7 +276,7 @@ const AnimatedHeadlines: React.FC = () => {
                       </button>
                     </div>
 
-                    <p className="text-[0.7em] text-gray-300 leading-snug mb-[0.5em] text-left">
+                    <p className="text-[0.65em] sm:text-[0.7em] text-gray-300 leading-tight sm:leading-snug mb-2 sm:mb-[0.5em] text-left">
                       {headline.analysis.summary}
                     </p>
 
@@ -293,6 +303,7 @@ const AnimatedHeadlines: React.FC = () => {
         </div>
       </div>
     </motion.div>
+    </>
   );
 };
 
