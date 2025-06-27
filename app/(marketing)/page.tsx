@@ -10,6 +10,7 @@ import SupportSection from "@/components/landing/support-section";
 import { SiteHeader } from "@/components/site-header";
 import Testimonials from "@/components/testimonials/testimonials";
 import FeatureShowcase from "@/components/landing/feature-showcase/FeatureShowcase";
+import { PressSection } from "@/components/landing/press-section";
 
 import posthog from "posthog-js";
 import { PostHogProvider, useFeatureFlagVariantKey } from "posthog-js/react";
@@ -90,6 +91,9 @@ export default function Page() {
             <div className="h-screen overflow-y-auto overflow-x-hidden">
               <div className="pt-[78px]">
                 <IntroSection />
+              </div>
+              <div className="mt-24">
+                <PressSection />
               </div>
               <div className="mt-24">
                 <ProblemSection />
