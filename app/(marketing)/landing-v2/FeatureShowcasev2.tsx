@@ -15,6 +15,7 @@ export default function FeatureShowcase() {
   const [activeFeature, setActiveFeature] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isInView, setIsInView] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   const ref = useRef(null);
   const isInViewTracking = useInView(ref, { once: true, margin: "-100px" });
@@ -27,6 +28,17 @@ export default function FeatureShowcase() {
       });
     }
   }, [isInViewTracking]);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth <= 768);
+    };
+    
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   const handleWheel = (e: WheelEvent) => {
     // Only handle wheel events when section is in view
@@ -79,8 +91,6 @@ export default function FeatureShowcase() {
       section.removeEventListener("wheel", handleWheel);
     };
   }, [activeFeature, isTransitioning, isInView]);
-
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 768;
 
   return (
     <Section
@@ -190,10 +200,7 @@ export default function FeatureShowcase() {
                               feature={feature}
                               activeFeature={activeFeature}
                               index={index}
-                              isMobile={
-                                typeof window !== "undefined" &&
-                                window.innerWidth <= 768
-                              }
+                              isMobile={isMobile}
                             />
                           </div>
                         </Safari>
