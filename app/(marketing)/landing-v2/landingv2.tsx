@@ -10,13 +10,16 @@ import TestimonialCarousel from "./TestimoninalCarousel";
 import PricingSection from "@/components/landing/pricing/PricingSection";
 import { CallToAction } from "@/components/landing/call-to-action";
 import { EmailSignupSection } from "./EmailSignupSection";
+import { PressSection } from "@/components/landing/press-section";
 
 const LandingV2 = () => {
   return (
     <div className="h-screen overflow-y-auto overflow-x-hidden">
       <SiteHeaderV2 />
       <IntroSectionV2 />
-
+      <div className="mt-24">
+        <PressSection />
+      </div>
       <div className="mb-52">
         <TestimonialCarousel />
       </div>
