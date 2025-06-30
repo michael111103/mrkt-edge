@@ -1,3 +1,4 @@
+import { Subscript } from "lucide-react";
 import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
@@ -17,7 +18,7 @@ export async function POST(request: Request) {
           type: "profile",
           attributes: {
             email: email,
-            subscribed: {
+            subscriptions: {
               email: {
                 marketing: {
                   consent: "SUBSCRIBED",
