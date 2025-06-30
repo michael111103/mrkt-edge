@@ -17,6 +17,7 @@ export async function POST(request: Request) {
           type: "profile",
           attributes: {
             email: email,
+            consent: ["email"],
           },
         },
       }),
