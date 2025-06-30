@@ -13,6 +13,35 @@ export default function BlogPage() {
       <div className="prose prose-invert mx-auto">
         <div className="space-y-8">
 
+          {/* AI News Interpretation Post */}
+          <Link
+            href="/blog/how-ai-interprets-economic-news"
+            className="group block"
+          >
+            <div className="aspect-[16/9] relative w-full mb-6 overflow-hidden rounded-lg">
+              <Image
+                src="/how-ai-interprets.png"
+                alt="AI Interprets Economic News"
+                fill
+                className="object-contain bg-zinc-900 transition-transform duration-300 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+            </div>
+            <div className="space-y-3">
+              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors">
+                How AI Interprets Economic News and Global Events for Smarter Trades
+              </h2>
+              <div className="flex items-center gap-2">
+                <span className="text-md text-zinc-400">June 30th, 2025</span>
+                <span className="text-zinc-700">•</span>
+                <span className="text-md text-zinc-400">7 min read</span>
+              </div>
+              <p className="text-zinc-400 line-clamp-2">
+                Learn how MRKT uses AI to turn global headlines into actionable trading signals — helping you react faster and smarter in real time.
+              </p>
+            </div>
+          </Link>
+
           {/* Trading Economic Events Post */}
           <Link
             href="/blog/trading-economic-events"
@@ -95,7 +124,7 @@ export default function BlogPage() {
                 <span className="text-md text-zinc-400">5 min read</span>
               </div>
               <p className="text-zinc-400 line-clamp-2">
-                Discover how AI is transforming financial markets with predictive analytics, real-time processing, and sentiment analysis. Learn how MRKT&apos;s cutting-edge AI solutions are shaping the future of investing.
+                Discover how AI is transforming financial markets with predictive analytics, real-time processing, and sentiment analysis. Learn how MRKT's cutting-edge AI solutions are shaping the future of investing.
               </p>
             </div>
           </Link>
