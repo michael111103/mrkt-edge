@@ -1,11 +1,10 @@
 import { AiNewsInterpretation } from "@/app/components/blog-posts/how-ai-interprets-economic-news";
 import { Metadata } from "next";
 
-const blogTitle = "How AI Interprets Economic News for Smarter Trades";
+const blogTitle = "How AI Turns Economic News & Events Into Smarter Trades";
 const blogDescription =
   "Learn how MRKT's AI analyzes economic news and global events in real time to give traders fast, actionable trade insights — before the market moves.";
-const blogUrl =
-  "https://www.mrktedge.ai/blog/how-ai-interprets-economic";
+const blogUrl = "https://www.mrktedge.ai/blog/how-ai-interprets-economic";
 const previewImage = "https://www.mrktedge.ai/how-ai-interprets.png";
 
 export const metadata: Metadata = {

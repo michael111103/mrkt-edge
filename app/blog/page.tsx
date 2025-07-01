@@ -116,7 +116,7 @@ export default function BlogPage() {
             </div>
             <div className="space-y-3">
               <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors">
-                How AI Interprets Economic News and Global Events for Smarter Trades
+                How AI Turns Economic News & Events Into Smarter Trades
               </h2>
               <div className="flex items-center gap-2">
                 <span className="text-md text-zinc-400">June 30th, 2025</span>
@@ -124,19 +124,18 @@ export default function BlogPage() {
                 <span className="text-md text-zinc-400">7 min read</span>
               </div>
               <p className="text-zinc-400 line-clamp-2">
-                Learn how MRKT uses AI to turn global headlines into actionable trading signals — helping you react faster and smarter in real time.
+                Learn how MRKT uses AI to turn global headlines into actionable
+                trading signals — helping you react faster and smarter in real
+                time.
               </p>
             </div>
           </Link>
 
           {/* Trading Economic Events Post */}
-          <Link
-            href="/blog/trading-economic-events"
-            className="group block"
-          >
+          <Link href="/blog/trading-economic-events" className="group block">
             <div className="aspect-[16/9] relative w-full mb-6 overflow-hidden rounded-lg">
               <Image
-                src="/marketreactions.png"
+                src="/trading-economic-events.png"
                 alt="Trading Economic Events"
                 fill
                 className="object-contain bg-zinc-900 transition-transform duration-300 group-hover:scale-105"
@@ -145,7 +144,8 @@ export default function BlogPage() {
             </div>
             <div className="space-y-3">
               <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors">
-                Trading Economic Events: Why Market Reaction Matters More Than the Data
+                Trading Economic Events: How Smart Traders Use Forecast vs.
+                Actual Data to Predict Market Moves
               </h2>
               <div className="flex items-center gap-2">
                 <span className="text-md text-zinc-400">June 30th, 2025</span>
@@ -153,19 +153,18 @@ export default function BlogPage() {
                 <span className="text-md text-zinc-400">7 min read</span>
               </div>
               <p className="text-zinc-400 line-clamp-2">
-                Learn why market reactions — not just the data — drive price action. Discover how to trade economic news like a pro with MRKT's insights and real-time tools.
+                Learn why market reactions — not just the data — drive price
+                action. Discover how to trade economic news like a pro with
+                MRKT's insights and real-time tools.
               </p>
             </div>
           </Link>
 
           {/* Bloomberg Post */}
-          <Link
-            href="/blog/bloomberg"
-            className="group block"
-          >
+          <Link href="/blog/bloomberg" className="group block">
             <div className="aspect-[16/9] relative w-full mb-6 overflow-hidden rounded-lg">
               <Image
-                src="/mrktbestterminal.png"
+                src="/bloomberg-alternative-blog.png"
                 alt="Bloomberg Alternative MRKT"
                 fill
                 className="object-contain bg-zinc-900 transition-transform duration-300 group-hover:scale-105"
@@ -174,7 +173,8 @@ export default function BlogPage() {
             </div>
             <div className="space-y-3">
               <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors">
-                MRKT: The Best Bloomberg Terminal Alternative for Traders in 2025
+                MRKT: The Best Bloomberg Terminal Alternative for Traders in
+                2025
               </h2>
               <div className="flex items-center gap-2">
                 <span className="text-md text-zinc-400">June 30th, 2025</span>
@@ -182,7 +182,9 @@ export default function BlogPage() {
                 <span className="text-md text-zinc-400">6 min read</span>
               </div>
               <p className="text-zinc-400 line-clamp-2">
-                Discover why MRKT is becoming the top choice for traders who need fast, AI-powered market intelligence — without the $30,000 price tag of legacy platforms.
+                Discover why MRKT is becoming the top choice for traders who
+                need fast, AI-powered market intelligence — without the $30,000
+                price tag of legacy platforms.
               </p>
             </div>
           </Link>
@@ -211,11 +213,13 @@ export default function BlogPage() {
                 <span className="text-md text-zinc-400">5 min read</span>
               </div>
               <p className="text-zinc-400 line-clamp-2">
-                Discover how AI is transforming financial markets with predictive analytics, real-time processing, and sentiment analysis. Learn how MRKT's cutting-edge AI solutions are shaping the future of investing.
+                Discover how AI is transforming financial markets with
+                predictive analytics, real-time processing, and sentiment
+                analysis. Learn how MRKT's cutting-edge AI solutions are shaping
+                the future of investing.
               </p>
             </div>
           </Link>
-
         </div>
       </div>
     </div>

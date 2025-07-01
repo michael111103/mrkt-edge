@@ -1,11 +1,11 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import Footer from '@/components/Footer';
+import Image from "next/image";
+import Footer from "@/components/Footer";
 
 const blogTitle =
-  'Trading Economic Events: Why Market Reaction Matters More Than the Data';
-const blogUrl = 'https://www.mrktedge.ai/blog/trading-economic-events';
+  "Trading Economic Events: How Smart Traders Use Forecast vs. Actual Data to Predict Market Moves";
+const blogUrl = "https://www.mrktedge.ai/blog/trading-economic-events";
 
 export const TradingEconomicEvents = () => {
   const handleShare = (platform: string) => {
@@ -18,34 +18,34 @@ export const TradingEconomicEvents = () => {
       facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
     };
 
-    window.open(shareUrls[platform as keyof typeof shareUrls], '_blank');
+    window.open(shareUrls[platform as keyof typeof shareUrls], "_blank");
   };
 
   const steps = [
     {
-      title: '1. Know the Forecast Ahead of Time',
-      desc: 'Before every economic release, check what the market expects. MRKTedge.ai shows consensus forecasts directly in the event breakdown — don’t trade blind.',
-      image: '/knowtheforecast.png',
+      title: "1. Know the Forecast Ahead of Time",
+      desc: "Before every economic release, check what the market expects. MRKTedge.ai shows consensus forecasts directly in the event breakdown — don’t trade blind.",
+      image: "/knowtheforecast.png",
     },
     {
-      title: '2. Watch Pre-Event Price Action',
-      desc: 'If markets are trending hard into a release, that narrative is often already priced in. Be ready for reversal if the data merely confirms expectations.',
-      image: '/waitfirstreaction.png',
+      title: "2. Watch Pre-Event Price Action",
+      desc: "If markets are trending hard into a release, that narrative is often already priced in. Be ready for reversal if the data merely confirms expectations.",
+      image: "/waitfirstreaction.png",
     },
     {
-      title: '3. Wait for the First Reaction — Then Trade',
-      desc: 'The initial spike is often emotional. Let volatility play out in the first minute or two. Then trade the follow-through or the fade, depending on market structure.',
-      image: '/waitfirstreactionthentrade.png',
+      title: "3. Wait for the First Reaction — Then Trade",
+      desc: "The initial spike is often emotional. Let volatility play out in the first minute or two. Then trade the follow-through or the fade, depending on market structure.",
+      image: "/waitfirstreactionthentrade.png",
     },
     {
-      title: '4. Confirm Sentiment Across Assets',
-      desc: 'If inflation beats, but bond yields drop and gold rallies, something’s off. Cross-asset confirmation is key. MRKTedge helps you see where flows are shifting — instantly.',
-      image: '/confirmsentiment.png',
+      title: "4. Confirm Sentiment Across Assets",
+      desc: "If inflation beats, but bond yields drop and gold rallies, something’s off. Cross-asset confirmation is key. MRKTedge helps you see where flows are shifting — instantly.",
+      image: "/confirmsentiment.png",
     },
     {
-      title: '5. Fade Extremes When Sentiment Overreacts',
-      desc: 'Extreme sentiment + in-line data = ideal reversal setup. Smart traders fade overreactions when the data doesn’t support the price move.',
-      image: '/fadeextremes.png',
+      title: "5. Fade Extremes When Sentiment Overreacts",
+      desc: "Extreme sentiment + in-line data = ideal reversal setup. Smart traders fade overreactions when the data doesn’t support the price move.",
+      image: "/fadeextremes.png",
     },
   ];
 
@@ -53,7 +53,8 @@ export const TradingEconomicEvents = () => {
     <main className="text-zinc-300 px-6 max-w-5xl mx-auto">
       <section className="py-12">
         <h1 className="text-4xl font-bold text-white mb-4">
-          Trading Economic Events: Why Market Reaction Matters More Than the Data
+          Trading Economic Events: Why Market Reaction Matters More Than the
+          Data
         </h1>
         <Image
           src="/economicevents.png"
@@ -69,7 +70,8 @@ export const TradingEconomicEvents = () => {
             `,
           }}
           onMouseEnter={(e) => {
-            (e.currentTarget as HTMLImageElement).style.transform = 'scale(1.02)';
+            (e.currentTarget as HTMLImageElement).style.transform =
+              "scale(1.02)";
             (e.currentTarget as HTMLImageElement).style.boxShadow = `
               0 0 10px rgba(180, 0, 255, 0.6),
               0 0 20px rgba(180, 0, 255, 0.4),
@@ -77,7 +79,7 @@ export const TradingEconomicEvents = () => {
             `;
           }}
           onMouseLeave={(e) => {
-            (e.currentTarget as HTMLImageElement).style.transform = 'scale(1)';
+            (e.currentTarget as HTMLImageElement).style.transform = "scale(1)";
             (e.currentTarget as HTMLImageElement).style.boxShadow = `
               0 0 10px rgba(128, 0, 255, 0.5),
               0 0 20px rgba(128, 0, 255, 0.3),
@@ -86,13 +88,19 @@ export const TradingEconomicEvents = () => {
           }}
         />
         <p className="mt-6">
-          Most traders focus on the actual value. But if you’re reacting to the new release, you’re already behind. Professional traders know that markets don’t move on the news itself — they move on how the news compares to expectations.
+          Most traders focus on the actual value. But if you’re reacting to the
+          new release, you’re already behind. Professional traders know that
+          markets don’t move on the news itself — they move on how the news
+          compares to expectations.
         </p>
         <p className="mb-4">
-          This is why sometimes “good” news sends markets lower, and “bad” news sparks a rally. It’s not about what happened — it’s about whether it was a surprise.
+          This is why sometimes “good” news sends markets lower, and “bad” news
+          sparks a rally. It’s not about what happened — it’s about whether it
+          was a surprise.
         </p>
         <p className="mb-8">
-          Learning how to trade the reaction — not just the headline — is what separates smart money from the retail crowd.
+          Learning how to trade the reaction — not just the headline — is what
+          separates smart money from the retail crowd.
         </p>
         <hr className="border-zinc-800 my-8" />
       </section>
@@ -102,19 +110,24 @@ export const TradingEconomicEvents = () => {
           Why Trading the Reaction Matters More Than the Data
         </h2>
         <p className="mb-4">
-          Let’s say the U.S. releases a strong jobs report: 250,000 new jobs added. Sounds bullish, right?
+          Let’s say the U.S. releases a strong jobs report: 250,000 new jobs
+          added. Sounds bullish, right?
         </p>
         <p className="mb-4">
-          But if the market was expecting 300,000, that’s a miss — and the market might sell off.
+          But if the market was expecting 300,000, that’s a miss — and the
+          market might sell off.
         </p>
         <p className="mb-4">
-          On the other hand, if the forecast was 150,000 and the report beats at 250,000, it might trigger a rally.
+          On the other hand, if the forecast was 150,000 and the report beats at
+          250,000, it might trigger a rally.
         </p>
         <p className="mb-6 font-semibold">
-          ✅ Key Insight: The number alone doesn’t move markets — the delta between expectation and reality does.
+          ✅ Key Insight: The number alone doesn’t move markets — the delta
+          between expectation and reality does.
         </p>
         <p className="mb-8">
-          This is the heart of trading reactions: understanding what was priced in beforehand, and identifying the surprise that forces repositioning.
+          This is the heart of trading reactions: understanding what was priced
+          in beforehand, and identifying the surprise that forces repositioning.
         </p>
 
         <hr className="border-zinc-800 my-8" />
@@ -122,18 +135,31 @@ export const TradingEconomicEvents = () => {
           How Expectations Drive Volatility
         </h2>
         <p className="mb-4">
-          Every high-impact economic release comes with a forecast — often compiled from economist surveys or market consensus. This expectation becomes the market’s baseline. Traders position accordingly before the release, which is why:
+          Every high-impact economic release comes with a forecast — often
+          compiled from economist surveys or market consensus. This expectation
+          becomes the market’s baseline. Traders position accordingly before the
+          release, which is why:
         </p>
         <ul className="list-disc list-inside space-y-2 mb-4">
-          <li><strong>Expected</strong> = muted reaction</li>
-          <li><strong>Better than expected</strong> = bullish</li>
-          <li><strong>Worse than expected</strong> = bearish</li>
+          <li>
+            <strong>Expected</strong> = muted reaction
+          </li>
+          <li>
+            <strong>Better than expected</strong> = bullish
+          </li>
+          <li>
+            <strong>Worse than expected</strong> = bearish
+          </li>
         </ul>
         <p className="mb-6">
-          But it’s not just about “good” or “bad” — it’s about <strong>relative surprise</strong>. The more the market is caught off guard, the more violent the move.
+          But it’s not just about “good” or “bad” — it’s about{" "}
+          <strong>relative surprise</strong>. The more the market is caught off
+          guard, the more violent the move.
         </p>
         <p className="mb-8">
-          This is why professional traders obsess over expectations, and why platforms like <strong>MRKTedge.ai</strong> track forecast consensus and surprise scores in real time.
+          This is why professional traders obsess over expectations, and why
+          platforms like <strong>MRKTedge.ai</strong> track forecast consensus
+          and surprise scores in real time.
         </p>
 
         <hr className="border-zinc-800 my-8" />
@@ -141,14 +167,18 @@ export const TradingEconomicEvents = () => {
           Pre-Positioning and the Power of “Priced In”
         </h2>
         <p className="mb-4">
-          Imagine inflation is expected to cool — and in the days leading up, equities rally on optimism. Now the CPI release comes in exactly as expected. What happens?
+          Imagine inflation is expected to cool — and in the days leading up,
+          equities rally on optimism. Now the CPI release comes in exactly as
+          expected. What happens?
         </p>
         <p className="mb-4">Often, nothing. Or worse — the market fades.</p>
         <p className="mb-4">
-          Why? Because the good news was already priced in. Without a surprise, there’s no fresh reason to push higher.
+          Why? Because the good news was already priced in. Without a surprise,
+          there’s no fresh reason to push higher.
         </p>
         <p className="mb-6 font-semibold">
-          📌 Lesson: If you’re trading the headline, you’re reacting. If you’re trading the reaction, you’re reading the market’s next move.
+          📌 Lesson: If you’re trading the headline, you’re reacting. If you’re
+          trading the reaction, you’re reading the market’s next move.
         </p>
 
         <hr className="border-zinc-800 my-8" />
@@ -170,12 +200,14 @@ export const TradingEconomicEvents = () => {
                   height={100}
                   className="object-contain"
                   style={{
-                    boxShadow: '0 0 20px rgba(255, 255, 255, 0.2)',
+                    boxShadow: "0 0 20px rgba(255, 255, 255, 0.2)",
                   }}
                 />
               </div>
               <div className="p-6 w-full md:w-2/3">
-                <h3 className="text-white text-lg font-semibold mb-2">{item.title}</h3>
+                <h3 className="text-white text-lg font-semibold mb-2">
+                  {item.title}
+                </h3>
                 <p className="text-zinc-400 text-sm">{item.desc}</p>
               </div>
             </div>
@@ -186,7 +218,10 @@ export const TradingEconomicEvents = () => {
         <h2 className="text-2xl font-semibold text-white mb-4">
           Real Example: Trading a CPI Surprise
         </h2>
-        <p className="mb-4">Let’s say the CPI is expected at 3.4%, but prints at 3.7% — a clear beat.</p>
+        <p className="mb-4">
+          Let’s say the CPI is expected at 3.4%, but prints at 3.7% — a clear
+          beat.
+        </p>
         <ul className="list-disc list-inside space-y-2 mb-4">
           <li>Bond yields spike</li>
           <li>USD rallies</li>
@@ -194,10 +229,14 @@ export const TradingEconomicEvents = () => {
           <li>Gold sells off</li>
         </ul>
         <p className="mb-4">
-          That’s a clean risk-off reaction. But if yields spike and stocks rally anyway, that may indicate the market is ignoring the data — or expecting a policy pivot elsewhere.
+          That’s a clean risk-off reaction. But if yields spike and stocks rally
+          anyway, that may indicate the market is ignoring the data — or
+          expecting a policy pivot elsewhere.
         </p>
         <p className="mb-8">
-          This is where trading the reaction gives you insight beyond the headline — it shows you what traders really believe, and where capital is flowing.
+          This is where trading the reaction gives you insight beyond the
+          headline — it shows you what traders really believe, and where capital
+          is flowing.
         </p>
 
         <hr className="border-zinc-800 my-8" />
@@ -205,13 +244,17 @@ export const TradingEconomicEvents = () => {
           Final Thoughts: Let the Market Reaction Be Your Signal
         </h2>
         <p className="mb-4">
-          If you want to level up your trading, stop reacting to the news and start analyzing the reaction.
+          If you want to level up your trading, stop reacting to the news and
+          start analyzing the reaction.
         </p>
         <p className="mb-4">
-          This shift in mindset puts you in sync with the market’s psychology, not just the narrative.
+          This shift in mindset puts you in sync with the market’s psychology,
+          not just the narrative.
         </p>
         <p className="mb-6">
-          Understanding surprise vs. expectation, spotting priced-in moves, and trading based on how markets respond — not how they “should” respond — is a powerful edge.
+          Understanding surprise vs. expectation, spotting priced-in moves, and
+          trading based on how markets respond — not how they “should” respond —
+          is a powerful edge.
         </p>
         <p className="mb-6 font-semibold">
           Want to trade smarter during high-impact events? <br />
@@ -222,14 +265,17 @@ export const TradingEconomicEvents = () => {
             rel="noopener noreferrer"
           >
             MRKTedge.ai’s real-time dashboard
-          </a>{' '}
-          breaks down expectations, surprise scores, and asset-level reactions — so you’re never guessing, and never late.
+          </a>{" "}
+          breaks down expectations, surprise scores, and asset-level reactions —
+          so you’re never guessing, and never late.
         </p>
 
         <div className="mt-12 border-t border-zinc-800 pt-8">
-          <h3 className="text-xl font-medium text-white mb-4">Share this article</h3>
+          <h3 className="text-xl font-medium text-white mb-4">
+            Share this article
+          </h3>
           <div className="flex flex-wrap gap-4">
-            {['twitter', 'linkedin', 'facebook'].map((platform) => (
+            {["twitter", "linkedin", "facebook"].map((platform) => (
               <button
                 key={platform}
                 onClick={() => handleShare(platform)}
@@ -244,16 +290,24 @@ export const TradingEconomicEvents = () => {
         <div className="mt-12 border-t border-zinc-800 pt-8">
           <div className="flex items-center gap-4">
             <div>
-              <h3 className="text-lg font-medium text-white">Written by MRKT Research Team</h3>
+              <h3 className="text-lg font-medium text-white">
+                Written by MRKT Research Team
+              </h3>
               <p className="text-zinc-400">
-                Follow us on{' '}
-                <a href="https://twitter.com/MRKT_AI" className="text-blue-400 hover:text-blue-300">
+                Follow us on{" "}
+                <a
+                  href="https://twitter.com/MRKT_AI"
+                  className="text-blue-400 hover:text-blue-300"
+                >
                   Twitter
-                </a>{' '}
-                and{' '}
-                <a href="https://instagram.com/mrkt_ai" className="text-blue-400 hover:text-blue-300">
+                </a>{" "}
+                and{" "}
+                <a
+                  href="https://instagram.com/mrkt_ai"
+                  className="text-blue-400 hover:text-blue-300"
+                >
                   Instagram
-                </a>{' '}
+                </a>{" "}
                 for more market insights.
               </p>
             </div>
