@@ -27,7 +27,7 @@ export const AiNewsInterpretation = () => {
           How AI Turns Economic News & Events Into Smarter Trades
         </h1>
         <img
-          src="/headlinestotrades.png"
+          src="/how-ai-interprets.png"
           alt="MRKT platform overview"
           className="w-full h-auto rounded-xl transition-transform duration-300"
           style={{

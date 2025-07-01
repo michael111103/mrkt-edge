@@ -57,7 +57,7 @@ export const TradingEconomicEvents = () => {
           Data
         </h1>
         <Image
-          src="/economicevents.png"
+          src="/trading-economic-events.png"
           alt="Economic Events"
           width={1200}
           height={600}
@@ -88,17 +88,17 @@ export const TradingEconomicEvents = () => {
           }}
         />
         <p className="mt-6">
-          Most traders focus on the actual value. But if you’re reacting to the
-          new release, you’re already behind. Professional traders know that
-          markets don’t move on the news itself — they move on how the news
-          compares to expectations.
+          Most traders focus on the actual value. But if you&apos;re reacting to
+          the new release, you&apos;re already behind. Professional traders know
+          that markets don&apos;t move on the news itself — they move on how the
+          news compares to expectations.
         </p>
-        <p className="mb-4">
+        <p className="mt-6">
           This is why sometimes “good” news sends markets lower, and “bad” news
-          sparks a rally. It’s not about what happened — it’s about whether it
-          was a surprise.
+          sparks a rally. It&apos;s not about what happened — it&apos;s about
+          whether it was a surprise.
         </p>
-        <p className="mb-8">
+        <p className="mt-6">
           Learning how to trade the reaction — not just the headline — is what
           separates smart money from the retail crowd.
         </p>
@@ -110,11 +110,11 @@ export const TradingEconomicEvents = () => {
           Why Trading the Reaction Matters More Than the Data
         </h2>
         <p className="mb-4">
-          Let’s say the U.S. releases a strong jobs report: 250,000 new jobs
-          added. Sounds bullish, right?
+          Let&apos;s say the U.S. releases a strong jobs report: 250,000 new
+          jobs added. Sounds bullish, right?
         </p>
         <p className="mb-4">
-          But if the market was expecting 300,000, that’s a miss — and the
+          But if the market was expecting 300,000, that&apos;s a miss — and the
           market might sell off.
         </p>
         <p className="mb-4">
@@ -122,7 +122,7 @@ export const TradingEconomicEvents = () => {
           250,000, it might trigger a rally.
         </p>
         <p className="mb-6 font-semibold">
-          ✅ Key Insight: The number alone doesn’t move markets — the delta
+          ✅ Key Insight: The number alone doesn&apos;t move markets — the delta
           between expectation and reality does.
         </p>
         <p className="mb-8">
@@ -137,8 +137,8 @@ export const TradingEconomicEvents = () => {
         <p className="mb-4">
           Every high-impact economic release comes with a forecast — often
           compiled from economist surveys or market consensus. This expectation
-          becomes the market’s baseline. Traders position accordingly before the
-          release, which is why:
+          becomes the market&apos;s baseline. Traders position accordingly
+          before the release, which is why:
         </p>
         <ul className="list-disc list-inside space-y-2 mb-4">
           <li>
@@ -152,9 +152,9 @@ export const TradingEconomicEvents = () => {
           </li>
         </ul>
         <p className="mb-6">
-          But it’s not just about “good” or “bad” — it’s about{" "}
-          <strong>relative surprise</strong>. The more the market is caught off
-          guard, the more violent the move.
+          But it&apos;s not just about &quot;good&quot; or &quot;bad&quot; —
+          it&apos;s about <strong>relative surprise</strong>. The more the
+          market is caught off guard, the more violent the move.
         </p>
         <p className="mb-8">
           This is why professional traders obsess over expectations, and why
@@ -174,11 +174,12 @@ export const TradingEconomicEvents = () => {
         <p className="mb-4">Often, nothing. Or worse — the market fades.</p>
         <p className="mb-4">
           Why? Because the good news was already priced in. Without a surprise,
-          there’s no fresh reason to push higher.
+          there&apos;s no fresh reason to push higher.
         </p>
         <p className="mb-6 font-semibold">
-          📌 Lesson: If you’re trading the headline, you’re reacting. If you’re
-          trading the reaction, you’re reading the market’s next move.
+          📌 Lesson: If you&apos;re trading the headline, you&apos;re reacting.
+          If you&apos;re trading the reaction, you&apos;re reading the
+          market&apos;s next move.
         </p>
 
         <hr className="border-zinc-800 my-8" />
@@ -219,8 +220,8 @@ export const TradingEconomicEvents = () => {
           Real Example: Trading a CPI Surprise
         </h2>
         <p className="mb-4">
-          Let’s say the CPI is expected at 3.4%, but prints at 3.7% — a clear
-          beat.
+          Let&apos;s say the CPI is expected at 3.4%, but prints at 3.7% — a
+          clear beat.
         </p>
         <ul className="list-disc list-inside space-y-2 mb-4">
           <li>Bond yields spike</li>
@@ -229,8 +230,8 @@ export const TradingEconomicEvents = () => {
           <li>Gold sells off</li>
         </ul>
         <p className="mb-4">
-          That’s a clean risk-off reaction. But if yields spike and stocks rally
-          anyway, that may indicate the market is ignoring the data — or
+          That&apos;s a clean risk-off reaction. But if yields spike and stocks
+          rally anyway, that may indicate the market is ignoring the data — or
           expecting a policy pivot elsewhere.
         </p>
         <p className="mb-8">
@@ -248,13 +249,13 @@ export const TradingEconomicEvents = () => {
           start analyzing the reaction.
         </p>
         <p className="mb-4">
-          This shift in mindset puts you in sync with the market’s psychology,
-          not just the narrative.
+          This shift in mindset puts you in sync with the market&apos;s
+          psychology, not just the narrative.
         </p>
         <p className="mb-6">
           Understanding surprise vs. expectation, spotting priced-in moves, and
-          trading based on how markets respond — not how they “should” respond —
-          is a powerful edge.
+          trading based on how markets respond — not how they &quot;should&quot;
+          respond — is a powerful edge.
         </p>
         <p className="mb-6 font-semibold">
           Want to trade smarter during high-impact events? <br />
@@ -264,10 +265,10 @@ export const TradingEconomicEvents = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            MRKTedge.ai’s real-time dashboard
+            MRKTedge.ai&apos;s real-time dashboard
           </a>{" "}
           breaks down expectations, surprise scores, and asset-level reactions —
-          so you’re never guessing, and never late.
+          so you&apos;re never guessing, and never late.
         </p>
 
         <div className="mt-12 border-t border-zinc-800 pt-8">
