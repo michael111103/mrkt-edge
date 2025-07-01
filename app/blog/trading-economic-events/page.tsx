@@ -1,12 +1,12 @@
 import { TradingEconomicEvents } from "@/app/components/blog-posts/trading-economic-events";
 import { Metadata } from "next";
 
-const blogTitle = "Trading Economic Events: Why Market Reaction Matters More Than the Data";
+const blogTitle =
+  "Trading Economic Events: How Smart Traders Use Forecast vs. Actual Data to Predict Market Moves";
 const blogDescription =
   "Learn how professional traders use market reactions — not just economic headlines — to gain a trading edge. Discover the power of expectations, surprises, and real-time reaction tracking.";
-const blogUrl =
-  "https://www.mrktedge.ai/blog/trading-economic-events";
-const previewImage = "https://www.mrktedge.ai/marketreactions.png"; 
+const blogUrl = "https://www.mrktedge.ai/blog/trading-economic-events";
+const previewImage = "https://www.mrktedge.ai/marketreactions.png";
 
 export const metadata: Metadata = {
   title: `${blogTitle} | MRKT`,
