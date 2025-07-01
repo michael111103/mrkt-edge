@@ -17,13 +17,6 @@ export async function POST(request: Request) {
           type: "profile",
           attributes: {
             email: email,
-            subscriptions: {
-              email: {
-                marketing: {
-                  consent: "SUBSCRIBED",
-                },
-              },
-            },
           },
         },
       }),
