@@ -142,7 +142,7 @@ export const BloombergPost = () => {
               <img
                 src={feature.image}
                 alt={feature.title}
-                className="w-full rounded-lg mb-2 border border-white/20 shadow-[0_0_20px_rgba(255,255,255,0.3)]"
+                className="w-full rounded-lg mb-2 border mt-4 mb-6 border-white/20 shadow-[0_0_20px_rgba(255,255,255,0.3)]"
               />
               <p>{feature.description}</p>
             </div>
