@@ -27,7 +27,7 @@ export default function BlogPage() {
               />
             </div>
             <div className="p-6 space-y-3">
-              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors line-clamp-2">
+              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors ">
                 How to Use Sentiment Analysis in Stock, Forex, and Crypto Trading
               </h2>
               <div className="flex items-center gap-2 text-sm">
@@ -56,7 +56,7 @@ export default function BlogPage() {
               />
             </div>
             <div className="p-6 space-y-3">
-              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors line-clamp-2">
+              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors ">
                 How to Trade Macroeconomic Events in Forex and Stock Markets
               </h2>
               <div className="flex items-center gap-2 text-sm">
@@ -85,7 +85,7 @@ export default function BlogPage() {
               />
             </div>
             <div className="p-6 space-y-3">
-              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors line-clamp-2">
+              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors ">
                 What is Risk-On vs. Risk-Off Sentiment? A Guide for Traders
               </h2>
               <div className="flex items-center gap-2 text-sm">
@@ -114,7 +114,7 @@ export default function BlogPage() {
               />
             </div>
             <div className="p-6 space-y-3">
-              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors line-clamp-2">
+              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors ">
                 How AI Turns Economic News & Events Into Smarter Trades
               </h2>
               <div className="flex items-center gap-2 text-sm">
@@ -142,7 +142,7 @@ export default function BlogPage() {
               />
             </div>
             <div className="p-6 space-y-3">
-              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors line-clamp-2">
+              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors ">
                 Trading Economic Events: How Smart Traders Use Forecast vs.
                 Actual Data to Predict Market Moves
               </h2>
@@ -171,7 +171,7 @@ export default function BlogPage() {
               />
             </div>
             <div className="p-6 space-y-3">
-              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors line-clamp-2">
+              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors ">
                 MRKT: The Best Bloomberg Terminal Alternative for Traders in
                 2025
               </h2>
@@ -203,7 +203,7 @@ export default function BlogPage() {
               />
             </div>
             <div className="p-6 space-y-3">
-              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors line-clamp-2">
+              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors ">
                 How AI is Revolutionizing Financial Markets in 2025
               </h2>
               <div className="flex items-center gap-2 text-sm">
