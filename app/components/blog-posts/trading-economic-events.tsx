@@ -52,7 +52,7 @@ export const TradingEconomicEvents = () => {
   return (
     <main className="text-zinc-300 px-6 max-w-5xl mx-auto">
       <section className="py-12">
-        <h1 className="text-4xl font-bold text-white mb-4">
+        <h1 className="text-4xl font-normal mb-2 text-white">
           Trading Economic Events: Why Market Reaction Matters More Than the
           Data
         </h1>
