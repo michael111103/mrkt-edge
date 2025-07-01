@@ -13,6 +13,93 @@ export default function BlogPage() {
       <div className="prose prose-invert mx-auto">
         <div className="space-y-8">
 
+          {/* Sentiment Analysis Post */}
+          <Link
+            href="/blog/how-to-use-analysis-sentiment"
+            className="group block"
+          >
+            <div className="aspect-[16/9] relative w-full mb-6 overflow-hidden rounded-lg">
+              <Image
+                src="/sentimentanalysis.png"
+                alt="How to Use Sentiment Analysis in Stock, Forex, and Crypto Trading"
+                fill
+                className="object-contain bg-zinc-900 transition-transform duration-300 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+            </div>
+            <div className="space-y-3">
+              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors">
+                How to Use Sentiment Analysis in Stock, Forex, and Crypto Trading
+              </h2>
+              <div className="flex items-center gap-2">
+                <span className="text-md text-zinc-400">July 3rd, 2025</span>
+                <span className="text-zinc-700">•</span>
+                <span className="text-md text-zinc-400">9 min read</span>
+              </div>
+              <p className="text-zinc-400 line-clamp-2">
+                Learn how sentiment analysis gives you an edge by decoding market emotion — from stocks to forex to crypto. Spot fear, greed, and crowd psychology in real time.
+              </p>
+            </div>
+          </Link>
+
+          {/* Macroeconomic Events Post */}
+          <Link
+            href="/blog/how-to-trade-macroeconomic-events"
+            className="group block"
+          >
+            <div className="aspect-[16/9] relative w-full mb-6 overflow-hidden rounded-lg">
+              <Image
+                src="/macroeconomicevents.png"
+                alt="How to Trade Macroeconomic Events"
+                fill
+                className="object-contain bg-zinc-900 transition-transform duration-300 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+            </div>
+            <div className="space-y-3">
+              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors">
+                How to Trade Macroeconomic Events in Forex and Stock Markets
+              </h2>
+              <div className="flex items-center gap-2">
+                <span className="text-md text-zinc-400">July 2nd, 2025</span>
+                <span className="text-zinc-700">•</span>
+                <span className="text-md text-zinc-400">9 min read</span>
+              </div>
+              <p className="text-zinc-400 line-clamp-2">
+                Master how to trade key macroeconomic events — from CPI to central bank decisions — and anticipate market volatility across forex and stocks with confidence.
+              </p>
+            </div>
+          </Link>
+
+          {/* Risk Sentiment Post */}
+          <Link
+            href="/blog/risk-on-vs-risk-off-sentiment"
+            className="group block"
+          >
+            <div className="aspect-[16/9] relative w-full mb-6 overflow-hidden rounded-lg">
+              <Image
+                src="/whatisriskonoff.png"
+                alt="Risk-On vs. Risk-Off Sentiment Guide"
+                fill
+                className="object-contain bg-zinc-900 transition-transform duration-300 group-hover:scale-105"
+                sizes="(max-width: 768px) 100vw, 768px"
+              />
+            </div>
+            <div className="space-y-3">
+              <h2 className="text-xl font-medium text-white group-hover:text-zinc-300 transition-colors">
+                What is Risk-On vs. Risk-Off Sentiment? A Guide for Traders
+              </h2>
+              <div className="flex items-center gap-2">
+                <span className="text-md text-zinc-400">July 1st, 2025</span>
+                <span className="text-zinc-700">•</span>
+                <span className="text-md text-zinc-400">8 min read</span>
+              </div>
+              <p className="text-zinc-400 line-clamp-2">
+                Learn how to spot risk-on vs. risk-off sentiment shifts to trade smarter across forex, equities, and commodities — and align with global capital flows.
+              </p>
+            </div>
+          </Link>
+
           {/* AI News Interpretation Post */}
           <Link
             href="/blog/how-ai-interprets-economic-news"

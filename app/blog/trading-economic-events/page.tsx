@@ -5,7 +5,7 @@ const blogTitle = "Trading Economic Events: Why Market Reaction Matters More Tha
 const blogDescription =
   "Learn how professional traders use market reactions — not just economic headlines — to gain a trading edge. Discover the power of expectations, surprises, and real-time reaction tracking.";
 const blogUrl =
-  "https://www.mrktedge.ai/blog/trading-economic-events";
+  "https://www.mrktedge.ai/blog/how-to-trade-economic-events";
 const previewImage = "https://www.mrktedge.ai/marketreactions.png"; 
 
 export const metadata: Metadata = {
@@ -40,7 +40,6 @@ export const metadata: Metadata = {
   },
 };
 
-// ✅ INI WAJIB ADA supaya jadi halaman
 export default function Page() {
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">

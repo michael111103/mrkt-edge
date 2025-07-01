@@ -3,7 +3,7 @@
 import Footer from '@/components/Footer';
 
 const blogTitle =
-  'Trading Economic Events: Why Market Reaction Matters More Than the Data';
+  'How AI Interprets Economic News for Smarter Trades';
 const blogUrl = 'https://www.mrktedge.ai/blog/ai-interprest-economic-news';
 
 export const AiNewsInterpretation = () => {
@@ -326,5 +326,3 @@ export const AiNewsInterpretation = () => {
     </main>
   );
 };
-
-export default AiNewsInterpretation;
