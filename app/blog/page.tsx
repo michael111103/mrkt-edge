@@ -154,7 +154,7 @@ export default function BlogPage() {
               <p className="text-zinc-400 line-clamp-3 text-sm">
                 Learn why market reactions — not just the data — drive price
                 action. Discover how to trade economic news like a pro with
-                MRKT's insights and real-time tools.
+                MRKT&apos;s insights and real-time tools.
               </p>
             </div>
           </Link>
@@ -214,7 +214,7 @@ export default function BlogPage() {
               <p className="text-zinc-400 line-clamp-3 text-sm">
                 Discover how AI is transforming financial markets with
                 predictive analytics, real-time processing, and sentiment
-                analysis. Learn how MRKT's cutting-edge AI solutions are shaping
+                analysis. Learn how MRKT&apos;s cutting-edge AI solutions are shaping
                 the future of investing.
               </p>
             </div>
