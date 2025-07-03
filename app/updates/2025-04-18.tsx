@@ -1,19 +1,19 @@
-import React from "react"
-import Footer from "./footer"
-import { useNavigate } from "@tanstack/react-router"
-import { useState } from "react"
-import { Play } from "lucide-react"
+import React from "react";
+import Footer from "./footer";
+
+import { useState } from "react";
+import { Play } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
+} from "@/components/ui/dialog";
 
 interface YouTubeVideoProps {
-  videoId: string
-  title: string
-  thumbnailUrl?: string
+  videoId: string;
+  title: string;
+  thumbnailUrl?: string;
 }
 
 function YouTubeVideoModal({
@@ -21,11 +21,11 @@ function YouTubeVideoModal({
   title,
   thumbnailUrl,
 }: YouTubeVideoProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   // Generate thumbnail URL if not provided
   const thumbnail =
-    thumbnailUrl || `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
+    thumbnailUrl || `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
 
   return (
     <>
@@ -61,7 +61,9 @@ function YouTubeVideoModal({
           </DialogHeader>
           <div className="aspect-video w-full">
             <iframe
-              src={`https://www.youtube.com/embed/${videoId}?autoplay=${isOpen ? 1 : 0}`}
+              src={`https://www.youtube.com/embed/${videoId}?autoplay=${
+                isOpen ? 1 : 0
+              }`}
               title={title}
               className="w-full h-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -71,29 +73,30 @@ function YouTubeVideoModal({
         </DialogContent>
       </Dialog>
     </>
-  )
+  );
 }
 
 const Update20250418: React.FC = () => {
   const getLabelClasses = (type: string) => {
     switch (type) {
       case "New Feature":
-        return "bg-black-500/20 text-purple-400 border border-purple-400/50"
+        return "bg-black-500/20 text-purple-400 border border-purple-400/50";
       case "Improvement":
-        return "bg-black-500/20 text-green-400 border border-green-400/50"
+        return "bg-black-500/20 text-green-400 border border-green-400/50";
       case "Bug Fix":
-        return "bg-black-500/20 text-red-400 border border-red-400/50"
+        return "bg-black-500/20 text-red-400 border border-red-400/50";
       default:
-        return "bg-black-500/20 text-gray-400 border border-gray-400/50"
+        return "bg-black-500/20 text-gray-400 border border-gray-400/50";
     }
-  }
-  const navigate = useNavigate()
+  };
 
   return (
     <div className="relative p-6 pt-14 w-full max-w-3xl border border-gray-700 rounded-lg shadow-md bg-black mb-12 font-sans">
       {/* Top-Left Label */}
       <span
-        className={`absolute top-5 left-5 px-3 py-1 text-xs font-medium rounded bg-black border ${getLabelClasses("New Feature")}`}
+        className={`absolute top-5 left-5 px-3 py-1 text-xs font-medium rounded bg-black border ${getLabelClasses(
+          "New Feature"
+        )}`}
       >
         New Feature
       </span>
@@ -222,7 +225,7 @@ const Update20250418: React.FC = () => {
       {/* "For More Info" & Social Media Logos */}
       <Footer />
     </div>
-  )
-}
+  );
+};
 
-export default Update20250418
+export default Update20250418;

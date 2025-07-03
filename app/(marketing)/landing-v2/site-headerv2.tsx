@@ -29,7 +29,7 @@ const navigation = [
     href: "/blog",
   },
   {
-    name: "Updates",
+    name: "What's New",
     href: "/updates",
   },
 ];

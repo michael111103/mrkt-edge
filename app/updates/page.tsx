@@ -20,10 +20,13 @@ const Changelog: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const sectionsRef = useRef<(HTMLDivElement | null)[]>([]);
   const sidebarRefs = useRef<(HTMLParagraphElement | null)[]>([]);
+  const isProgrammaticScroll = useRef(false); // 👈 new flag
 
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
+        if (isProgrammaticScroll.current) return;
+
         let visibleSection = activeIndex;
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
@@ -37,7 +40,7 @@ const Changelog: React.FC = () => {
         });
         setActiveIndex(visibleSection);
       },
-      { threshold: 0.6 } // 60% of section must be visible to highlight
+      { threshold: 0.6 }
     );
 
     sectionsRef.current.forEach((section) => {
@@ -45,13 +48,24 @@ const Changelog: React.FC = () => {
     });
 
     return () => observer.disconnect();
-  }, []);
+  }, [activeIndex]);
 
   const scrollToUpdate = (index: number) => {
-    sectionsRef.current[index]?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
+    const element = sectionsRef.current[index];
+    if (element) {
+      isProgrammaticScroll.current = true;
+      const offset = 80; // Adjust this if you have a fixed header
+      const elementTop = element.offsetTop;
+
+      window.scrollTo({
+        top: elementTop - offset,
+        behavior: "smooth",
+      });
+
+      setTimeout(() => {
+        isProgrammaticScroll.current = false;
+      }, 600); // Match scroll duration
+    }
 
     setActiveIndex(index);
   };
@@ -71,7 +85,9 @@ const Changelog: React.FC = () => {
           {updates.map((update, index) => (
             <p
               key={update.id}
-              ref={(el) => (sidebarRefs.current[index] = el)}
+              ref={(el) => {
+                if (el) sidebarRefs.current[index] = el;
+              }}
               className={`text-xs transition-all duration-300 cursor-pointer whitespace-nowrap ${
                 index === activeIndex
                   ? "text-white font-bold"
