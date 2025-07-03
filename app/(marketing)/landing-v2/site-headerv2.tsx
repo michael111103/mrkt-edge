@@ -90,7 +90,7 @@ export function SiteHeaderV2({
                   href={item.href}
                   className="text-md font-medium text-white/70 hover:text-white transition-colors"
                 >
-                  {item.name}
+                  {item.name === "What's New" ? <>{item.name} 🚀</> : item.name}
                 </Link>
               )
             )}
@@ -149,7 +149,11 @@ export function SiteHeaderV2({
                       className="block text-base font-medium text-white hover:text-white/70 transition-colors"
                       onClick={() => setMobileMenuOpen(false)}
                     >
-                      {item.name}
+                      {item.name === "What's New" ? (
+                        <>{item.name} 🚀</>
+                      ) : (
+                        item.name
+                      )}
                     </Link>
                   )}
                 </div>
