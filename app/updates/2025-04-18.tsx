@@ -108,20 +108,20 @@ const Update20250418: React.FC = () => {
 
       {/* Intro Paragraph */}
       <p className="text-gray-300 leading-relaxed text-base sm:text-md mb-6">
-        Understanding markets shouldn't feel like decoding chaos. That's why we
-        built MRKT VIEW — a powerful new dashboard that distills macro context,
-        sentiment, capital flows, headlines, and asset trends into a single,
-        intelligent interface.
+        Understanding markets shouldn&apos;t feel like decoding chaos.
+        That&apos;s why we built MRKT VIEW — a powerful new dashboard that
+        distills macro context, sentiment, capital flows, headlines, and asset
+        trends into a single, intelligent interface.
       </p>
 
       <p className="text-gray-300 leading-relaxed text-base sm:text-md mb-6">
         Click on{" "}
-        <span
-          className="text-purple-400 cursor-pointer"
-          onClick={() => navigate({ to: "/home" })}
+        <a
+          href="/home"
+          className="text-purple-400 cursor-pointer hover:text-purple-300 transition-colors"
         >
           Home
-        </span>{" "}
+        </a>{" "}
         in the navigation bar to access MRKT VIEW.
       </p>
 
@@ -148,7 +148,7 @@ const Update20250418: React.FC = () => {
           </span>
           <p>
             Never miss a key release again. View upcoming macro events and tap
-            into MRKT AI's instant analysis to understand potential market
+            into MRKT AI&apos;s instant analysis to understand potential market
             impact.
           </p>
         </li>
@@ -168,9 +168,9 @@ const Update20250418: React.FC = () => {
             🌐 Top Macro & Geopolitical Drivers
           </span>
           <p>
-            MRKT AI reveals what's actually moving markets — interest rates,
-            inflation shocks, policy headlines, and more — with live weights on
-            each driver.
+            MRKT AI reveals what&apos;s actually moving markets — interest
+            rates, inflation shocks, policy headlines, and more — with live
+            weights on each driver.
           </p>
         </li>
 
@@ -191,7 +191,7 @@ const Update20250418: React.FC = () => {
           </span>
           <p>
             Cut through the noise with AI-curated summaries of the most
-            important news shaping today's session.
+            important news shaping today&apos;s session.
           </p>
         </li>
 

@@ -108,9 +108,9 @@ const Update20250515: React.FC = () => {
       {/* Intro Paragraph */}
       <p className="text-gray-300 leading-relaxed text-base sm:text-md mb-6">
         Political events can move markets in an instant — and no figure triggers
-        market reactions like Trump. That's why we built the Trump Tracker —
-        your new real-time feature for monitoring Trump's schedule, headlines,
-        and potential impact on market volatility.
+        market reactions like Trump. That&apos;s why we built the Trump Tracker
+        — your new real-time feature for monitoring Trump&apos;s schedule,
+        headlines, and potential impact on market volatility.
       </p>
 
       <p className="text-gray-300 leading-relaxed text-base sm:text-md mb-6">
@@ -139,9 +139,9 @@ const Update20250515: React.FC = () => {
             📊 Trump Calendar Volatility Probability
           </span>
           <p>
-            Instantly see the probability of market volatility based on Trump's
-            daily schedule — from press briefings to major speeches. Stay one
-            step ahead of potential market-moving events.
+            Instantly see the probability of market volatility based on
+            Trump&apos;s daily schedule — from press briefings to major
+            speeches. Stay one step ahead of potential market-moving events.
           </p>
         </li>
 
@@ -150,7 +150,7 @@ const Update20250515: React.FC = () => {
             🗓️ Full Daily Schedule
           </span>
           <p>
-            Get a complete view of Trump's planned events, appearances, and
+            Get a complete view of Trump&apos;s planned events, appearances, and
             meetings each day — updated live as the schedule evolves. The
             schedule refreshes daily at midnight Eastern Time, or sooner if
             released through social media. Calendar operations are based in the
@@ -160,7 +160,7 @@ const Update20250515: React.FC = () => {
 
         <li className="flex flex-col">
           <span className="text-md font-semibold text-white mb-1">
-            📰 Trump's Official Market Headlines
+            📰 Trump&apos;s Official Market Headlines
           </span>
           <p>
             Track every major headline, statement, or announcement from Trump

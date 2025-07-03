@@ -1,17 +1,17 @@
-import React, { useState } from "react"
-import Footer from "./footer"
-import { Play } from "lucide-react"
+import React, { useState } from "react";
+import Footer from "./footer";
+import { Play } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
+} from "@/components/ui/dialog";
 
 interface YouTubeVideoProps {
-  videoId: string
-  title: string
-  thumbnailUrl?: string
+  videoId: string;
+  title: string;
+  thumbnailUrl?: string;
 }
 
 function YouTubeVideoModal({
@@ -19,11 +19,11 @@ function YouTubeVideoModal({
   title,
   thumbnailUrl,
 }: YouTubeVideoProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   // Generate thumbnail URL if not provided
   const thumbnail =
-    thumbnailUrl || `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`
+    thumbnailUrl || `https://img.youtube.com/vi/${videoId}/maxresdefault.jpg`;
 
   return (
     <>
@@ -59,7 +59,9 @@ function YouTubeVideoModal({
           </DialogHeader>
           <div className="aspect-video w-full">
             <iframe
-              src={`https://www.youtube.com/embed/${videoId}?autoplay=${isOpen ? 1 : 0}`}
+              src={`https://www.youtube.com/embed/${videoId}?autoplay=${
+                isOpen ? 1 : 0
+              }`}
               title={title}
               className="w-full h-full"
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -69,28 +71,30 @@ function YouTubeVideoModal({
         </DialogContent>
       </Dialog>
     </>
-  )
+  );
 }
 
 const getLabelClasses = (type: string) => {
   switch (type) {
     case "Update":
-      return "border-blue-500 text-blue-500"
+      return "border-blue-500 text-blue-500";
     case "New":
-      return "border-green-500 text-green-500"
+      return "border-green-500 text-green-500";
     case "Fix":
-      return "border-red-500 text-red-500"
+      return "border-red-500 text-red-500";
     default:
-      return "border-gray-500 text-gray-500"
+      return "border-gray-500 text-gray-500";
   }
-}
+};
 
 const Update20250511: React.FC = () => {
   return (
     <div className="relative p-6 pt-14 w-full max-w-3xl border border-gray-700 rounded-lg shadow-md bg-black mb-12 font-sans">
       {/* Top-Left Label */}
       <span
-        className={`absolute top-5 left-5 px-3 py-1 text-xs font-medium rounded bg-black border ${getLabelClasses("Update")}`}
+        className={`absolute top-5 left-5 px-3 py-1 text-xs font-medium rounded bg-black border ${getLabelClasses(
+          "Update"
+        )}`}
       >
         Update
       </span>
@@ -103,9 +107,9 @@ const Update20250511: React.FC = () => {
       {/* Intro Paragraph */}
       <p className="text-gray-300 leading-relaxed text-base sm:text-md mb-6">
         Our new FX Dashboard brings the full power of MRKT AI to the currencies
-        market. Whether you're trading the dollar, watching gold, or monitoring
-        central bank decisions — you now have a real-time, intelligent edge at
-        your fingertips.
+        market. Whether you&apos;re trading the dollar, watching gold, or
+        monitoring central bank decisions — you now have a real-time,
+        intelligent edge at your fingertips.
       </p>
 
       {/* Video Preview */}
@@ -123,8 +127,8 @@ const Update20250511: React.FC = () => {
           <p>
             See a real-time summary for each major currency. Get intraday bias
             (bullish, bearish, neutral), key macro context, and direct insight
-            into what's driving price action — from interest rate decisions to
-            commodity shifts.
+            into what&apos;s driving price action — from interest rate decisions
+            to commodity shifts.
           </p>
         </li>
 
@@ -166,10 +170,10 @@ const Update20250511: React.FC = () => {
 
       {/* Closing Paragraph */}
       <p className="text-gray-300 leading-relaxed text-base sm:text-md mb-8">
-        This isn't just an upgrade — it's a complete reimagination of how to
-        trade global currencies. Powered by MRKT AI, the FX Dashboard turns
-        real-time noise into clear, actionable intelligence. Now live for all
-        Pro subscribers.
+        This isn&apos;t just an upgrade — it&apos;s a complete reimagination of
+        how to trade global currencies. Powered by MRKT AI, the FX Dashboard
+        turns real-time noise into clear, actionable intelligence. Now live for
+        all Pro subscribers.
       </p>
 
       <hr className="border-gray-700 w-full mb-6" />
@@ -177,7 +181,7 @@ const Update20250511: React.FC = () => {
       {/* Footer */}
       <Footer />
     </div>
-  )
-}
+  );
+};
 
-export default Update20250511
+export default Update20250511;
