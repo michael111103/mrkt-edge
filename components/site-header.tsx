@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Instagram, Menu, Twitter, X } from "lucide-react";
+import { Instagram, Menu, Rocket, Twitter, X } from "lucide-react";
 import { useState } from "react";
 import { redirectToAuth } from "@/lib/utils";
 import posthog from "posthog-js";
@@ -11,14 +11,7 @@ const navigation = [
     name: "Features",
     href: "#features",
   },
-  {
-    name: "Blogs",
-    href: "/blog",
-  },
-  {
-    name: "Testimonials",
-    href: "#testimonials",
-  },
+
   {
     name: "Pricing",
     href: "#pricing",
@@ -26,6 +19,18 @@ const navigation = [
   {
     name: "FAQ",
     href: "#faq",
+  },
+  {
+    name: "Contact",
+    href: "#faq",
+  },
+  {
+    name: "Blogs",
+    href: "/blog",
+  },
+  {
+    name: "What's New",
+    href: "/updates",
   },
 ];
 
@@ -85,26 +90,20 @@ export function SiteHeader({
                   key={item.name}
                   href={item.href}
                   className="text-md font-medium text-white/70 hover:text-white transition-colors"
+                  onClick={() => {
+                    posthog.capture("nav_clicked", {
+                      href: item.href,
+                      variant: posthog.get_property("homepage_variant"),
+                    });
+                  }}
                 >
-                  {item.name}
+                  {item.name === "What's New" ? <>{item.name} 🚀</> : item.name}
                 </Link>
               )
             )}
           </nav>
 
           <div className="flex items-center gap-4">
-            <a
-              href="https://x.com/MRKT_AI"
-              className="text-white/70 hover:text-white transition-colors"
-            >
-              <Twitter className="h-5 w-5" />
-            </a>
-            <a
-              href="https://instagram.com/mrkt_ai"
-              className="text-white/70 hover:text-white transition-colors"
-            >
-              <Instagram className="h-5 w-5" />
-            </a>
             <button
               className="text-sm font-medium px-4 py-2 bg-gradient-to-r from-violet-600 to-indigo-600 rounded-md hover:from-violet-500 hover:to-indigo-500 transition-all"
               onClick={() => redirectToAuth({ cta: "header_cta" })}

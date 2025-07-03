@@ -8,10 +8,6 @@ import posthog from "posthog-js";
 
 const navigation = [
   {
-    name: "Testimonials",
-    href: "#testimonials",
-  },
-  {
     name: "Features",
     href: "#features",
   },
@@ -25,12 +21,16 @@ const navigation = [
     href: "#faq",
   },
   {
+    name: "Contact",
+    href: "#contact",
+  },
+  {
     name: "Blogs",
     href: "/blog",
   },
   {
-    name: "Contact",
-    href: "#faq",
+    name: "What's New",
+    href: "/updates",
   },
 ];
 
@@ -89,8 +89,14 @@ export function SiteHeaderV2({
                   key={item.name}
                   href={item.href}
                   className="text-md font-medium text-white/70 hover:text-white transition-colors"
+                  onClick={() => {
+                    posthog.capture("nav_clicked", {
+                      href: item.href,
+                      variant: posthog.get_property("homepage_variant"),
+                    });
+                  }}
                 >
-                  {item.name}
+                  {item.name === "What's New" ? <>{item.name} 🚀</> : item.name}
                 </Link>
               )
             )}
@@ -149,7 +155,11 @@ export function SiteHeaderV2({
                       className="block text-base font-medium text-white hover:text-white/70 transition-colors"
                       onClick={() => setMobileMenuOpen(false)}
                     >
-                      {item.name}
+                      {item.name === "What's New" ? (
+                        <>{item.name} 🚀</>
+                      ) : (
+                        item.name
+                      )}
                     </Link>
                   )}
                 </div>
