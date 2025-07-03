@@ -105,7 +105,9 @@ const Changelog: React.FC = () => {
           {updates.map((update, index) => (
             <div
               key={update.id}
-              ref={(el) => (sectionsRef.current[index] = el)}
+              ref={(el) => {
+                sectionsRef.current[index] = el;
+              }}
               className="pb-24"
             >
               {update.component}
