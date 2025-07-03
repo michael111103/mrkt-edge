@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Instagram, Menu, Twitter, X } from "lucide-react";
+import { Instagram, Menu, Rocket, Twitter, X } from "lucide-react";
 import { useState } from "react";
 import { redirectToAuth } from "@/lib/utils";
 import posthog from "posthog-js";
@@ -74,35 +74,24 @@ export function SiteHeader({
           <nav className="hidden md:flex items-center gap-6">
             {navigation.map((item) =>
               item.href.startsWith("#") ? (
-                item.name === "Updates" ? (
-                  //  Changelog uses <Link> for new page navigation
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    className="text-md font-medium text-white/70 hover:text-white transition-colors"
-                  >
-                    {item.name}
-                  </Link>
-                ) : (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    className="text-md font-medium text-white/70 hover:text-white transition-colors"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item);
-                    }}
-                  >
-                    {item.name}
-                  </a>
-                )
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="text-md font-medium text-white/70 hover:text-white transition-colors"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(item);
+                  }}
+                >
+                  {item.name}
+                </a>
               ) : (
                 <Link
                   key={item.name}
                   href={item.href}
                   className="text-md font-medium text-white/70 hover:text-white transition-colors"
                 >
-                  {item.name}
+                  {item.name === "What's New" ? <>{item.name} 🚀</> : item.name}
                 </Link>
               )
             )}
