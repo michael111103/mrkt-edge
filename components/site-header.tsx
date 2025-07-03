@@ -90,6 +90,12 @@ export function SiteHeader({
                   key={item.name}
                   href={item.href}
                   className="text-md font-medium text-white/70 hover:text-white transition-colors"
+                  onClick={() => {
+                    posthog.capture("nav_clicked", {
+                      href: item.href,
+                      variant: posthog.get_property("homepage_variant"),
+                    });
+                  }}
                 >
                   {item.name === "What's New" ? <>{item.name} 🚀</> : item.name}
                 </Link>
