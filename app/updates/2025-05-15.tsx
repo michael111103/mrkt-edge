@@ -113,19 +113,6 @@ const Update20250515: React.FC = () => {
         headlines, and potential impact on market volatility.
       </p>
 
-      <p className="text-gray-300 leading-relaxed text-base sm:text-md mb-6">
-        Click on{" "}
-        <span
-          className="text-purple-400 cursor-pointer"
-          onClick={() =>
-            navigate({ to: "/calendar", search: { tab: "trump" } })
-          }
-        >
-          Trump Tracker
-        </span>{" "}
-        in the Calendar navigation bar to access the Trump Tracker.
-      </p>
-
       {/* Demo Video */}
       <YouTubeVideoModal
         videoId="OlQtKMIDOfg"
@@ -172,7 +159,7 @@ const Update20250515: React.FC = () => {
 
       {/* Closing Paragraph */}
       <p className="text-gray-300 leading-relaxed text-base sm:text-md mb-8">
-        Whether it's a press conference, a rally speech, or an unexpected
+        Whether it&apos;s a press conference, a rally speech, or an unexpected
         comment, MRKT keeps you plugged into the political catalysts that matter
         most. Trump Tracker is now live for all Pro subscribers inside MRKT.
       </p>

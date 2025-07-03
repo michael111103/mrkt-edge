@@ -1,21 +1,20 @@
-import React, { useState } from "react"
-import Footer from "./footer"
-import { Play, Zap, Eye, Heart } from "lucide-react"
+import React, { useState } from "react";
+import { Play, Zap, Eye, Heart } from "lucide-react";
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
+} from "@/components/ui/dialog";
 
 interface VideoModalProps {
-  videoSrc: string
-  title: string
-  thumbnailUrl?: string
+  videoSrc: string;
+  title: string;
+  thumbnailUrl?: string;
 }
 
 function VideoModal({ videoSrc, title, thumbnailUrl }: VideoModalProps) {
-  const [isOpen, setIsOpen] = useState(false)
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
@@ -64,28 +63,30 @@ function VideoModal({ videoSrc, title, thumbnailUrl }: VideoModalProps) {
         </DialogContent>
       </Dialog>
     </>
-  )
+  );
 }
 
 const getLabelClasses = (type: string) => {
   switch (type) {
     case "Update":
-      return "border-blue-500 text-blue-500"
+      return "border-blue-500 text-blue-500";
     case "New":
-      return "border-green-500 text-green-500"
+      return "border-green-500 text-green-500";
     case "Fix":
-      return "border-red-500 text-red-500"
+      return "border-red-500 text-red-500";
     default:
-      return "border-gray-500 text-gray-500"
+      return "border-gray-500 text-gray-500";
   }
-}
+};
 
 const Update20250625: React.FC = () => {
   return (
     <div className="relative p-6 pt-14 w-full max-w-3xl border border-gray-700 rounded-lg shadow-md bg-black mb-12 font-sans">
       {/* Top-Left Label */}
       <span
-        className={`absolute top-5 left-5 px-3 py-1 text-xs font-medium rounded bg-black border ${getLabelClasses("Update")}`}
+        className={`absolute top-5 left-5 px-3 py-1 text-xs font-medium rounded bg-black border ${getLabelClasses(
+          "Update"
+        )}`}
       >
         Update
       </span>
@@ -97,8 +98,8 @@ const Update20250625: React.FC = () => {
 
       {/* Intro Paragraph */}
       <p className="text-gray-300 leading-relaxed text-base sm:text-md mb-6">
-        3+ reactions required for "hot" status — reducing noise and focusing on
-        truly significant market events. Only the most impactful,
+        3+ reactions required for &quot;hot&quot; status — reducing noise and
+        focusing on truly significant market events. Only the most impactful,
         community-validated news gets flagged. The collective wisdom of traders
         now works harder to surface only the most impactful market intelligence.
       </p>
@@ -108,8 +109,8 @@ const Update20250625: React.FC = () => {
             🔥 Enhanced Visual Indicators
           </span>
           <p>
-            Orange theming, flame icons, and "HOT" badges make it instantly
-            clear which headlines have strong community validation.
+            Orange theming, flame icons, and &quot;HOT&quot; badges make it
+            instantly clear which headlines have strong community validation.
           </p>
         </li>
 
@@ -140,7 +141,7 @@ const Update20250625: React.FC = () => {
             <span className="text-white mt-0.5">•</span>
             <div>
               <span className="text-white font-medium">
-                Toggle "MRKT Trader Alerts"
+                Toggle &quot;MRKT Trader Alerts&quot;
               </span>{" "}
               to view hot headlines only
             </div>
@@ -166,7 +167,7 @@ const Update20250625: React.FC = () => {
         </ul>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Update20250625
+export default Update20250625;
