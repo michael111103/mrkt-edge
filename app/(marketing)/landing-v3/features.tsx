@@ -30,7 +30,11 @@ export default function FeaturesSection() {
         </div>
       }
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mt-8 sm:mt-12"></div>
+      <img
+        src="/features/features.png"
+        alt="Hero Image"
+        className="w-full h-auto"
+      />
     </Section>
   );
 }

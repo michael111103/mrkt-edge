@@ -4,6 +4,10 @@ import { MarqueeSection } from "./marquees";
 import TestimonialsSection from "./testimonials";
 import ProblemSection from "./problem-section";
 import FeaturesSection from "./features";
+import { AnimatedNotifications } from "./notification";
+import PricingSection from "./pricing";
+import FAQSection from "@/components/landing/faq-section";
+import ContactSection from "./contact";
 
 const LandingV2 = () => {
   return (
@@ -19,6 +23,47 @@ const LandingV2 = () => {
       </div>
       <div className="mt-24 mb-24 mx-24">
         <FeaturesSection />
+      </div>
+      <div className="mt-24 mb-24 mx-24">
+        <div className="flex flex-col-reverse lg:flex-row justify-center items-center">
+          <div>
+            <div className="flex justify-center items-center relative">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/iphone.png"
+                alt="iPhone"
+                className="w-[320px] h-auto"
+              />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <AnimatedNotifications />
+              </div>
+            </div>
+          </div>
+          <div className="text-center lg:text-left p-8 lg:p-0 lg:w-[500px] lg:h-[500px]">
+            <h1 className="text-4xl font-bold text-white lg:ml-8">
+              Realtime Notifications
+            </h1>
+            <p className="text-white lg:ml-8 pb-8">
+              Never miss a market-moving headline again
+            </p>
+            <p className="text-gray-400 lg:ml-8 md:w-[400px]">
+              Get instant alerts on mobile and desktop to stay ahead of breaking
+              news and key market shifts.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <PricingSection />
+      </div>
+
+      <div>
+        <FAQSection />
+      </div>
+
+      <div>
+        <ContactSection />
       </div>
     </div>
   );

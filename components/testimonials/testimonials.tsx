@@ -1,5 +1,5 @@
 import { cn } from "@/lib/utils";
-import Marquee from "@/components/magicui/marquee";
+import { Marquee } from "@/components/magicui/marquee";
 import { StarFilledIcon } from "@radix-ui/react-icons";
 import Section from "../landing/section";
 import { useEffect, useState } from "react";

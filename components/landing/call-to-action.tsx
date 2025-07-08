@@ -2,7 +2,7 @@
 
 import { buttonVariants } from "@/components/ui/button";
 import { cn, redirectToAuth } from "@/lib/utils";
-import Marquee from "@/components/magicui/marquee";
+import { Marquee } from "@/components/magicui/marquee";
 import { motion, useAnimation, useInView } from "framer-motion";
 import {
   BarChart2,
