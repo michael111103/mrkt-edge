@@ -1,10 +1,11 @@
 interface SectionProps {
   id?: string;
   title?: string;
-  subtitle?: string;
+  subtitle?: React.ReactNode;
   description?: string;
   children?: React.ReactNode;
   className?: string;
+  textCenter?: boolean;
 }
 
 export default function Section({
@@ -14,13 +15,18 @@ export default function Section({
   description,
   children,
   className,
+  textCenter = true,
 }: SectionProps) {
   const sectionId = title ? title.toLowerCase().replace(/\s+/g, "-") : id;
   return (
     <section id={id || sectionId}>
       <div className={className}>
         <div className="relative container mx-auto px-4 py-16 max-w-7xl">
-          <div className="text-center space-y-4 pb-6 mx-auto">
+          <div
+            className={`${
+              textCenter ? "text-center" : "text-left"
+            } space-y-4 pb-6 mx-auto`}
+          >
             {title && (
               <h2 className="text-md text-primary font-mono font-medium tracking-wider uppercase">
                 {title}

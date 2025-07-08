@@ -14,7 +14,7 @@ import { PressSection } from "@/components/landing/press-section";
 
 import posthog from "posthog-js";
 import { PostHogProvider, useFeatureFlagVariantKey } from "posthog-js/react";
-import LandingV2 from "./landing-v2/landingv2";
+import LandingV3 from "./landing-v3/landingv3";
 import { useEffect, useState } from "react";
 import { Suspense } from "react";
 import { EmailPopup } from "@/components/EmailPopup";
@@ -81,7 +81,7 @@ export default function Page() {
     <>
       <PostHogProvider client={posthog}>
         {homepageVariant === "v2" ? (
-          <LandingV2 />
+          <LandingV3 />
         ) : (
           <>
             <SiteHeader />
