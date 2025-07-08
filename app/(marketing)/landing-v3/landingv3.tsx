@@ -8,6 +8,9 @@ import { AnimatedNotifications } from "./notification";
 import PricingSection from "./pricing";
 import FAQSection from "@/components/landing/faq-section";
 import ContactSection from "./contact";
+import { CallToAction } from "@/components/landing/call-to-action";
+import SubscribeSection from "./subscribe";
+import Footer from "./footer";
 
 const LandingV2 = () => {
   return (
@@ -54,17 +57,12 @@ const LandingV2 = () => {
         </div>
       </div>
 
-      <div>
-        <PricingSection />
-      </div>
-
-      <div>
-        <FAQSection />
-      </div>
-
-      <div>
-        <ContactSection />
-      </div>
+      <PricingSection />
+      <FAQSection />
+      <ContactSection />
+      <CallToAction />
+      <SubscribeSection />
+      <Footer />
     </div>
   );
 };
