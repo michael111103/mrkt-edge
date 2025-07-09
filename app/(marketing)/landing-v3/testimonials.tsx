@@ -116,7 +116,7 @@ export default function TestimonialsSection() {
       title="Users Reviews"
       subtitle={
         <div className="flex flex-col items-center justify-center sm:flex-row sm:items-center sm:justify-center">
-          <span className="flex items-center justify-center">
+          <span className="flex flex-col sm:flex-row items-center justify-center">
             What our users are saying
             <span className="text-muted-foreground text-sm px-3 flex items-center justify-center">
               on
