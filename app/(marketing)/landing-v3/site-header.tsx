@@ -34,7 +34,7 @@ const navigation = [
   },
 ];
 
-export function SiteHeaderV2({
+export function SiteHeader({
   onNavigate,
 }: {
   onNavigate?: (href: string) => void;

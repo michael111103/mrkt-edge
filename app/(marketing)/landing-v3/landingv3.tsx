@@ -1,4 +1,4 @@
-import { SiteHeaderV2 } from "../landing-v2/site-headerv2";
+import { SiteHeader } from "./site-header";
 import { Hero } from "./hero";
 import { MarqueeSection } from "./marquees";
 import TestimonialsSection from "./testimonials";
@@ -15,7 +15,7 @@ import Footer from "./footer";
 const LandingV2 = () => {
   return (
     <div className="h-screen overflow-y-auto overflow-x-hidden">
-      <SiteHeaderV2 />
+      <SiteHeader />
       <Hero />
       <MarqueeSection />
 

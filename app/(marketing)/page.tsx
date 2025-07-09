@@ -80,44 +80,7 @@ export default function Page() {
   return (
     <>
       <PostHogProvider client={posthog}>
-        {homepageVariant === "v2" ? (
-          <LandingV3 />
-        ) : (
-          <>
-            <SiteHeader />
-            <Suspense fallback={null}>
-              <EmailPopup />
-            </Suspense>
-            <div className="h-screen overflow-y-auto overflow-x-hidden">
-              <div className="pt-[78px]">
-                <IntroSection />
-              </div>
-              <div className="mt-24">
-                <PressSection />
-              </div>
-              <div className="mt-24">
-                <ProblemSection />
-              </div>
-
-              <FeatureShowcase />
-              <div className="-mt-72">
-                <Testimonials />
-              </div>
-              {/* <PartnersSection /> */}
-              <div className="mt-32">
-                <PricingSection />
-              </div>
-              <FAQSection />
-              <CallToAction />
-              <div className="mt-24">
-                <SupportSection />
-              </div>
-              <div className="mt-24">
-                <Footer />
-              </div>
-            </div>
-          </>
-        )}
+        <LandingV3 />
       </PostHogProvider>
     </>
   );
