@@ -125,7 +125,6 @@ export function CallToAction() {
     if (isInView) {
       posthog.capture("call_to_action_viewed", {
         once: true,
-        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInView]);

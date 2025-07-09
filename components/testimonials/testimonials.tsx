@@ -182,7 +182,6 @@ export default function Testimonials() {
     if (isInView) {
       posthog.capture("testimonials_viewed", {
         once: true,
-        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInView]);

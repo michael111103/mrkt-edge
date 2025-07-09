@@ -106,7 +106,6 @@ export default function TestimonialsSection() {
     if (isInView) {
       posthog.capture("testimonials_section_viewed", {
         once: true,
-        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInView]);

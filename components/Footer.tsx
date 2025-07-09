@@ -95,7 +95,6 @@ const Footer: React.FC = () => {
                     onClick={() => {
                       posthog.capture("social_link_clicked", {
                         platform: social.name,
-                        variant: posthog.get_property("homepage_variant"),
                       });
                     }}
                   >

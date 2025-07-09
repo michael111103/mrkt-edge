@@ -79,7 +79,6 @@ export default function PricingSection() {
     if (isInView) {
       posthog.capture("pricing_section_viewed", {
         isYearly,
-        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInView, isYearly]);

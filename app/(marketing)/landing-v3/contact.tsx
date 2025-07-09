@@ -13,7 +13,6 @@ export default function ContactSection() {
     if (isInView) {
       posthog.capture("contact_section_viewed", {
         once: true,
-        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInView]);

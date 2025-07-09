@@ -13,7 +13,9 @@ export default function FeatureShowcase() {
   const [activeFeature, setActiveFeature] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(false);
   const [isInView, setIsInView] = useState(false);
-  const [isMobile, setIsMobile] = useState(typeof window !== "undefined" && window.innerWidth <= 768);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== "undefined" && window.innerWidth <= 768
+  );
   const sectionRef = useRef<HTMLDivElement>(null);
   const ref = useRef(null);
   const isInViewTracking = useInView(ref, { once: true, margin: "-100px" });
@@ -22,10 +24,10 @@ export default function FeatureShowcase() {
     const checkMobile = () => {
       setIsMobile(window.innerWidth <= 768);
     };
-    
+
     checkMobile();
     window.addEventListener("resize", checkMobile);
-    
+
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
@@ -33,7 +35,6 @@ export default function FeatureShowcase() {
     if (isInViewTracking) {
       posthog.capture("feature_showcase_viewed", {
         once: true,
-        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInViewTracking]);
@@ -90,7 +91,6 @@ export default function FeatureShowcase() {
     };
   }, [activeFeature, isTransitioning, isInView]);
 
-
   return (
     <Section
       title="Features"
@@ -118,7 +118,6 @@ export default function FeatureShowcase() {
                       onClick={() => {
                         posthog.capture("feature_showcase_tab_clicked", {
                           feature: feature.tab,
-                          variant: posthog.get_property("homepage_variant"),
                         });
                         if (isTransitioning) return;
                         setIsTransitioning(true);

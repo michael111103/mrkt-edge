@@ -15,7 +15,6 @@ export default function FeaturesSection() {
     if (isInView) {
       posthog.capture("features_section_viewed", {
         once: true,
-        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInView]);

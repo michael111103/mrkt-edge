@@ -39,7 +39,6 @@ export function EmailPopup() {
   const handleSubmit = async (e: React.FormEvent) => {
     posthog.capture("email_popup_submitted", {
       email,
-      variant: posthog.get_property("homepage_variant"),
     });
     e.preventDefault();
     setLoading(true);

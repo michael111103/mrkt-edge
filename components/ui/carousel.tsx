@@ -214,9 +214,7 @@ const CarouselPrevious = React.forwardRef<
       )}
       disabled={!canScrollPrev}
       onClick={() => {
-        posthog.capture("carousel_previous_clicked", {
-          variant: posthog.get_property("homepage_variant"),
-        });
+        posthog.capture("carousel_previous_clicked");
         scrollPrev();
       }}
       {...props}
@@ -248,9 +246,7 @@ const CarouselNext = React.forwardRef<
       )}
       disabled={!canScrollNext}
       onClick={() => {
-        posthog.capture("carousel_next_clicked", {
-          variant: posthog.get_property("homepage_variant"),
-        });
+        posthog.capture("carousel_next_clicked");
         scrollNext();
       }}
       {...props}
