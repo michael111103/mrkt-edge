@@ -9,7 +9,7 @@ import HeadlineAnalysisMock from "../mocks/HeadlineAnalysisMock";
 import Section from "./section";
 import { DataPredictionList } from "../mocks/DataPredictionList";
 import EconomicSummaryMock from "../mocks/EconomicSummaryMock";
-import Marquee from "../magicui/marquee";
+import { Marquee } from "../magicui/marquee";
 import EventAnalysisMock from "../mocks/EventAnalysisMock";
 import DataPredictionMock from "../mocks/DataPredictionMock";
 import MarketImpactMock from "../mocks/MarketImpactMock";
