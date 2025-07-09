@@ -52,7 +52,6 @@ export default function ProblemSection() {
   return (
     <Section
       title="Become a Real Trader"
-      textCenter={false}
       subtitle={
         <div>
           Real consistency comes from understanding the fundamentals that

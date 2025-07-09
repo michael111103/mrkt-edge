@@ -18,15 +18,13 @@ const LandingV2 = () => {
       <SiteHeaderV2 />
       <Hero />
       <MarqueeSection />
-      <div className="mt-24 mb-24 mx-24">
-        <TestimonialsSection />
-      </div>
-      <div className="mt-24 mb-24 mx-24">
-        <ProblemSection />
-      </div>
-      <div className="mt-24 mb-24 mx-24">
-        <FeaturesSection />
-      </div>
+
+      <TestimonialsSection />
+
+      <ProblemSection />
+
+      <FeaturesSection />
+
       <div className="mt-24 mb-24 mx-24">
         <div className="flex flex-col-reverse lg:flex-row justify-center items-center">
           <div>

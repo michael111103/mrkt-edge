@@ -1,44 +1,22 @@
 "use client";
 
-import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 
-import { cn, redirectToAuth } from "@/lib/utils";
-import { BorderBeam } from "@/components/magicui/border-beam";
-import posthog from "posthog-js";
-
-const tabs = [
-  {
-    id: "home",
-    label: "Home",
-    image: "/mrkt_view.png",
-  },
-  {
-    id: "currencies",
-    label: "Currencies",
-    image: "/currencies_dashboard.png",
-  },
-  {
-    id: "equities",
-    label: "Equities",
-    image: "/equities_dashboard.png",
-  },
-];
+import { redirectToAuth } from "@/lib/utils";
 
 export const Hero = () => {
   return (
     <>
       <div>
         <section id="hero" className="relative mx-auto sm:mt-24">
-          <div className="flex flex-col lg:flex-row items-center gap-12">
+          <div className="mt-24 flex flex-col lg:flex-row items-center gap-12">
             {/* Text and button section */}
-            <div className="ml-[8rem] flex-1">
+            <div className="lg:ml-[8rem] flex-1">
               <div className="text-left mx-auto max-w-[500px] ">
-                <h1 className="mt-4 bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-4 sm:pb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-none tracking-tight text-transparent translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
+                <h1 className="mt-4 ml-5 sm:ml-0 bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-4 sm:pb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-none tracking-tight text-transparent translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
                   Trade Like A <br></br>Market Maker
                 </h1>
-                <h3 className="text-lg sm:text-xl text-balance text-muted-foreground mb-6 max-w-[50rem]">
+                <h3 className="text-lg ml-5 sm:ml-0 sm:text-xl text-balance text-muted-foreground mb-6 max-w-[50rem]">
                   We deliver institutional-grade data to retail traders,
                   simplified and{" "}
                   <span className="bg-gradient-to-r from-violet-700 via-blue-600 to-violet-700 dark:from-violet-500 dark:via-blue-400 dark:to-violet-500 bg-clip-text text-transparent"></span>
@@ -128,7 +106,7 @@ export const Hero = () => {
                     </div>
                   </div>
                 </div>
-                <div className="py-6">
+                <div className="py-6 flex justify-center lg:justify-start">
                   <motion.button
                     className="inline-flex items-center justify-center px-20 py-3 text-md font-medium transition-colors rounded-full
                     bg-gradient-to-r from-violet-600 to-blue-600 dark:from-violet-500 dark:to-blue-500

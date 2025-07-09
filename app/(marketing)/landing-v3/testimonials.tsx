@@ -113,17 +113,19 @@ export default function TestimonialsSection() {
   return (
     <Section
       className="flex flex-col"
-      textCenter={false}
+      textCenter={true}
       title="Users Reviews"
       subtitle={
-        <div className="flex">
-          What our users are saying{" "}
-          <span className="text-muted-foreground text-sm px-3 flex justify-center items-center">
-            on
+        <div className="flex flex-col items-center justify-center sm:flex-row sm:items-center sm:justify-center">
+          <span className="flex items-center justify-center">
+            What our users are saying
+            <span className="text-muted-foreground text-sm px-3 flex items-center justify-center">
+              on
+            </span>
           </span>
-          <div className="flex justify-center items-center">
+          <div className="flex items-center justify-center mt-2 sm:mt-0 sm:ml-2">
             <Star className="h-8 w-8 text-[#00B67A] fill-[#00B67A]" />
-            Trustpilot
+            <span className="ml-1">Trustpilot</span>
           </div>
         </div>
       }
