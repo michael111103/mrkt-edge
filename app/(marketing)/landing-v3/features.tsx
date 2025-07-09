@@ -23,7 +23,7 @@ export default function FeaturesSection() {
     <Section
       title="Features"
       subtitle={
-        <div className="text-center mx-auto w-[60%]">
+        <div className="text-center mx-auto sm:w-[60%]">
           One stop shop{" "}
           <span className="text-purple-500"> for full market coverage</span>{" "}
           with MRKT AI insights

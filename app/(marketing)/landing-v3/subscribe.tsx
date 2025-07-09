@@ -25,7 +25,7 @@ export default function SubscribeSection() {
               </p>
             </div>
 
-            <div className="w-1/4">
+            <div className="w-full sm:w-1/4">
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <div className="relative">
                   <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />

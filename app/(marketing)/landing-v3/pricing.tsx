@@ -150,9 +150,12 @@ export default function PricingSection() {
             {/* Always rendered for consistent layout */}
             <span
               className={cn(
-                "ml-2 inline-flex items-center rounded-full bg-green-500/20 px-2 py-1 text-xs font-medium text-green-500 transition-opacity duration-300",
+                "inline-flex items-center rounded-full bg-green-500/20 px-2 py-1 text-xs font-medium text-green-500 transition-opacity duration-300",
+                "sm:ml-2", // margin-left on small screens and up
+                "ml-0 mx-auto sm:mx-0", // center on mobile, left on sm+
                 isYearly ? "opacity-100 visible" : "opacity-0 invisible"
               )}
+              style={{ display: "block" }}
             >
               Save 17%
             </span>

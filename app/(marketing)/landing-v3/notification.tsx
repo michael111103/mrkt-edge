@@ -115,7 +115,7 @@ export function AnimatedNotifications({ className }: { className?: string }) {
   return (
     <div
       className={cn(
-        "relative flex mt-6 h-[250px] w-full flex-col overflow-hidden p-2",
+        "relative flex mt-6 h-[200px] md:h-[250px] w-full flex-col overflow-hidden p-2",
         className
       )}
     >
