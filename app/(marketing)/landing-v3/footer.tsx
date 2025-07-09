@@ -19,22 +19,29 @@ export default function Footer() {
           <div className="flex flex-wrap gap-3">
             <a
               className="flex items-center gap-2 border px-4 py-2 rounded-full"
-              href="#"
+              target="_blank"
+              href="https://www.instagram.com/mrkt_ai/"
             >
               <Instagram size={16} /> mrkt_ai
             </a>
             <a
               className="flex items-center gap-2 border px-4 py-2 rounded-full"
-              href="#"
+              target="_blank"
+              href="https://www.tiktok.com/@mrkt_ai"
             >
-              <svg width="16" height="16" fill="currentColor">
-                <path d="M9.5 5.5v-2h2v2h2v2h-2v2h-2v-2h-2v-2h2z" />
+              <svg width="16" height="16" viewBox="0 0 48 48" fill="none">
+                <g>
+                  <path
+                    d="M32 6c0 4.418 3.582 8 8 8v6.5c-3.31 0-6.5-1.07-8.99-2.89V32c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10c.34 0 .68.02 1.01.05V28.1A4 4 0 1 0 28 32V6h4z"
+                    fill="currentColor"
+                  />
+                </g>
               </svg>{" "}
               TikTok
             </a>
             <a
               className="flex items-center gap-2 border px-4 py-2 rounded-full"
-              href="#"
+              href="https://discord.gg/5pghaPmAs9"
             >
               <svg width="16" height="16" fill="currentColor">
                 <path d="M6 2a2 2 0 0 0-2 2v8l2-2h8a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H6z" />
@@ -43,13 +50,15 @@ export default function Footer() {
             </a>
             <a
               className="flex items-center gap-2 border px-4 py-2 rounded-full"
-              href="#"
+              target="_blank"
+              href="https://www.linkedin.com/company/mrktedge-ai/about/"
             >
               <Linkedin size={16} /> LinkedIn
             </a>
             <a
               className="flex items-center gap-2 border px-4 py-2 rounded-full"
-              href="#"
+              target="_blank"
+              href="https://x.com/MRKT_AI"
             >
               <svg width="16" height="16" fill="currentColor">
                 <path d="M5 3h6v1H5V3zm0 2h4v1H5V5zm0 2h6v1H5V7z" />
@@ -58,7 +67,8 @@ export default function Footer() {
             </a>
             <a
               className="flex items-center gap-2 border px-4 py-2 rounded-full"
-              href="#"
+              target="_blank"
+              href="https://www.youtube.com/@MRKT-AI"
             >
               <Youtube size={16} /> YouTube
             </a>
@@ -70,13 +80,19 @@ export default function Footer() {
           <h2 className="text-lg font-semibold mb-3">Quick Links</h2>
           <ul className="text-gray-400 space-y-2">
             <li>
-              <a href="#">Features</a>
+              <a href="#features">Features</a>
             </li>
             <li>
-              <a href="#">Affiliates</a>
+              <a
+                href="https://mrkt.tolt.io/onboarding"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Affiliates
+              </a>
             </li>
             <li>
-              <a href="#">Pricing</a>
+              <a href="#pricing">Pricing</a>
             </li>
           </ul>
         </div>
@@ -86,10 +102,10 @@ export default function Footer() {
           <h2 className="text-lg font-semibold mb-3">Legal</h2>
           <ul className="text-gray-400 space-y-2">
             <li>
-              <a href="#">Disclaimer</a>
+              <a href="/disclaimer">Disclaimer</a>
             </li>
             <li>
-              <a href="#">Privacy</a>
+              <a href="/privacy">Privacy</a>
             </li>
           </ul>
         </div>

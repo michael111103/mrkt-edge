@@ -41,6 +41,35 @@ let notifications = [
     icon: "MRKT",
     color: "#000",
   },
+  {
+    name: "🚨 ALERT",
+    description: "RATE FUTURES NOW PRICE ABOUT...",
+    time: "5s ago",
+
+    icon: "MRKT",
+    color: "#000",
+  },
+  {
+    name: "🚨 ALERT",
+    description: "US SHORT-TERM INTEREST-RATE...",
+    time: "10s ago",
+    icon: "MRKT",
+    color: "#000",
+  },
+  {
+    name: "🚨 ALERT",
+    description: "TRUMP: POWELL SHOULD RESIGN...",
+    time: "4s ago",
+    icon: "MRKT",
+    color: "#000",
+  },
+  {
+    name: "🚨 ALERT",
+    description: "U.S. PRIVATE-SECTOR DOWNTURNS...",
+    time: "1s ago",
+    icon: "MRKT",
+    color: "#000",
+  },
 ];
 
 notifications = Array.from({ length: 4 }, () => notifications).flat();

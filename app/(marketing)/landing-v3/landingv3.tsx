@@ -43,11 +43,13 @@ const LandingV2 = () => {
             </div>
           </div>
           <div className="text-center lg:text-left p-8 lg:p-0 lg:w-[500px] lg:h-[500px]">
-            <h1 className="text-4xl font-bold text-white lg:ml-8">
-              Realtime Notifications
+            <h1 className="pl-8 text-4xl text-primary font-medium tracking-wider uppercase">
+              Real-time Notifications
             </h1>
             <p className="text-white lg:ml-8 pb-8">
-              Never miss a market-moving headline again
+              Never miss a{" "}
+              <span className="text-purple-400">market-moving headline</span>{" "}
+              again
             </p>
             <p className="text-gray-400 lg:ml-8 md:w-[400px]">
               Get instant alerts on mobile and desktop to stay ahead of breaking
