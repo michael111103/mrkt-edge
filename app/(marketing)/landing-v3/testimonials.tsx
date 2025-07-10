@@ -1,4 +1,12 @@
+import Section from "@/components/landing/section";
 import { Card, CardContent } from "@/components/ui/card";
+import { BookOpenCheck, Zap, Sparkles, Star, ShieldCheck } from "lucide-react";
+import BlurFade from "@/components/ui/blur-fade";
+import { useRef } from "react";
+import { useEffect } from "react";
+import { useInView } from "framer-motion";
+import posthog from "posthog-js";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   Carousel,
   CarouselContent,
@@ -6,12 +14,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Star, ShieldCheck } from "lucide-react";
 import { clipText, timeAgoFromDate } from "@/lib/utils";
-import posthog from "posthog-js";
-import { useEffect, useRef } from "react";
-import { useInView } from "framer-motion";
 
 const testimonials = [
   {
@@ -95,39 +98,37 @@ const testimonials = [
   },
 ];
 
-export default function TestimonialCarousel() {
+export default function TestimonialsSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   useEffect(() => {
     if (isInView) {
-      posthog.capture("testimonials_viewed", {
+      posthog.capture("testimonials_section_viewed", {
         once: true,
-        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInView]);
   return (
-    <div
-      id="testimonials"
-      ref={ref}
-      className="w-full max-w-6xl mx-auto px-4 py-8 bg-black pt-24"
+    <Section
+      className="flex flex-col"
+      textCenter={true}
+      title="Users Reviews"
+      subtitle={
+        <div className="flex flex-col items-center justify-center sm:flex-row sm:items-center sm:justify-center">
+          <span className="flex flex-col sm:flex-row items-center justify-center">
+            What our users are saying
+            <span className="text-muted-foreground text-sm px-3 flex items-center justify-center">
+              on
+            </span>
+          </span>
+          <div className="flex items-center justify-center mt-2 sm:mt-0 sm:ml-2">
+            <Star className="h-8 w-8 text-[#00B67A] fill-[#00B67A]" />
+            <span className="ml-1">Trustpilot</span>
+          </div>
+        </div>
+      }
     >
-      {/* Header Section */}
-      <div className="text-center mb-12">
-        <div className="flex items-center justify-center mb-4">
-          <div className="flex items-center space-x-2"></div>
-        </div>
-        <h2 className="text-3xl font-bold text-white mb-2">
-          What our customers are saying
-        </h2>
-        <p className="text-gray-300 mb-2">on</p>
-        <div className="flex items-center justify-center space-x-2">
-          <Star className="h-5 w-5 text-[#00B67A] fill-[#00B67A]" />
-          <span className="text-xl font-bold text-[#00B67A]">Trustpilot</span>
-        </div>
-      </div>
-
       <Carousel
         opts={{
           align: "start",
@@ -150,19 +151,11 @@ export default function TestimonialCarousel() {
                 <CardContent className="p-6 flex flex-col h-full">
                   {/* Star Rating */}
                   <div className="flex items-center mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className={`h-4 w-4 ${
-                          i < testimonial.rating
-                            ? "text-[#8b5cf6] fill-[#8b5cf6]"
-                            : "text-gray-600"
-                        }`}
-                      />
-                    ))}
-                    <span className="ml-2 text-sm text-gray-400">
-                      {testimonial.date}
-                    </span>
+                    <div className="flex items-center space-x-2">
+                      <span className="text-sm text-gray-400">
+                        {testimonial.date}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Review Title */}
@@ -208,9 +201,11 @@ export default function TestimonialCarousel() {
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious className="hidden md:flex border-gray-700 bg-black hover:bg-gray-700 text-white" />
-        <CarouselNext className="hidden md:flex border-gray-700 bg-black hover:bg-gray-700 text-white" />
+        <div className="flex justify-center mt-8 space-x-4">
+          <CarouselPrevious className="hidden md:flex border-gray-700 bg-black hover:bg-gray-700 text-white" />
+          <CarouselNext className="hidden md:flex border-gray-700 bg-black hover:bg-gray-700 text-white" />
+        </div>
       </Carousel>
-    </div>
+    </Section>
   );
 }

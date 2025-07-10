@@ -45,7 +45,6 @@ export default function ProblemSection() {
     if (isInView) {
       posthog.capture("problem_section_viewed", {
         once: true,
-        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInView]);

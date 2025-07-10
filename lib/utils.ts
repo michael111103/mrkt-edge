@@ -1,9 +1,9 @@
-import { type ClassValue, clsx } from "clsx"
-import posthog from "posthog-js"
-import { twMerge } from "tailwind-merge"
+import { type ClassValue, clsx } from "clsx";
+import posthog from "posthog-js";
+import { twMerge } from "tailwind-merge";
 
 export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
+  return twMerge(clsx(inputs));
 }
 
 export function redirectToAuth({
@@ -11,27 +11,26 @@ export function redirectToAuth({
   plan,
   url = "https://app.mrktedge.ai/auth",
 }: {
-  cta: string
-  plan?: "monthly" | "annual"
-  url?: string
+  cta: string;
+  plan?: "monthly" | "annual";
+  url?: string;
 }) {
-  const anonymousId = posthog.get_distinct_id()
+  const anonymousId = posthog.get_distinct_id();
   if (anonymousId) {
-    localStorage.setItem("ph_anonymous_id", anonymousId)
+    localStorage.setItem("ph_anonymous_id", anonymousId);
   }
 
   posthog.capture("cta_clicked", {
     cta,
     plan,
-    variant: posthog.get_property("homepage_variant"),
-  })
+  });
 
   // Build query params
-  const params = new URLSearchParams()
-  if (plan) params.set("plan", plan)
-  if (anonymousId) params.set("ph_id", anonymousId)
+  const params = new URLSearchParams();
+  if (plan) params.set("plan", plan);
+  if (anonymousId) params.set("ph_id", anonymousId);
 
-  window.location.href = `${url}?${params.toString()}`
+  window.location.href = `${url}?${params.toString()}`;
 }
 
 export function timeAgoFromDate(dateString: string) {
@@ -54,7 +53,9 @@ export function timeAgoFromDate(dateString: string) {
 
   if (weeks >= 1) {
     if (remainingDays > 0) {
-      return `${weeks} week${weeks > 1 ? "s" : ""} and ${remainingDays} day${remainingDays > 1 ? "s" : ""} ago`;
+      return `${weeks} week${weeks > 1 ? "s" : ""} and ${remainingDays} day${
+        remainingDays > 1 ? "s" : ""
+      } ago`;
     }
     return `${weeks} week${weeks > 1 ? "s" : ""} ago`;
   }

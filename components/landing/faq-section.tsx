@@ -65,7 +65,6 @@ export default function FAQSection() {
     if (isInView) {
       posthog.capture("faq_section_viewed", {
         once: true,
-        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInView]);

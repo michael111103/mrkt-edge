@@ -14,7 +14,7 @@ import { PressSection } from "@/components/landing/press-section";
 
 import posthog from "posthog-js";
 import { PostHogProvider, useFeatureFlagVariantKey } from "posthog-js/react";
-import LandingV2 from "./landing-v2/landingv2";
+import LandingV3 from "./landing-v3/landingv3";
 import { useEffect, useState } from "react";
 import { Suspense } from "react";
 import { EmailPopup } from "@/components/EmailPopup";
@@ -80,44 +80,7 @@ export default function Page() {
   return (
     <>
       <PostHogProvider client={posthog}>
-        {homepageVariant === "v2" ? (
-          <LandingV2 />
-        ) : (
-          <>
-            <SiteHeader />
-            <Suspense fallback={null}>
-              <EmailPopup />
-            </Suspense>
-            <div className="h-screen overflow-y-auto overflow-x-hidden">
-              <div className="pt-[78px]">
-                <IntroSection />
-              </div>
-              <div className="mt-24">
-                <PressSection />
-              </div>
-              <div className="mt-24">
-                <ProblemSection />
-              </div>
-
-              <FeatureShowcase />
-              <div className="-mt-72">
-                <Testimonials />
-              </div>
-              {/* <PartnersSection /> */}
-              <div className="mt-32">
-                <PricingSection />
-              </div>
-              <FAQSection />
-              <CallToAction />
-              <div className="mt-24">
-                <SupportSection />
-              </div>
-              <div className="mt-24">
-                <Footer />
-              </div>
-            </div>
-          </>
-        )}
+        <LandingV3 />
       </PostHogProvider>
     </>
   );

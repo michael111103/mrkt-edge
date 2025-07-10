@@ -34,7 +34,7 @@ const navigation = [
   },
 ];
 
-export function SiteHeaderV2({
+export function SiteHeader({
   onNavigate,
 }: {
   onNavigate?: (href: string) => void;
@@ -44,7 +44,6 @@ export function SiteHeaderV2({
   const handleNavClick = (item: { href: string }) => {
     posthog.capture("nav_clicked", {
       href: item.href,
-      variant: posthog.get_property("homepage_variant"),
     });
     if (item.href.startsWith("#")) {
       if (onNavigate) {
@@ -61,7 +60,7 @@ export function SiteHeaderV2({
 
   return (
     <>
-      <header className="fixed z-50 w-full border-b backdrop-blur-2xl [--animation-delay:600ms] bg-black">
+      <header className="fixed z-50 w-full border-b border-white/10 backdrop-blur-xl bg-black/20 [--animation-delay:600ms]">
         <div className="max-w-[1400px] mx-auto px-6 flex items-center justify-between h-16">
           <Link
             className="text-2xl bg-clip-text flex items-center bg-gradient-to-br from-white from-30% to-white/40"
@@ -92,7 +91,6 @@ export function SiteHeaderV2({
                   onClick={() => {
                     posthog.capture("nav_clicked", {
                       href: item.href,
-                      variant: posthog.get_property("homepage_variant"),
                     });
                   }}
                 >
@@ -135,7 +133,7 @@ export function SiteHeaderV2({
         {/* Mobile navigation menu */}
         {mobileMenuOpen && (
           <div className="md:hidden">
-            <div className="px-4 py-3 space-y-1 bg-black/95 border-t border-gray-800">
+            <div className="px-4 py-3 space-y-1 bg-black/80 backdrop-blur-xl border-t border-white/10">
               {navigation.map((item) => (
                 <div key={item.name} className="py-2">
                   {item.href.startsWith("#") ? (

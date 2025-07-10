@@ -45,14 +45,18 @@ export default function ProblemSection() {
     if (isInView) {
       posthog.capture("problem_section_viewed", {
         once: true,
-        variant: posthog.get_property("homepage_variant"),
       });
     }
   }, [isInView]);
   return (
     <Section
       title="Become a Real Trader"
-      subtitle="Real consistency comes from understanding the fundamentals that actually move the market."
+      subtitle={
+        <div>
+          Real consistency comes from understanding the fundamentals that
+          <span className="text-purple-500"> actually move the market.</span>
+        </div>
+      }
     >
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8 mt-8 sm:mt-12">
         {problems.map((problem, index) => (
