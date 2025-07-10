@@ -9,18 +9,18 @@ export const Hero = () => {
     <>
       <div>
         <section id="hero" className="relative mx-auto sm:mt-24">
-          <div className="mt-24 flex flex-col lg:flex-row items-center gap-12">
+          <div className="mt-24 flex flex-col lg:flex-row items-center lg:gap-12">
             {/* Text and button section */}
             <div className="lg:ml-[8rem] flex-1">
-              <div className="text-left mx-auto max-w-[500px] ">
-                <h1 className="mt-4 ml-5 sm:ml-0 bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-4 sm:pb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-none tracking-tight text-transparent translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
+              <div className="text-center sm:text-left mx-auto max-w-[500px]">
+                <h1 className="mt-4 ml-0 sm:ml-0 text-center sm:text-left bg-gradient-to-br dark:from-white from-black from-30% dark:to-white/40 to-black/40 bg-clip-text pb-4 sm:pb-6 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-none tracking-tight text-transparent translate-y-[-1rem] animate-fade-in opacity-0 [--animation-delay:200ms]">
                   Trade Like A <br></br>{" "}
                   <span className="mt-12 bg-gradient-to-r from-violet-700 via-blue-600 to-violet-700 dark:from-violet-500 dark:via-blue-400 dark:to-violet-500 bg-clip-text text-transparent">
                     {" "}
                     Market Maker
                   </span>
                 </h1>
-                <h3 className="text-lg ml-5 sm:ml-0 sm:text-xl text-balance text-muted-foreground mb-6 max-w-[50rem]">
+                <h3 className="text-lg ml-0 sm:ml-0 text-center sm:text-left sm:text-xl text-balance text-muted-foreground mb-6 max-w-[50rem]">
                   We deliver institutional-grade data to retail traders,
                   simplified and{" "}
                   <span className="bg-gradient-to-r from-violet-700 via-blue-600 to-violet-700 dark:from-violet-500 dark:via-blue-400 dark:to-violet-500 bg-clip-text text-transparent"></span>
@@ -65,11 +65,11 @@ export const Hero = () => {
             </div>
 
             {/* Image section */}
-            <div className="flex-1">
+            <div className="flex-1 mt-[-58px] sm:mt-0">
               <img
                 src="/features/hero.png"
                 alt="Hero Image"
-                className="w-full h-auto min-w-[500px]"
+                className="w-full h-auto min-w-[500px] "
               />
             </div>
           </div>
