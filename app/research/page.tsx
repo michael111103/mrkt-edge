@@ -34,7 +34,7 @@ export default function NvdaBlogPage() {
               <span className="text-zinc-400">6 min read</span>
             </div>
             <p className="text-zinc-400 line-clamp-3 text-sm">
-              Explore why NVIDIA's market cap crossed $4T — from AI chip demand to strategic growth moves.
+              Explore why NVIDIA market cap crossed $4T — from AI chip demand to strategic growth moves.
             </p>
           </div>
         </Link>
