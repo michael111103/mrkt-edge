@@ -3,7 +3,7 @@ import { Metadata } from "next";
 
 const blogTitle = "$NVDA Hits $4 Trillion: Key Drivers Behind the Surge";
 const blogDescription =
-  "Explore why NVIDIA's market cap crossed $4T — from AI chip demand to strategic growth moves.";
+  "Explore why NVIDIA market cap crossed $4T — from AI chip demand to strategic growth moves.";
 const blogUrl = "https://www.mrktedge.ai/research/nvda";
 const previewImage = "https://www.mrktedge.ai/nvda-4t-preview.png";
 

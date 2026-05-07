@@ -96,7 +96,7 @@ export const NvdaCardsSection = () => {
                 $NVDA Soars Past $4 Trillion
               </h1>
               <p className="text-xl text-zinc-300 max-w-2xl">
-                NVIDIA hits $4T market cap. Here's a breakdown of what’s
+                NVIDIA hits $4T market cap. Heres a breakdown of whats
                 happening and why it matters.
               </p>
               <div className="relative w-full max-w-4xl rounded-xl border border-white/10 overflow-hidden">
